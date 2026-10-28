@@ -25,14 +25,14 @@ export const Sustentabilidad: React.FC = () => {
           {/* Centrifugal Plant Photo 004 */}
           <div className="lg:col-span-7 relative group overflow-hidden rounded-2xl border border-[#9B907B]/20 shadow-md">
             <img
-              src="/images/process/004.webp"
+              src="/images/terroir/004.webp"
               alt="Planta de extracción centrífuga en frío de Olivícola Moluá"
               className="w-full h-[460px] sm:h-[560px] object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/85 via-transparent to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 text-white">
               <span className="text-xs font-mono tracking-widest text-[#C5A059] uppercase block mb-2 font-semibold">
-                [ FOTO 04 • ALMAZARA DE ALTA TECNOLOGÍA ]
+                ALMAZARA SOSTENIBLE • EXTRACCIÓN EN FRÍO
               </span>
               <p className="font-serif text-xl sm:text-2xl text-[#F8F7F3] max-w-xl leading-snug">
                 Decanter centrífugo de dos fases: extracción en frío a menos de 27 °C que resguarda intactos los polifenoles y aromas primarios.

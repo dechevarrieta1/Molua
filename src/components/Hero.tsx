@@ -80,7 +80,7 @@ export const Hero: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/80 via-transparent to-transparent opacity-80" />
             <div className="absolute bottom-8 left-8 right-8 text-white">
               <span className="text-xs font-mono tracking-widest text-[#C5A059] uppercase block mb-2 font-semibold">
-                [ FOTO 01 • TERROIR LUNLUNTA, MAIPÚ ]
+                TERROIR HISTÓRICO • LUNLUNTA, MENDOZA
               </span>
               <p className="font-serif text-xl md:text-2xl font-normal text-[#F8F7F3] max-w-lg leading-snug">
                 Finca en Lunlunta. Suelo pedregoso aluvial regado por agua pura de deshielo andino.
@@ -99,7 +99,7 @@ export const Hero: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/70 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="text-xs font-mono tracking-widest text-[#C5A059] uppercase block mb-1 font-semibold">
-                  [ FOTO 02 • TRADICIÓN VIVA ]
+                  TRADICIÓN & HERENCIA VIVA
                 </span>
                 <p className="text-base font-serif text-[#F8F7F3]">
                   Olivos centenarios cultivados con respeto al ecosistema natural.
@@ -116,7 +116,7 @@ export const Hero: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/70 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="text-xs font-mono tracking-widest text-[#C5A059] uppercase block mb-1 font-semibold">
-                  [ FOTO 03 • COSECHA MANUAL ]
+                  COSECHA EN PUNTO EXACTO
                 </span>
                 <p className="text-base font-serif text-[#F8F7F3]">
                   Recolección en su punto óptimo de madurez y molienda inmediata.

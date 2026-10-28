@@ -13,13 +13,13 @@ export const VinoRenill: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           {/* Left Column: Wine Bottle Presentation (Monumental Centerpiece) */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative group max-w-md w-full rounded-3xl overflow-hidden border border-[#9B907B]/30 shadow-2xl bg-gradient-to-b from-white/5 to-white/0 p-6 sm:p-8">
+            <div className="relative group max-w-md w-full rounded-3xl overflow-hidden border border-[#9B907B]/30 shadow-2xl bg-gradient-to-b from-white/5 to-white/0 p-6 sm:p-8 flex items-center justify-center min-h-[480px]">
               <img
                 src={renill.image}
                 alt="Botella de Vino Malbec Renill de Lunlunta 2026"
-                className="w-full h-auto rounded-2xl object-contain transition-transform duration-700 group-hover:scale-105"
+                className="max-h-[500px] w-auto object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)] transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute top-8 left-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121410]/90 border border-[#9B907B]/40 text-[#C5A059] font-mono text-xs tracking-widest uppercase font-bold">
+              <div className="absolute top-6 left-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121410]/90 border border-[#9B907B]/40 text-[#C5A059] font-mono text-xs tracking-widest uppercase font-bold shadow-lg">
                 <Wine className="w-4 h-4" />
                 VINO TINTO DE AUTOR
               </div>

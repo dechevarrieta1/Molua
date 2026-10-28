@@ -76,7 +76,7 @@ export const Turismo: React.FC = () => {
           <div className="flex items-center justify-between mb-10">
             <div>
               <span className="text-xs sm:text-sm font-mono tracking-widest text-[#9B907B] uppercase block font-semibold">
-                [ GALERÍA FOTOGRÁFICA • FOTOS 014 A 019 ]
+                EXPERIENCIAS & PAISAJE
               </span>
               <h3 className="text-3xl font-serif text-[#1C1E1A]">
                 Recorrido Visual por Olivícola Moluá
@@ -101,7 +101,7 @@ export const Turismo: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-white">
                   <span className="text-xs font-mono text-[#C5A059] block uppercase font-semibold">
-                    [ FOTO {14 + idx} ]
+                    REGISTRO 0{idx + 1}
                   </span>
                   <span className="text-sm font-serif font-semibold">{photo.title}</span>
                 </div>

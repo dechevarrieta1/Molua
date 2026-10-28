@@ -17,7 +17,7 @@ export const Nosotros: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/85 via-transparent to-transparent opacity-85" />
               <div className="absolute bottom-8 left-8 right-8 text-white">
                 <span className="text-xs font-mono tracking-widest text-[#C5A059] uppercase block mb-2 font-semibold">
-                  [ FOTO 06 • ATARDECER EN LUNLUNTA ]
+                  FINCA LUNLUNTA • PAISAJE PRODUCTIVO
                 </span>
                 <p className="font-serif text-xl sm:text-2xl text-[#F8F7F3] leading-snug">
                   15 hectáreas cuidadas con vocación familiar en el corazón del oasis sur de Maipú.

@@ -49,7 +49,7 @@ export const ProductsCatalog: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/90 via-[#141712]/40 to-transparent" />
             <div className="relative z-10 text-white">
               <span className="text-xs font-mono tracking-widest text-[#C5A059] uppercase block mb-1 font-semibold">
-                [ CUADRO FOTO 07 • LÍNEA VIRGEN EXTRA ]
+                LÍNEA PURA • VIRGEN EXTRA
               </span>
               <h3 className="text-3xl font-serif font-bold text-white mb-2">
                 Aceite de Oliva Virgen Extra
@@ -80,7 +80,7 @@ export const ProductsCatalog: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/90 via-[#141712]/40 to-transparent" />
             <div className="relative z-10 text-white">
               <span className="text-xs font-mono tracking-widest text-[#C5A059] uppercase block mb-1 font-semibold">
-                [ CUADRO FOTO 08 • LÍNEA SABORIZADOS ]
+                LÍNEA BOTÁNICA • INFUSIONES NATURALES
               </span>
               <h3 className="text-3xl font-serif font-bold text-white mb-2">
                 Aceites Saborizados
