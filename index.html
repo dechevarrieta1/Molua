@@ -1,115 +1,1624 @@
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Primary Meta Tags -->
     <title>
-      Olivícola Moluá | Aceite de Oliva Virgen Extra Premium | Lunlunta, Mendoza
+      Olivícola Moluá | Nueva Plataforma en Preparación | Lunlunta, Mendoza
     </title>
     <meta
-      name="title"
-      content="Olivícola Moluá | Aceite de Oliva Virgen Extra Premium | Lunlunta, Mendoza"
-    />
-    <meta
       name="description"
-      content="Empresa familiar dedicada a la producción de aceite de oliva virgen extra de alta gama desde 2009 en Lunlunta, Maipú, Mendoza. Corte Único con sello IG Mendoza, varietales Arauco y Nevadillo, aceites saborizados y turismo rural."
+      content="Estamos preparando la nueva experiencia digital de Olivícola Moluá. Aceite de Oliva Virgen Extra Premium con Indicación Geográfica Mendoza y turismo rural en Lunlunta, Maipú."
     />
-    <meta
-      name="keywords"
-      content="aceite de oliva virgen extra, molua, lunlunta, maipu, mendoza, arauco, nevadillo, corte unico, ig mendoza, cata de aceite, turismo rural mendoza"
-    />
-    <meta name="author" content="Olivícola Moluá" />
-    <meta name="theme-color" content="#9B907B" />
-    <link rel="canonical" href="https://aceitemolua.com.ar/" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://aceitemolua.com.ar/" />
-    <meta
-      property="og:title"
-      content="Olivícola Moluá | Aceite de Oliva Virgen Extra Premium"
-    />
-    <meta
-      property="og:description"
-      content="Partidas limitadas elaboradas con pasión y tecnología de vanguardia en Lunlunta, Maipú, Mendoza. Conocé nuestros aceites y viví la experiencia del olivo."
-    />
-    <meta
-      property="og:image"
-      content="https://aceitemolua.com.ar/images/terroir/001.webp"
-    />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://aceitemolua.com.ar/" />
-    <meta
-      property="twitter:title"
-      content="Olivícola Moluá | Aceite de Oliva Virgen Extra Premium"
-    />
-    <meta
-      property="twitter:description"
-      content="Partidas limitadas en Lunlunta, Maipú, Mendoza. Corte Único IG Mendoza, Arauco, Nevadillo y turismo rural."
-    />
-    <meta
-      property="twitter:image"
-      content="https://aceitemolua.com.ar/images/terroir/001.webp"
-    />
-
+    <meta name="theme-color" content="#141712" />
     <!-- Google Fonts: Playfair Display + Inter + Space Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Olivícola Moluá",
-        "image": "https://aceitemolua.com.ar/brand/molua-logo-color.png",
-        "@id": "https://aceitemolua.com.ar",
-        "url": "https://aceitemolua.com.ar",
-        "telephone": "+542616811168",
-        "email": "aceitemolua@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "La Falda 188 (a 150m de Franklin Villanueva)",
-          "addressLocality": "Lunlunta, Maipú",
-          "addressRegion": "Mendoza",
-          "postalCode": "M5513",
-          "addressCountry": "AR"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -33.0235,
-          "longitude": -68.8248
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday"
-          ],
-          "opens": "09:00",
-          "closes": "18:00"
-        },
-        "sameAs": ["https://www.instagram.com/aceitemolua"],
-        "priceRange": "$$"
+    <style>
+      :root {
+        --pantone-7531: #9b907b;
+        --gold-oil: #c5a059;
+        --olive-leaf: #525b44;
+        --dark-carbon: #141712;
+        --dark-card: #1a1d17;
+        --paper: #f8f7f3;
+        --text-muted: #8e8a80;
+        --border-hairline: rgba(155, 144, 123, 0.22);
       }
-    </script>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background-color: var(--dark-carbon);
+        color: var(--paper);
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow-x: hidden;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Ambient Terroir Glow */
+      .ambient-glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(82, 91, 68, 0.22) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 85%,
+            rgba(197, 160, 89, 0.12) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 50% 40%,
+            rgba(155, 144, 123, 0.08) 0%,
+            transparent 60%
+          );
+        z-index: 1;
+      }
+      /* Fine noise overlay */
+      .noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        z-index: 2;
+      }
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 10;
+      }
+      /* Top Bar */
+      header {
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 1.25rem 0;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .coords {
+        color: var(--gold-oil);
+        font-weight: 700;
+      }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        background: rgba(197, 160, 89, 0.12);
+        border: 1px solid rgba(197, 160, 89, 0.3);
+        border-radius: 9999px;
+        color: var(--gold-oil);
+        font-size: 0.7rem;
+      }
+      .pulse-dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--gold-oil);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.3;
+          transform: scale(0.8);
+        }
+      }
+      /* Hero Section */
+      main {
+        padding: 5rem 0 4rem;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+      }
+      .hero-content {
+        max-width: 900px;
+      }
+      .brand-eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--pantone-7531);
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        display: block;
+        font-weight: 700;
+      }
+      .main-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+        line-height: 1.08;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        margin-bottom: 2rem;
+        color: var(--paper);
+      }
+      .main-title em {
+        font-style: italic;
+        color: var(--gold-oil);
+        font-weight: 400;
+      }
+      .lead-text {
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        color: #c8c5bd;
+        font-weight: 300;
+        line-height: 1.7;
+        max-width: 740px;
+        margin-bottom: 3rem;
+      }
+      /* Heritage Pillars Grid */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 3.5rem;
+      }
+      .pillar-card {
+        background: var(--dark-card);
+        border: 1px solid var(--border-hairline);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        transition: border-color 0.3s;
+      }
+      .pillar-card:hover {
+        border-color: rgba(197, 160, 89, 0.4);
+      }
+      .pillar-tag {
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--gold-oil);
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .pillar-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--paper);
+        margin-bottom: 0.35rem;
+      }
+      .pillar-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      /* Actions */
+      .cta-cluster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.25rem;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--gold-oil);
+        color: var(--dark-carbon);
+        padding: 1.1rem 2.2rem;
+        border-radius: 9999px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition:
+          transform 0.25s,
+          background-color 0.25s;
+      }
+      .btn-primary:hover {
+        background-color: #d6b36e;
+        transform: translateY(-2px);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: transparent;
+        color: var(--paper);
+        border: 1px solid var(--border-hairline);
+        padding: 1.1rem 2rem;
+        border-radius: 9999px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition:
+          border-color 0.25s,
+          color 0.25s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--pantone-7531);
+        color: var(--gold-oil);
+      }
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border-hairline);
+        padding: 2.2rem 0;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+      .family-signature {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--pantone-7531);
+        font-size: 1.05rem;
+      }
+      .social-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        margin-left: 1.5rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transition: color 0.2s;
+      }
+      .social-links a:hover {
+        color: var(--gold-oil);
+      }
+      @media (max-width: 768px) {
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .cta-cluster {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn-primary,
+        .btn-secondary {
+          justify-content: center;
+          width: 100%;
+        }
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .social-links a {
+          margin-left: 0;
+          margin-right: 1.5rem;
+        }
+      }
+    </style>
   </head>
-  <body
-    class="bg-[#F8F7F3] text-[#1C1E1A] antialiased selection:bg-[#9B907B]/30 selection:text-[#1C1E1A]"
-  >
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div class="ambient-glow"></div>
+    <div class="noise"></div>
+    <!-- Top bar with live Mendoza time -->
+    <header>
+      <div class="container">
+        <div class="topbar">
+          <div>
+            <span>TERROIR: </span>
+            <span class="coords">33°01'S 68°49'W • LUNLUNTA, MAIPÚ</span>
+          </div>
+          <div>
+            <span>HORA LOCAL: </span>
+            <span id="mendozaTime" style="color: var(--paper); font-weight: 700"
+              >--:--:--</span
+            >
+          </div>
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>NUEVA PLATAFORMA EN PREPARACIÓN</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Hero Content -->
+    <main>
+      <div class="container">
+        <div class="hero-content">
+          <span class="brand-eyebrow">OLIVÍCOLA MOLUÁ • DESDE 2009</span>
+          <h1 class="main-title">
+            La pureza del olivo en su <em>máxima expresión</em> de autor.
+          </h1>
+          <p class="lead-text">
+            Estamos preparando nuestra nueva plataforma digital. En el corazón
+            de Lunlunta cultivamos olivos centenarios para extraer en frío
+            aceites de oliva virgen extra de alta gama, partidas limitadas y
+            experiencias sensoriales en finca.
+          </p>
+          <!-- Pillars -->
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <span class="pillar-tag">[ IG MENDOZA ]</span>
+              <h3 class="pillar-title">Corte Único</h3>
+              <p class="pillar-desc">
+                Blend de Nevadillo, Frantoio y Arauco certificado con Indicación
+                Geográfica.
+              </p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-tag">[ VARIETALES ]</span>
+              <h3 class="pillar-title">Arauco & Nevadillo</h3>
+              <p class="pillar-desc">
+                Monovarietales de alta carga de polifenoles y frutado verde
+                intenso.
+              </p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-tag">[ AGROTURISMO ]</span>
+              <h3 class="pillar-title">Catas Guiadas</h3>
+              <p class="pillar-desc">
+                Visitas personalizadas por almazara y olivares en Lunlunta.
+              </p>
+            </div>
+          </div>
+          <!-- Contact CTA -->
+          <div class="cta-cluster">
+            <a
+              href="https://wa.me/5492616811168?text=Hola%20Oliv%C3%ADcola%20Molu%C3%A1%2C%20quisiera%20hacer%20una%20consulta%20comercial%20o%20reservar%20visita."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+              Contactar por WhatsApp
+            </a>
+            <a href="mailto:aceitemolua@gmail.com" class="btn-secondary">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              aceitemolua@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <span class="family-signature">Vanina & Pablo</span>
+            <span style="margin: 0 0.5rem; opacity: 0.4">•</span>
+            <span>La Falda 188, Lunlunta, Maipú, Mendoza</span>
+          </div>
+          <div class="social-links">
+            <a
+              href="https://www.instagram.com/aceitemolua"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+            <a href="tel:+5492616811168">+54 9 261 681-1168</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Live Mendoza Time Clock
+      function updateMendozaClock() {
+        try {
+          const timeStr = new Date().toLocaleTimeString("es-AR", {
+            timeZone: "America/Argentina/Mendoza",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          });
+          document.getElementById("mendozaTime").textContent = timeStr + " ART";
+        } catch (e) {
+          document.getElementById("mendozaTime").textContent =
+            new Date().toLocaleTimeString();
+        }
+      }
+      updateMendozaClock();
+      setInterval(updateMendozaClock, 1000);
+    </script>
+  </body>
+</html>
+EOF Al pegarlo en tu servidor, Nginx lo servirá inmediatamente en
+aceitemolua.com.ar (y en el puerto 3020) con look de boutique de lujo mientras
+terminás de configurar lo que necesites. 6:55 PM 7:06 PM ¡Excelente! Ya tenés el
+sitio dado de alta en tu cuenta de Cloudflare. Para que todo quede funcionando
+entre tu Cloudflare, tu VM (179.43.124.122) y el correo del cliente
+(152.53.82.124), seguí estos 3 pasos: Paso 1: Cargar estos registros en tu
+Cloudflare DNS Andá a Cloudflare > DNS > Records y creá exactamente esta lista:
+🌐 1. Para la Web (Apunta a tu VM) Type Name Content / Target Proxy status A @
+179.43.124.122 🟠 Proxied CNAME www aceitemolua.com.ar 🟠 Proxied ✉️ 2. Para el
+Correo del Cliente (Se queda en Plesk) Type Name Content / Target Priority Proxy
+status A mail 152.53.82.124 - 🔘 DNS Only (Gris) ⚠️ Obligatorio A webmail
+152.53.82.124 - 🔘 DNS Only (Gris) MX @ mail.aceitemolua.com.ar 10 - TXT @
+v=spf1 ip4:152.53.82.124 include:spf-c.mailbaby.net +a +mx
++a:discovery.dnsar.com -all - - TXT default._domainkey v=DKIM1;
+p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsoIfNaZfFenshFHCXKKzBiYEvrKZ1JemMV/NeRmjHQW+HCTWN+4VVGoHs2IFVfvLFjaZ/azgkjHZBm0csA1YBt+icknHLemegubGS4gUjjbBdHPA1kIJ21aBif9pE0D81M6wPj+hJTf4g0GxCOZiPfnTlDmtePvlGtJngSE3NOwe45ZfXCvNnGF/2FYqSB9i103pyrpJBOyLKhuM5HP/KBebsqgbJfDK5P6us0uFxLzfZSrlaxWe5gSYmfmUfOuIcxLN4+6XXHf70HpDV4L5rT3qeEDx0LS+4hgtrGf0Ep07gVSxso100YmxtlYXWgoJtsyCoAvU0ighiMThnp8jWQIDAQAB;
+- - TXT _domainkey o=- - - TXT _dmarc v=DMARC1; p=quarantine; adkim=s; aspf=s -
+- (Todo lo que sea _acme-challenge, NS viejos, ftp o ipv4 no lo cargues en
+Cloudflare). Paso 2: Cambiar la delegación en NIC Argentina (Ojo con esto ⚠️)
+Cambiar los NS adentro de Plesk no cambia los DNS en Internet. El dominio
+aceitemolua.com.ar está registrado en NIC Argentina (TAD / Trámites a Distancia)
+y actualmente delega en los Cloudflare de la agencia anterior: ❌
+iris.ns.cloudflare.com ❌ ray.ns.cloudflare.com Lo que tenés que hacer: El
+titular del dominio debe entrar a nic.ar con su CUIT y Clave Fiscal de AFIP. Ir
+a Administración de Dominios > buscar aceitemolua.com.ar > Delegar. Reemplazar
+los dos servidores viejos por los dos que te asignó Cloudflare recién: ✅
+cullen.ns.cloudflare.com ✅ uma.ns.cloudflare.com Guardar los cambios. En cuanto
+NIC Argentina guarde la delegación (tarda de 1 a 2 horas), Cloudflare se
+activará automáticamente y empezará a enrutar las visitas a tu VM. Paso 3:
+Configurar SSL en tu Cloudflare En tu panel de Cloudflare, andá a SSL/TLS >
+Overview: Seleccioná Flexible (si tu Nginx en la VM escucha solo por puerto 80).
+De esta forma, Cloudflare da el candado verde HTTPS a los usuarios y habla con
+tu VM por el puerto 80 sin errores de certificado. 7:06 PM me hiciste el default
+del nginx de este sitio se esta armando 7:14 PM Acá tenés el comando completo
+listo para pegar en tu VPS. Configura Nginx como default_server (para que si
+entrás tanto por el dominio como directamente por la IP 179.43.124.122 o por el
+puerto 3020, muestre inmediatamente la pantalla de "Este sitio se está armando"
+con toda la estética de Moluá en lugar del "Welcome to nginx" genérico). Pegá
+esto en la consola de tu VPS: bash # 1. Crear carpeta del sitio mkdir -p
+/var/www/molua # 2. Crear el HTML con la frase "Este sitio se está armando" y
+estética Moluá cat << 'EOF' > /var/www/molua/index.html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Olivícola Moluá | Este sitio se está armando | Lunlunta, Mendoza
+    </title>
+    <meta
+      name="description"
+      content="Estamos preparando la nueva experiencia digital de Olivícola Moluá. Aceite de Oliva Virgen Extra de alta gama en Lunlunta, Maipú, Mendoza."
+    />
+    <meta name="theme-color" content="#141712" />
+    <!-- Google Fonts: Playfair Display + Inter + Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pantone-7531: #9b907b;
+        --gold-oil: #c5a059;
+        --olive-leaf: #525b44;
+        --dark-carbon: #141712;
+        --dark-card: #1a1d17;
+        --paper: #f8f7f3;
+        --text-muted: #8e8a80;
+        --border-hairline: rgba(155, 144, 123, 0.22);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background-color: var(--dark-carbon);
+        color: var(--paper);
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow-x: hidden;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .ambient-glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(82, 91, 68, 0.25) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 85%,
+            rgba(197, 160, 89, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 50% 40%,
+            rgba(155, 144, 123, 0.08) 0%,
+            transparent 60%
+          );
+        z-index: 1;
+      }
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 10;
+      }
+      /* Top Bar */
+      header {
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 1.25rem 0;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .coords {
+        color: var(--gold-oil);
+        font-weight: 700;
+      }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        background: rgba(197, 160, 89, 0.12);
+        border: 1px solid rgba(197, 160, 89, 0.3);
+        border-radius: 9999px;
+        color: var(--gold-oil);
+        font-size: 0.7rem;
+      }
+      .pulse-dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--gold-oil);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.3;
+          transform: scale(0.8);
+        }
+      }
+      /* Main Section */
+      main {
+        padding: 5rem 0 4rem;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+      }
+      .hero-content {
+        max-width: 920px;
+      }
+      .brand-eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--pantone-7531);
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        display: block;
+        font-weight: 700;
+      }
+      .main-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 7vw, 5.8rem);
+        line-height: 1.05;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.8rem;
+        color: var(--paper);
+      }
+      .main-title em {
+        font-style: italic;
+        color: var(--gold-oil);
+      }
+      .lead-text {
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        color: #c8c5bd;
+        font-weight: 300;
+        line-height: 1.7;
+        max-width: 760px;
+        margin-bottom: 3rem;
+      }
+      /* Pillars */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 3.5rem;
+      }
+      .pillar-card {
+        background: var(--dark-card);
+        border: 1px solid var(--border-hairline);
+        border-radius: 1rem;
+        padding: 1.5rem;
+      }
+      .pillar-tag {
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--gold-oil);
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+      .pillar-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--paper);
+        margin-bottom: 0.35rem;
+      }
+      .pillar-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      /* CTA */
+      .cta-cluster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.25rem;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--gold-oil);
+        color: var(--dark-carbon);
+        padding: 1.1rem 2.2rem;
+        border-radius: 9999px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition:
+          transform 0.25s,
+          background-color 0.25s;
+      }
+      .btn-primary:hover {
+        background-color: #d6b36e;
+        transform: translateY(-2px);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: transparent;
+        color: var(--paper);
+        border: 1px solid var(--border-hairline);
+        padding: 1.1rem 2rem;
+        border-radius: 9999px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition:
+          border-color 0.25s,
+          color 0.25s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--pantone-7531);
+        color: var(--gold-oil);
+      }
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border-hairline);
+        padding: 2.2rem 0;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+      .family-signature {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--pantone-7531);
+        font-size: 1.05rem;
+      }
+      .social-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        margin-left: 1.5rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transition: color 0.2s;
+      }
+      .social-links a:hover {
+        color: var(--gold-oil);
+      }
+      @media (max-width: 768px) {
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .cta-cluster {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn-primary,
+        .btn-secondary {
+          justify-content: center;
+          width: 100%;
+        }
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .social-links a {
+          margin-left: 0;
+          margin-right: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient-glow"></div>
+    <header>
+      <div class="container">
+        <div class="topbar">
+          <div>
+            <span>TERROIR: </span>
+            <span class="coords">33°01'S 68°49'W • LUNLUNTA, MAIPÚ</span>
+          </div>
+          <div>
+            <span>HORA MENDOZA: </span>
+            <span id="mendozaTime" style="color: var(--paper); font-weight: 700"
+              >--:--:--</span
+            >
+          </div>
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>SITIO EN PREPARACIÓN</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <div class="hero-content">
+          <span class="brand-eyebrow">OLIVÍCOLA MOLUÁ • DESDE 2009</span>
+          <h1 class="main-title">Este sitio se está <em>armando</em>.</h1>
+          <p class="lead-text">
+            Estamos preparando nuestra nueva plataforma digital. En el corazón
+            de Lunlunta cultivamos olivos centenarios para extraer en frío
+            aceites de oliva virgen extra de alta gama, partidas limitadas y
+            experiencias sensoriales en finca.
+          </p>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <span class="pillar-tag">[ COSECHA & ALMAZARA ]</span>
+              <h3 class="pillar-title">Corte Único</h3>
+              <p class="pillar-desc">
+                Blend certificado con Indicación Geográfica Mendoza (IG
+                Mendoza).
+              </p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-tag">[ MONOVARIETALES ]</span>
+              <h3 class="pillar-title">Arauco & Nevadillo</h3>
+              <p class="pillar-desc">
+                Máxima pureza de polifenoles y aromas primarios en frío
+                continuo.
+              </p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-tag">[ AGROTURISMO ]</span>
+              <h3 class="pillar-title">Catas en Lunlunta</h3>
+              <p class="pillar-desc">
+                Visitas guiadas de 40 min por almazara y olivares centenarios.
+              </p>
+            </div>
+          </div>
+          <div class="cta-cluster">
+            <a
+              href="https://wa.me/5492616811168?text=Hola%20Oliv%C3%ADcola%20Molu%C3%A1%2C%20quisiera%20hacer%20una%20consulta%20comercial%20o%20reservar%20visita."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+              Consultas por WhatsApp
+            </a>
+            <a href="mailto:aceitemolua@gmail.com" class="btn-secondary">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              aceitemolua@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <span class="family-signature">Vanina & Pablo</span>
+            <span style="margin: 0 0.5rem; opacity: 0.4">•</span>
+            <span>La Falda 188, Lunlunta, Maipú, Mendoza</span>
+          </div>
+          <div class="social-links">
+            <a
+              href="https://www.instagram.com/aceitemolua"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+            <a href="tel:+5492616811168">+54 9 261 681-1168</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      function updateClock() {
+        try {
+          const timeStr = new Date().toLocaleTimeString("es-AR", {
+            timeZone: "America/Argentina/Mendoza",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          });
+          document.getElementById("mendozaTime").textContent = timeStr + " ART";
+        } catch (e) {
+          document.getElementById("mendozaTime").textContent =
+            new Date().toLocaleTimeString();
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>
+EOF # 3. Configurar Nginx como default_server (puerto 80 y puerto 3020) cat <<
+'EOF' > /etc/nginx/sites-available/default server { listen 80 default_server;
+listen [::]:80 default_server; listen 3020 default_server; server_name
+aceitemolua.com.ar www.aceitemolua.com.ar _; root /var/www/molua; index
+index.html; gzip on; gzip_types text/plain text/css application/json
+application/javascript text/xml application/xml application/xml+rss
+text/javascript image/svg+xml; location / { try_files $uri $uri/ /index.html; }
+} EOF # 4. Asegurar symlink en sites-enabled y recargar Nginx ln -sf
+/etc/nginx/sites-available/default /etc/nginx/sites-enabled/ nginx -t &&
+systemctl reload nginx Con esto: Si entrás a http://179.43.124.122/ o a
+http://179.43.124.122:3020/ o a http://aceitemolua.com.ar/, Nginx responde de
+inmediato con la página de "Este sitio se está armando". No da pantalla de error
+ni el cartel de bienvenida por defecto de Nginx. 7:14 PM Con la estetica de la
+skill molua-brand-spa 7:18 PM Acá tenés el HTML con la estética exacta de la
+skill molua-brand-spa : Base: Fondo de papel alabastro cálido prensado (#F8F7F3)
+con textura sutil analógica (paper-grain) y acentos en PANTONE 7531 U (#9B907B).
+Logotipo Moluá: Embebido directamente en el código (100% autocontenido, no
+requiere descargar imágenes externas). Pizarra editorial en Travertino
+(#EFECE6): Detalle de Corte Único IG Mendoza, varietales Arauco y Nevadillo, y
+catas en finca. Tipografía monumental: Playfair Display para el titular
+monumental, Inter en 17-18px con espaciado generoso (line-height 1.68) y Space
+Mono para las coordenadas de Lunlunta (33°01'25"S 68°49'29"W) y el reloj de
+Mendoza en vivo. Firma de autor: «Vanina & Pablo • Fundadores desde 2009». Pegá
+este comando en tu VPS para instalarlo directamente en
+/var/www/molua/index.html: bash cat << 'EOF' > /var/www/molua/index.html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Olivícola Moluá | Este sitio se está armando | Lunlunta, Mendoza
+    </title>
+    <meta
+      name="description"
+      content="Estamos preparando la nueva experiencia digital de Olivícola Moluá. Aceite de Oliva Virgen Extra de alta gama en Lunlunta, Maipú, Mendoza."
+    />
+    <meta name="theme-color" content="#9B907B" />
+    <!-- Google Fonts: Playfair Display + Inter + Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pantone-7531: #9b907b;
+        --olive-dark: #141712;
+        --olive-leaf: #4a533c;
+        --gold-oil: #c5a059;
+        --paper: #f8f7f3;
+        --stone: #efece6;
+        --text-main: #1c1e1a;
+        --text-muted: #6e6b63;
+        --border-hairline: rgba(155, 144, 123, 0.28);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        font-size: 16px;
+      }
+      @media (min-width: 768px) {
+        html {
+          font-size: 17px;
+        }
+      }
+      @media (min-width: 1280px) {
+        html {
+          font-size: 18px;
+        }
+      }
+      body {
+        background-color: var(--paper);
+        color: var(--text-main);
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        line-height: 1.68;
+        letter-spacing: -0.01em;
+        position: relative;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Textura de papel prensado */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+        z-index: 1;
+      }
+      /* Resplandor cálido de terruño */
+      .ambient-terroir {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            circle at 10% 10%,
+            rgba(155, 144, 123, 0.12) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 90% 90%,
+            rgba(197, 160, 89, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(74, 83, 60, 0.08) 0%,
+            transparent 40%
+          );
+        z-index: 1;
+      }
+      .container {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 1.75rem;
+        position: relative;
+        z-index: 10;
+      }
+      /* Top Bar Swiss Minimalism */
+      header {
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: rgba(248, 247, 243, 0.94);
+        backdrop-filter: blur(8px);
+        padding: 1.1rem 0;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .coords {
+        color: var(--text-main);
+        font-weight: 700;
+      }
+      .badge-preparation {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.9rem;
+        background: var(--olive-dark);
+        color: var(--gold-oil);
+        border-radius: 9999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+      .pulse-dot {
+        width: 7px;
+        height: 7px;
+        background-color: var(--gold-oil);
+        border-radius: 50%;
+        animation: pulse 2s infinite ease-in-out;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.3;
+          transform: scale(0.8);
+        }
+      }
+      /* Main Section */
+      main {
+        padding: 4.5rem 0 3.5rem;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+      }
+      .hero-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+      @media (min-width: 1024px) {
+        .hero-layout {
+          grid-template-columns: 1.15fr 0.85fr;
+          align-items: center;
+        }
+      }
+      /* Brand Header */
+      .brand-cluster {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2.25rem;
+      }
+      .brand-logo-text {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: var(--olive-dark);
+        line-height: 1;
+      }
+      .brand-meta {
+        border-left: 1px solid var(--border-hairline);
+        padding-left: 1.25rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand-tagline {
+        font-family: "Space Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--pantone-7531);
+        font-weight: 700;
+      }
+      .brand-subtext {
+        font-family: "Playfair Display", serif;
+        font-size: 0.95rem;
+        font-style: italic;
+        color: var(--text-muted);
+      }
+      /* Monumental Title */
+      .main-title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+        line-height: 1.06;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--olive-dark);
+        margin-bottom: 1.75rem;
+      }
+      .main-title em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--olive-leaf);
+      }
+      .lead-text {
+        font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+        color: #4a4740;
+        font-weight: 300;
+        line-height: 1.72;
+        max-width: 720px;
+        margin-bottom: 2.5rem;
+      }
+      /* Actions */
+      .cta-cluster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.25rem;
+      }
+      .btn-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background-color: var(--olive-dark);
+        color: var(--paper);
+        padding: 1.15rem 2.25rem;
+        border-radius: 9999px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        box-shadow: 0 10px 25px -5px rgba(20, 23, 18, 0.35);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .btn-dark:hover {
+        background-color: var(--pantone-7531);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px -5px rgba(155, 144, 123, 0.45);
+      }
+      .btn-stone {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        background-color: var(--stone);
+        color: var(--text-main);
+        border: 1px solid var(--border-hairline);
+        padding: 1.15rem 2.1rem;
+        border-radius: 9999px;
+        font-family: "Space Mono", monospace;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition: all 0.25s ease;
+      }
+      .btn-stone:hover {
+        background-color: #e6e2d8;
+        border-color: var(--pantone-7531);
+        color: var(--olive-dark);
+      }
+      /* Travertine Board */
+      .spec-board {
+        background-color: var(--stone);
+        border: 1px solid var(--border-hairline);
+        border-radius: 1.75rem;
+        padding: 2.25rem;
+        box-shadow: 0 15px 35px -10px rgba(155, 144, 123, 0.18);
+      }
+      .spec-board-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-hairline);
+        margin-bottom: 1.75rem;
+      }
+      .spec-category {
+        font-family: "Space Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--pantone-7531);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+      .spec-status {
+        font-family: "Space Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--olive-leaf);
+        font-weight: 700;
+      }
+      .spec-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .spec-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .spec-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .spec-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--olive-dark);
+      }
+      .spec-badge {
+        font-family: "Space Mono", monospace;
+        font-size: 0.68rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 9999px;
+        background: rgba(155, 144, 123, 0.22);
+        color: var(--olive-dark);
+        font-weight: 700;
+      }
+      .spec-detail {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .spec-callout {
+        margin-top: 1.75rem;
+        padding: 1.25rem 1.5rem;
+        border-radius: 1rem;
+        background: var(--paper);
+        border: 1px solid var(--border-hairline);
+      }
+      .spec-callout p {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1.05rem;
+        color: var(--olive-dark);
+        line-height: 1.45;
+      }
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border-hairline);
+        background-color: rgba(248, 247, 243, 0.95);
+        padding: 2.25rem 0;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+      .signature-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .signature-names {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--olive-dark);
+      }
+      .footer-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        margin-left: 1.75rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--olive-dark);
+      }
+      @media (max-width: 768px) {
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .brand-cluster {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+        .brand-meta {
+          border-left: none;
+          padding-left: 0;
+        }
+        .cta-cluster {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn-dark,
+        .btn-stone {
+          justify-content: center;
+          width: 100%;
+        }
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .footer-links a {
+          margin-left: 0;
+          margin-right: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient-terroir"></div>
+    <!-- Top Bar Coordenadas & Reloj Lunlunta -->
+    <header>
+      <div class="container">
+        <div class="topbar">
+          <div>
+            <span>TERRUÑO: </span>
+            <span class="coords">33°01'25"S 68°49'29"W • LUNLUNTA, MAIPÚ</span>
+          </div>
+          <div>
+            <span>HORA MENDOZA: </span>
+            <span
+              id="mendozaClock"
+              style="color: var(--olive-dark); font-weight: 700"
+              >--:--:--</span
+            >
+          </div>
+          <div class="badge-preparation">
+            <span class="pulse-dot"></span>
+            <span>ESTE SITIO SE ESTÁ ARMANDO</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Hero Principal -->
+    <main>
+      <div class="container">
+        <div class="hero-layout">
+          <!-- Columna Izquierda: Manifiesto Editorial -->
+          <div>
+            <div class="brand-cluster">
+              <div class="brand-logo-text">MOLUÁ</div>
+              <div class="brand-meta">
+                <span class="brand-tagline">LUNLUNTA • MAIPÚ • MENDOZA</span>
+                <span class="brand-subtext"
+                  >Aceite de Oliva Virgen Extra de Alta Gama</span
+                >
+              </div>
+            </div>
+            <h1 class="main-title">Este sitio se está <em>armando</em>.</h1>
+            <p class="lead-text">
+              Estamos preparando la nueva experiencia digital de
+              <strong>Olivícola Moluá</strong>. En nuestro terruño aluvial de
+              Lunlunta cultivamos olivos centenarios regados por agua pura de
+              deshielo andino para elaborar aceites virgen extra con Indicación
+              Geográfica Mendoza, almazara en frío continua y catas exclusivas
+              en finca.
+            </p>
+            <div class="cta-cluster">
+              <a
+                href="https://wa.me/5492616811168?text=Hola%20Oliv%C3%ADcola%20Molu%C3%A1%2C%20quisiera%20hacer%20una%20consulta%20comercial%20o%20reservar%20una%20visita."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-dark"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                Contactar por WhatsApp
+              </a>
+              <a href="mailto:aceitemolua@gmail.com" class="btn-stone">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                aceitemolua@gmail.com
+              </a>
+            </div>
+          </div>
+          <!-- Columna Derecha: Pizarra en Travertino -->
+          <div class="spec-board">
+            <div class="spec-board-header">
+              <span class="spec-category">[ CATÁLOGO & TERROIR 2026 ]</span>
+              <span class="spec-status">PARTIDAS LIMITADAS</span>
+            </div>
+            <div class="spec-list">
+              <div class="spec-item">
+                <div class="spec-title-row">
+                  <h3 class="spec-name">Corte Único</h3>
+                  <span class="spec-badge">IG MENDOZA</span>
+                </div>
+                <p class="spec-detail">
+                  Blend de Nevadillo, Frantoio y Arauco. Sello oficial de
+                  Indicación Geográfica y acidez menor a 0.3%.
+                </p>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title-row">
+                  <h3 class="spec-name">Arauco & Nevadillo</h3>
+                  <span class="spec-badge">MONOVARIETALES</span>
+                </div>
+                <p class="spec-detail">
+                  Máxima pureza de polifenoles, frutado verde intenso y notas
+                  sensoriales a pasto recién cortado y alcachofa.
+                </p>
+              </div>
+              <div class="spec-item">
+                <div class="spec-title-row">
+                  <h3 class="spec-name">Catas & Turismo en Finca</h3>
+                  <span class="spec-badge">EXPERIENCIAS</span>
+                </div>
+                <p class="spec-detail">
+                  Recorridos guiados por almazara en frío y degustaciones
+                  personalizadas dirigidas por sus propios dueños.
+                </p>
+              </div>
+            </div>
+            <div class="spec-callout">
+              <p>
+                «Elaboramos en frío a menos de 27 °C preservando intactos los
+                aromas y la frescura original del fruto.»
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer con firma de fundadores -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div class="signature-wrap">
+            <span class="signature-names">Vanina & Pablo</span>
+            <span style="color: var(--pantone-7531)">•</span>
+            <span
+              >La Falda 188 (a 150m de Franklin Villanueva), Lunlunta, Maipú,
+              Mendoza</span
+            >
+          </div>
+          <div class="footer-links">
+            <a
+              href="https://www.instagram.com/aceitemolua"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+            <a href="tel:+5492616811168">+54 9 261 681-1168</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      function updateClock() {
+        try {
+          const timeStr = new Date().toLocaleTimeString("es-AR", {
+            timeZone: "America/Argentina/Mendoza",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          });
+          document.getElementById("mendozaClock").textContent =
+            timeStr + " ART";
+        } catch (e) {
+          document.getElementById("mendozaClock").textContent =
+            new Date().toLocaleTimeString();
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
   </body>
 </html>
