@@ -2,33 +2,67 @@
 node_modules/
 .pnpm-store/
 
-# Production build
+# Production build and caches
 dist/
 dist-ssr/
+build/
+.vite/
+*.tsbuildinfo
 *.local
 
-# Editor and OS
+# Environment variables and sensitive credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*Dominio y Hosting*
+*credenciales*
+*password*
+
+# Editor and OS garbage
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+.idea/
+.vscode/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-.idea/
-.vscode/
+*~
+*.tmp
 
-# Logs
+# Logs and debug
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Sensitive and heavy source archives
+# Heavy archives and client raw working materials
 *.zip
-*Dominio y Hosting*
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
 *.ai
-*BANNER MOLUA-01.jpg
-Primeros archivos subidos para Blond/
-.env
-.env.production
+*.psd
+*.docx
+*.xlsx
+*.pptx
+Primeros archivos subidos para Blond*/
+Vino/
 
+# Python & testing caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
