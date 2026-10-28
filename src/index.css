@@ -3,49 +3,68 @@
 @layer base {
   :root {
     --color-pantone-7531: #9B907B;
-    --color-olive-dark: #161813;
-    --color-olive-leaf: #525B44;
+    --color-olive-dark: #141712;
+    --color-olive-leaf: #4A533C;
     --color-gold-oil: #C5A059;
     --color-paper: #F8F7F3;
     --color-stone: #EFECE6;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 18px;
+    }
   }
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: #F8F7F3;
     color: #1C1E1A;
+    line-height: 1.68;
+    letter-spacing: -0.01em;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, .font-serif {
+  h1, h2, h3, h4, .font-serif {
     font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.025em;
   }
 
   .font-mono {
     font-family: 'Space Mono', monospace;
+    letter-spacing: 0.04em;
   }
 }
 
 /* Analog paper texture overlay */
 .paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
-/* Glassmorphism and editorial hairlines */
-.editorial-border {
-  border: 1px solid rgba(155, 144, 123, 0.22);
+/* Clean hairlines and minimal borders */
+.hairline-b {
+  border-bottom: 1px solid rgba(155, 144, 123, 0.2);
 }
 
-.editorial-card {
-  background: rgba(239, 236, 230, 0.7);
-  backdrop-filter: blur(12px);
+.hairline-t {
+  border-top: 1px solid rgba(155, 144, 123, 0.2);
+}
+
+.hairline-all {
   border: 1px solid rgba(155, 144, 123, 0.2);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.editorial-card:hover {
-  border-color: rgba(155, 144, 123, 0.5);
-  box-shadow: 0 12px 32px -8px rgba(22, 24, 19, 0.08);
 }
 
 /* Custom scrollbar */

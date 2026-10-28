@@ -1,3 +1,4 @@
+import { Toaster } from 'sonner';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Sustentabilidad } from './components/Sustentabilidad';
@@ -15,6 +16,7 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 export function App() {
   return (
     <div className="min-h-screen bg-[#F8F7F3] text-[#1C1E1A] selection:bg-[#9B907B]/30 selection:text-[#1C1E1A]">
+      <Toaster richColors position="top-right" />
       <CustomCursor />
       <Header />
       <main>
