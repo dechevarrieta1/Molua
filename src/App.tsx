@@ -10,6 +10,7 @@ import { InstagramFeed } from './components/InstagramFeed';
 import { Contacto } from './components/Contacto';
 import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 export function App() {
   return (
@@ -28,6 +29,7 @@ export function App() {
         <Contacto />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
