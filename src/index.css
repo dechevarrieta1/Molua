@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-pantone-7531: #9B907B;
+    --color-olive-dark: #161813;
+    --color-olive-leaf: #525B44;
+    --color-gold-oil: #C5A059;
+    --color-paper: #F8F7F3;
+    --color-stone: #EFECE6;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F8F7F3;
+    color: #1C1E1A;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'Space Mono', monospace;
+  }
+}
+
+/* Analog paper texture overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism and editorial hairlines */
+.editorial-border {
+  border: 1px solid rgba(155, 144, 123, 0.22);
+}
+
+.editorial-card {
+  background: rgba(239, 236, 230, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(155, 144, 123, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  border-color: rgba(155, 144, 123, 0.5);
+  box-shadow: 0 12px 32px -8px rgba(22, 24, 19, 0.08);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F7F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #9B907B;
+  border-radius: 3px;
+}

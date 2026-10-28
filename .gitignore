@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Production build
+dist/
+dist-ssr/
+*.local
+
+# Editor and OS
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.idea/
+.vscode/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sensitive and heavy source archives
+*.zip
+*Dominio y Hosting*
+*.ai
+*BANNER MOLUA-01.jpg
+Primeros archivos subidos para Blond/
+.env
+.env.production
+
