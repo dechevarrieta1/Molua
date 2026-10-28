@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Clock, MessageCircle, X } from 'lucide-react';
 import { MOLUA_DATA } from '../data/moluaContent';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 export const Turismo: React.FC = () => {
   const [activePhoto, setActivePhoto] = useState<{ src: string; title: string; caption: string } | null>(null);
+
+  useLockBodyScroll(Boolean(activePhoto), () => setActivePhoto(null));
 
   return (
     <section id="turismo" className="py-24 md:py-36 relative paper-grain">

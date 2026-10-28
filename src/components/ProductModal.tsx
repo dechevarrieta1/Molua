@@ -1,5 +1,6 @@
 import { X, Download, MessageCircle, Award, Droplets, Utensils, Wind, Eye } from 'lucide-react';
 import type { ProductItem } from '../data/moluaContent';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 interface ProductModalProps {
   product: ProductItem | null;
@@ -7,12 +8,17 @@ interface ProductModalProps {
 }
 
 export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
+  useLockBodyScroll(Boolean(product), onClose);
+
   if (!product) return null;
 
   const whatsappInquiry = `https://wa.me/5492616811168?text=Hola%20Oliv%C3%ADcola%20Molu%C3%A1%2C%20quisiera%20consultar%20por%20el%20producto%3A%20${encodeURIComponent(product.name)}`;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
+    >
       <div
         className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#F8F7F3] rounded-3xl border border-[#9B907B]/40 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
