@@ -244,15 +244,7 @@ export const HomePage: React.FC = () => {
               </h2>
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="flex text-amber-500">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-              <span className="text-sm font-semibold text-[#1C1E1A]">5.0 en Google</span>
-              <span className="text-xs text-[#706E66]">• Opiniones verificadas</span>
-            </div>
+
           </div>
 
           {/* Testimonios limpios con la estética sobria original */}
