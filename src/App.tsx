@@ -1,38 +1,42 @@
+import React from 'react';
 import { Toaster } from 'sonner';
+import { NavigationProvider, useNavigation } from './context/NavigationContext';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Sustentabilidad } from './components/Sustentabilidad';
-import { Nosotros } from './components/Nosotros';
-import { ProductsCatalog } from './components/ProductsCatalog';
-import { VinoRenill } from './components/VinoRenill';
-import { Turismo } from './components/Turismo';
-import { TerroirMap } from './components/TerroirMap';
-import { InstagramFeed } from './components/InstagramFeed';
-import { Contacto } from './components/Contacto';
+import { HomePage } from './pages/HomePage';
+import { NosotrosPage } from './pages/NosotrosPage';
+import { ProductosPage } from './pages/ProductosPage';
+import { TurismoPage } from './pages/TurismoPage';
+import { ContactoPage } from './pages/ContactoPage';
 import { Footer } from './components/Footer';
-import { CustomCursor } from './components/CustomCursor';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+
+const PageContent: React.FC = () => {
+  const { currentRoute } = useNavigation();
+
+  return (
+    <main className="min-h-[70vh]">
+      {currentRoute === 'home' && <HomePage />}
+      {currentRoute === 'nosotros' && <NosotrosPage />}
+      {currentRoute === 'productos' && <ProductosPage />}
+      {currentRoute === 'turismo' && <TurismoPage />}
+      {currentRoute === 'contacto' && <ContactoPage />}
+    </main>
+  );
+};
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#F8F7F3] text-[#1C1E1A] selection:bg-[#9B907B]/30 selection:text-[#1C1E1A]">
-      <Toaster richColors position="top-right" />
-      <CustomCursor />
-      <Header />
-      <main>
-        <Hero />
-        <Sustentabilidad />
-        <Nosotros />
-        <ProductsCatalog />
-        <VinoRenill />
-        <Turismo />
-        <TerroirMap />
-        <InstagramFeed />
-        <Contacto />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+    <NavigationProvider>
+      <div className="min-h-screen bg-[#FAF9F5] text-[#2C2A26] flex flex-col font-light selection:bg-[#9B907B]/20 selection:text-[#1C1E1A]">
+        <Toaster richColors position="top-right" />
+        <Header />
+        <div className="flex-1">
+          <PageContent />
+        </div>
+        <Footer />
+        <FloatingWhatsApp />
+      </div>
+    </NavigationProvider>
   );
 }
 

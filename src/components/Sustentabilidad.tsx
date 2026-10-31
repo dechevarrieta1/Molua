@@ -1,29 +1,42 @@
 import { Cpu, Sun, RefreshCw, Star, ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { MOLUA_DATA } from '../data/moluaContent';
 
 export const Sustentabilidad: React.FC = () => {
   return (
-    <section id="sustentabilidad" className="py-24 md:py-36 bg-[#EFECE6]/40 border-y border-[#9B907B]/20 relative">
+    <section id="sustentabilidad" className="py-24 md:py-36 bg-[#EFECE6]/40 dark:bg-[#141712]/50 border-y border-[#9B907B]/20 dark:border-[#9B907B]/30 relative transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7 }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8"
+        >
           <div className="max-w-3xl">
-            <span className="text-xs sm:text-sm font-mono tracking-widest text-[#9B907B] uppercase block mb-3 font-semibold">
+            <span className="text-xs sm:text-sm font-mono tracking-widest text-[#9B907B] dark:text-[#C5A059] uppercase block mb-3 font-semibold">
               {MOLUA_DATA.sostenibilidad.badge}
             </span>
-            <h2 className="text-4xl sm:text-6xl font-serif text-[#1C1E1A] leading-[1.1]">
+            <h2 className="text-4xl sm:text-6xl font-serif text-[#1C1E1A] dark:text-[#F8F7F3] leading-[1.1]">
               {MOLUA_DATA.sostenibilidad.title}
             </h2>
           </div>
-          <p className="text-base sm:text-lg text-[#595751] max-w-md font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-[#595751] dark:text-[#CBC7BE] max-w-md font-light leading-relaxed">
             {MOLUA_DATA.sostenibilidad.desc}
           </p>
-        </div>
+        </motion.div>
 
         {/* Process Showcase: Photo 004 & Large Editorial Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-28">
           {/* Centrifugal Plant Photo 004 */}
-          <div className="lg:col-span-7 relative group overflow-hidden rounded-2xl border border-[#9B907B]/20 shadow-md">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-7 relative group overflow-hidden rounded-2xl border border-[#9B907B]/20 dark:border-[#9B907B]/35 shadow-md"
+          >
             <img
               src="/images/terroir/004.webp"
               alt="Planta de extracción centrífuga en frío de Olivícola Moluá"
@@ -38,50 +51,74 @@ export const Sustentabilidad: React.FC = () => {
                 Decanter centrífugo de dos fases: extracción en frío a menos de 27 °C que resguarda intactos los polifenoles y aromas primarios.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Pillars List (Generous, readable, uncrowded) */}
           <div className="lg:col-span-5 flex flex-col gap-8">
-            <div className="p-8 rounded-2xl bg-[#F8F7F3] border border-[#9B907B]/20 shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#9B907B]/15 text-[#9B907B] flex items-center justify-center mb-4">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6 }}
+              className="p-8 rounded-2xl bg-[#F8F7F3] dark:bg-[#1C2018] border border-[#9B907B]/20 dark:border-[#9B907B]/35 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="w-12 h-12 rounded-xl bg-[#9B907B]/15 dark:bg-[#9B907B]/25 text-[#9B907B] dark:text-[#C5A059] flex items-center justify-center mb-4">
                 <Cpu className="w-6 h-6" />
               </div>
-              <h3 className="text-2xl font-serif font-bold text-[#1C1E1A] mb-3">
+              <h3 className="text-2xl font-serif font-bold text-[#1C1E1A] dark:text-[#F8F7F3] mb-3">
                 Extracción en Frío Continua
               </h3>
-              <p className="text-base text-[#595751] leading-relaxed">
+              <p className="text-base text-[#595751] dark:text-[#CBC7BE] leading-relaxed">
                 Molienda dentro de las 24 horas de la cosecha manual. El aceite es separado por centrifugación mecánica sin aditivos químicos ni choque térmico, garantizando acidez inferior al 0.3%.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-8 rounded-2xl bg-[#F8F7F3] border border-[#9B907B]/20 shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#525B44]/15 text-[#525B44] flex items-center justify-center mb-4">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="p-8 rounded-2xl bg-[#F8F7F3] dark:bg-[#1C2018] border border-[#9B907B]/20 dark:border-[#9B907B]/35 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="w-12 h-12 rounded-xl bg-[#525B44]/15 dark:bg-[#525B44]/30 text-[#525B44] dark:text-[#84936F] flex items-center justify-center mb-4">
                 <Sun className="w-6 h-6" />
               </div>
-              <h3 className="text-2xl font-serif font-bold text-[#1C1E1A] mb-3">
+              <h3 className="text-2xl font-serif font-bold text-[#1C1E1A] dark:text-[#F8F7F3] mb-3">
                 Energías Naturales Renovables
               </h3>
-              <p className="text-base text-[#595751] leading-relaxed">
+              <p className="text-base text-[#595751] dark:text-[#CBC7BE] leading-relaxed">
                 Incorporamos energía solar limpia para abastecer el ciclo de producción en nuestra finca de Lunlunta, minimizando el impacto ambiental en el oasis mendocino.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-8 rounded-2xl bg-[#F8F7F3] border border-[#9B907B]/20 shadow-sm">
-              <div className="w-12 h-12 rounded-xl bg-[#C5A059]/15 text-[#C5A059] flex items-center justify-center mb-4">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="p-8 rounded-2xl bg-[#F8F7F3] dark:bg-[#1C2018] border border-[#9B907B]/20 dark:border-[#9B907B]/35 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="w-12 h-12 rounded-xl bg-[#C5A059]/15 dark:bg-[#C5A059]/25 text-[#C5A059] flex items-center justify-center mb-4">
                 <RefreshCw className="w-6 h-6" />
               </div>
-              <h3 className="text-2xl font-serif font-bold text-[#1C1E1A] mb-3">
+              <h3 className="text-2xl font-serif font-bold text-[#1C1E1A] dark:text-[#F8F7F3] mb-3">
                 Aprovechamiento de Residuos
               </h3>
-              <p className="text-base text-[#595751] leading-relaxed">
+              <p className="text-base text-[#595751] dark:text-[#CBC7BE] leading-relaxed">
                 El orujo y los restos de poda se reincorporan a la tierra en forma de compost orgánico, cerrando el ciclo biológico sin generar desperdicios industriales.
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Google Reviews Block (Grand Scale, High Legibility) */}
-        <div className="p-10 sm:p-14 rounded-3xl bg-[#141712] text-[#F8F7F3] border border-[#9B907B]/30 relative overflow-hidden shadow-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.8 }}
+          className="p-10 sm:p-14 rounded-3xl bg-[#141712] dark:bg-[#181C15] text-[#F8F7F3] border border-[#9B907B]/30 dark:border-[#9B907B]/40 relative overflow-hidden shadow-2xl"
+        >
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#9B907B]/25 pb-8 lg:pb-0 lg:pr-10">
               <span className="text-xs sm:text-sm font-mono tracking-widest text-[#C5A059] uppercase block mb-3 font-semibold">
@@ -111,7 +148,7 @@ export const Sustentabilidad: React.FC = () => {
 
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
               {MOLUA_DATA.reviews.map((rev, idx) => (
-                <div key={idx} className="flex flex-col justify-between p-6 rounded-2xl bg-white/5 border border-white/10">
+                <div key={idx} className="flex flex-col justify-between p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#9B907B]/40 transition-colors">
                   <div>
                     <div className="flex items-center text-amber-400 mb-3">
                       {[...Array(rev.rating)].map((_, i) => (
@@ -130,7 +167,7 @@ export const Sustentabilidad: React.FC = () => {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

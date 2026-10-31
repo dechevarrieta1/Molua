@@ -57,13 +57,7 @@
       content="https://aceitemolua.com.ar/images/terroir/001.webp"
     />
 
-    <!-- Google Fonts: Playfair Display + Inter + Space Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Tipografías institucionales locales servidas desde /fonts/ -->
 
     <script type="application/ld+json">
       {
@@ -105,9 +99,24 @@
         "priceRange": "$$"
       }
     </script>
+
+    <!-- Theme Initialization Script (Zero Flash) -->
+    <script>
+      (function () {
+        try {
+          const stored = localStorage.getItem('molua-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
   </head>
   <body
-    class="bg-[#F8F7F3] text-[#1C1E1A] antialiased selection:bg-[#9B907B]/30 selection:text-[#1C1E1A]"
+    class="bg-[#F8F7F3] text-[#1C1E1A] dark:bg-[#121410] dark:text-[#F8F7F3] transition-colors duration-300 antialiased selection:bg-[#9B907B]/30 selection:text-[#1C1E1A] dark:selection:text-[#F8F7F3]"
   >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

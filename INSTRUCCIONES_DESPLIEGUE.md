@@ -41,8 +41,43 @@
 
 ---
 
+## Configuración del Envío de Correos (SMTP de Google / Gmail Gratuito)
+
+El sistema incluye envío real de correos electrónicos con plantillas HTML de alta gama (con paleta terroir y sello IG Mendoza) mediante la API SMTP de Google.
+
+### ¿Cómo configurarlo en Plesk en 1 minuto?
+
+1. **Obtener la Contraseña de Aplicación de Google:**
+   - Ingresar a la cuenta de Google/Gmail emisora en: [https://myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
+   - *(Requiere tener activada la Verificación en 2 pasos en la cuenta de Google).*
+   - Crear una nueva contraseña de aplicación (nombre: `Web Molua`).
+   - Google te mostrará un código de 16 caracteres (ejemplo: `abcd efgh ijkl mnop`).
+
+2. **Configurar el archivo en Plesk:**
+   - En el Administrador de archivos de Plesk, dentro de `httpdocs/api/`, verás el archivo `config.example.php`.
+   - Renombrarlo o copiarlo a `config.php`.
+   - Editarlo y colocar tu correo y la contraseña de 16 caracteres:
+     ```php
+     return [
+         'smtp_host' => 'smtp.gmail.com',
+         'smtp_port' => 465,
+         'smtp_secure' => 'ssl',
+         'smtp_user' => 'tu-correo@gmail.com',
+         'smtp_pass' => 'abcdefghijklmnop',
+         'notification_email' => 'info@aceitemolua.com.ar',
+         'from_name' => 'Olivícola Moluá - Finca Lunlunta'
+     ];
+     ```
+   - Guardar los cambios. ¡Listo! Cada consulta web enviará automáticamente:
+     1. **Alerta a la Administración:** Con ficha del visitante, mensaje y botones para responder en un clic por WhatsApp o correo.
+     2. **Confirmación al Visitante:** Con agradecimiento institucional, ubicación en Lunlunta y resumen de su consulta.
+
+---
+
 ## Características Técnicas Incluidas en el Build:
+- **Envío de Correos con Google SMTP:** Endpoint nativo en `/api/send-email.php` con plantillas HTML responsivas y compatible con Nodemailer en Node.js y Sockets SSL en PHP.
 - **Redirección HTTPS y Caché de Alto Rendimiento:** `.htaccess` preconfigurado con reglas de compresión Gzip/Deflate y caché de 1 año para activos estáticos e imágenes WebP.
 - **Descargas Técnicas Activas:** Fichas técnicas oficiales en `/docs/` para Corte Único, 100% Arauco, 100% Nevadillo, Bag in Box 3L, Albahaca, Limón y Finas Hierbas.
-- **Conversión Directa a WhatsApp:** Enlaces optimizados hacia el número oficial `+54 (0261) 156811168` con mensajes predefinidos por cada producto y experiencia de turismo.
+- **Conversión Directa a WhatsApp:** Enlaces optimizados hacia el número oficial `+54 9 261 681-1168` con mensajes predefinidos por cada producto y experiencia de turismo.
 - **SEO & Microdatos:** JSON-LD schema institucional, Open Graph para redes sociales, sitemap.xml y robots.txt indexables.
+

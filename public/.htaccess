@@ -1,10 +1,27 @@
 # Apache / Plesk Configuration for Olivícola Moluá (aceitemolua.com.ar)
 
+# 0. Deny Direct Web Access to Sensitive Files and Configs
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op]|env)|config\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
 # 1. Force HTTPS
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Block direct web access to config.php via rewrite as well
+  RewriteRule ^api/config\.php$ - [F,L]
+
+  # Allow direct execution of API PHP endpoints
+  RewriteRule ^api/send-email/?$ api/send-email.php [L,QSA]
 
   # SPA Routing Fallback
   RewriteBase /

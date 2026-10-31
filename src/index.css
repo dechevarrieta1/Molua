@@ -1,13 +1,35 @@
+@import "./fonts.css";
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-pantone-7531: #9B907B;
+  --color-olive-dark: #141712;
+  --color-olive-leaf: #4A533C;
+  --color-gold-oil: #C5A059;
+  --color-paper: #F8F7F3;
+  --color-stone: #EFECE6;
+  --color-carbon-dark: #121410;
+  --color-carbon-surface: #1B1E17;
+  --color-carbon-card: #22261E;
+}
 
 @layer base {
   :root {
-    --color-pantone-7531: #9B907B;
-    --color-olive-dark: #141712;
-    --color-olive-leaf: #4A533C;
-    --color-gold-oil: #C5A059;
-    --color-paper: #F8F7F3;
-    --color-stone: #EFECE6;
+    --bg-page: #F8F7F3;
+    --bg-surface: #EFECE6;
+    --text-primary: #1C1E1A;
+    --text-muted: #6E6B63;
+    --border-subtle: rgba(155, 144, 123, 0.22);
+  }
+
+  .dark {
+    --bg-page: #121410;
+    --bg-surface: #1B1E17;
+    --text-primary: #F8F7F3;
+    --text-muted: #A6A298;
+    --border-subtle: rgba(155, 144, 123, 0.28);
   }
 
   html {
@@ -28,19 +50,22 @@
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #F8F7F3;
-    color: #1C1E1A;
-    line-height: 1.68;
-    letter-spacing: -0.01em;
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 300;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.7;
+    letter-spacing: 0.01em;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  h1, h2, h3, h4, .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
-    letter-spacing: -0.025em;
+  h1, h2, h3, h4, .font-serif, .font-display {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    letter-spacing: 0.02em;
+    font-weight: 400;
   }
 
   .font-mono {
@@ -49,22 +74,52 @@
   }
 }
 
-/* Analog paper texture overlay */
+/* Analog paper texture overlay for light & dark */
 .paper-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
+.dark .paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+/* Subtle Golden Sheen on Hover / Active */
+.gold-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.gold-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent,
+    rgba(197, 160, 89, 0.12),
+    transparent
+  );
+  transform: rotate(30deg) translateY(-100%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+.gold-sheen:hover::after {
+  transform: rotate(30deg) translateY(100%);
+}
+
 /* Clean hairlines and minimal borders */
 .hairline-b {
-  border-bottom: 1px solid rgba(155, 144, 123, 0.2);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .hairline-t {
-  border-top: 1px solid rgba(155, 144, 123, 0.2);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .hairline-all {
-  border: 1px solid rgba(155, 144, 123, 0.2);
+  border: 1px solid var(--border-subtle);
 }
 
 /* Custom scrollbar */
@@ -72,9 +127,12 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8F7F3;
+  background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
   background: #9B907B;
   border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
 }
