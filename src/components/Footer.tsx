@@ -110,7 +110,7 @@ export const Footer: React.FC = () => {
 
         {/* Barra inferior de copyright */}
         <div className="pt-8 border-t border-[#35332E] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#706E66]">
-          <p>© {new Date().getFullYear()} Olivícola Moluá. Todos los derechos reservados.</p>
+          <p>© 2026 Olivícola Moluá. Todos los derechos reservados.</p>
           <p className="tracking-wide">Lunlunta, Maipú, Mendoza, Argentina</p>
         </div>
       </div>

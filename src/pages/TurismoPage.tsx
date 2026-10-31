@@ -37,25 +37,24 @@ export const TurismoPage: React.FC = () => {
               alt={TOURISM_GALLERY[activePhoto].title}
               className="w-full h-full object-cover transition-opacity duration-300"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 text-white text-xs sm:text-sm font-light drop-shadow-xs">
-              {TOURISM_GALLERY[activePhoto].title}
-            </div>
 
             <button
               onClick={() => setActivePhoto((prev) => (prev === 0 ? TOURISM_GALLERY.length - 1 : prev - 1))}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/70 hover:bg-white text-[#1C1E1A] flex items-center justify-center cursor-pointer shadow-xs transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-[#1C1E1A] flex items-center justify-center cursor-pointer shadow-xs transition-colors"
               aria-label="Foto anterior"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => setActivePhoto((prev) => (prev + 1) % TOURISM_GALLERY.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/70 hover:bg-white text-[#1C1E1A] flex items-center justify-center cursor-pointer shadow-xs transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-[#1C1E1A] flex items-center justify-center cursor-pointer shadow-xs transition-colors"
               aria-label="Foto siguiente"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
+          </div>
+          <div className="text-xs text-[#706E66] font-light tracking-wide px-1">
+            {TOURISM_GALLERY[activePhoto].title}
           </div>
 
           {/* Miniaturas de la galería */}
