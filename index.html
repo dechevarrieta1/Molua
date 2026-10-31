@@ -62,41 +62,81 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Olivícola Moluá",
-        "image": "https://aceitemolua.com.ar/brand/molua-logo-color.png",
-        "@id": "https://aceitemolua.com.ar",
-        "url": "https://aceitemolua.com.ar",
-        "telephone": "+542616811168",
-        "email": "aceitemolua@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "La Falda 188 (a 150m de Franklin Villanueva)",
-          "addressLocality": "Lunlunta, Maipú",
-          "addressRegion": "Mendoza",
-          "postalCode": "M5513",
-          "addressCountry": "AR"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -33.0235,
-          "longitude": -68.8248
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday"
-          ],
-          "opens": "09:00",
-          "closes": "18:00"
-        },
-        "sameAs": ["https://www.instagram.com/aceitemolua"],
-        "priceRange": "$$"
+        "@graph": [
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://aceitemolua.com.ar/#business",
+            "name": "Olivícola Moluá",
+            "alternateName": "Aceite de Oliva Moluá",
+            "image": "https://aceitemolua.com.ar/brand/molua-logo-color.png",
+            "url": "https://aceitemolua.com.ar",
+            "telephone": "+542616811168",
+            "email": "aceitemolua@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "La Falda 188 (a 150m de Franklin Villanueva)",
+              "addressLocality": "Lunlunta, Maipú",
+              "addressRegion": "Mendoza",
+              "postalCode": "M5513",
+              "addressCountry": "AR"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -33.0235,
+              "longitude": -68.8248
+            },
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            "sameAs": [
+              "https://www.instagram.com/aceitemolua"
+            ],
+            "priceRange": "$$",
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "bestRating": "5",
+              "worstRating": "1",
+              "ratingCount": "95",
+              "reviewCount": "40"
+            }
+          },
+          {
+            "@type": "Product",
+            "@id": "https://aceitemolua.com.ar/#corte-unico",
+            "name": "Aceite de Oliva Virgen Extra Moluá Corte Único",
+            "description": "Blend insignia de partidas limitadas elaborado en Lunlunta, Maipú, con sello de calidad Indicación Geográfica Mendoza (IG Mendoza). Galardonado con el 1.º Puesto y Mejor Aceite de Oliva Virgen Extra del País en el concurso Experiencias del Sabor de Caminos y Sabores.",
+            "image": "https://aceitemolua.com.ar/images/terroir/004.webp",
+            "brand": {
+              "@type": "Brand",
+              "name": "Olivícola Moluá"
+            },
+            "award": "1.º Puesto al Mejor Aceite de Oliva Virgen Extra del País - Feria Caminos y Sabores",
+            "category": "Aceite de Oliva Virgen Extra",
+            "offers": {
+              "@type": "Offer",
+              "availability": "https://schema.org/InStock",
+              "priceCurrency": "ARS",
+              "url": "https://aceitemolua.com.ar"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "bestRating": "5",
+              "ratingCount": "45"
+            }
+          }
+        ]
       }
     </script>
 
