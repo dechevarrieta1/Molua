@@ -311,20 +311,10 @@ export const HomePage: React.FC = () => {
                 Lo que dicen nuestros visitantes
               </h2>
             </div>
-
-            <div className="flex items-center gap-2.5">
-              <div className="flex text-amber-500">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-              <span className="text-sm font-semibold text-[#1C1E1A]">5.0 en Google</span>
-              <span className="text-xs text-[#706E66]">• Opiniones reales</span>
-            </div>
           </div>
 
           {/* Distinción Nacional: Caminos y Sabores */}
-          <div className="p-6 sm:p-7 rounded-lg bg-[#FAF9F5] border border-[#E8E4DC] flex flex-col md:flex-row md:items-center justify-between gap-4">
+          {/* <div className="p-6 sm:p-7 rounded-lg bg-[#FAF9F5] border border-[#E8E4DC] flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#9B907B]">
                 RECONOCIMIENTO NACIONAL • FERIA CAMINOS Y SABORES
@@ -337,15 +327,15 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
             <a
-              href="https://www.caminosysabores.com.ar"
+              href="https://caminosysabores.com.ar/prensa/un-viaje-de-sabores-y-tradicion-el-legado-de-una-familia-mendocina-en-la-industria-del-aceite-de-oliva/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors shrink-0"
             >
-              <span>caminosysabores.com.ar</span>
+              <span>Leer nota en Caminos y Sabores</span>
               <ExternalLink className="w-3.5 h-3.5 text-[#525B44]" />
             </a>
-          </div>
+          </div> */}
 
           {/* Reseñas 100% reales de visitantes de Google Maps */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -428,7 +418,7 @@ export const HomePage: React.FC = () => {
             <p className="text-sm text-[#706E66] font-light leading-relaxed">
               Nuestro blend insignia <strong className="font-medium text-[#1C1E1A]">Moluá Corte Único</strong> cuenta con el sello distintivo de calidad de la <strong className="font-medium text-[#1C1E1A]">Indicación Geográfica Mendoza (IG Mendoza)</strong> y fue galardonado con el 1.º Puesto al Mejor Aceite de Oliva Virgen Extra del país en el concurso <em>«Experiencias del Sabor»</em> de la feria{' '}
               <a
-                href="https://www.caminosysabores.com.ar"
+                href="https://caminosysabores.com.ar/prensa/un-viaje-de-sabores-y-tradicion-el-legado-de-una-familia-mendocina-en-la-industria-del-aceite-de-oliva/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#525B44] underline hover:text-[#1C1E1A] font-medium inline-flex items-center gap-1"
