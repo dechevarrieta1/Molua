@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, MapPin, Mail, Phone, MessageCircle, ArrowRight, ExternalLink } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, MapPin, Mail, Phone, MessageCircle, ArrowRight, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext';
 
 const HERO_SLIDES = [
@@ -17,30 +17,95 @@ const HERO_SLIDES = [
   }
 ];
 
-const GOOGLE_REVIEWS = [
+interface Review {
+  author: string;
+  badge?: string;
+  rating: number;
+  text: string;
+  date: string;
+}
+
+const REAL_GOOGLE_REVIEWS: Review[] = [
   {
-    author: 'Mariana Gomez',
+    author: 'Facundo Ferreyra',
+    badge: 'Local Guide',
     rating: 5,
-    text: 'Hermosa experiencia. La visita guiada por sus propios dueños es cálida, instructiva y apasionante. El aceite Arauco y el Corte Único son sublimes.',
-    date: 'Hace 2 meses'
+    date: 'Hace 3 años',
+    text: 'Una pequeña Olivícola con una gran propuesta. Esta Olivícola elabora excelentes aceites de olivas, todos los productos son de excelente calidad. Me encantó el saborizado con albahaca. Muy buena la atención y la explicación de cómo elaboran sus productos. Merece la pena ir a visitarlos.'
   },
   {
-    author: 'Carlos Benítez',
+    author: 'Carlos Rogel',
+    badge: 'Local Guide • Santa Cruz',
     rating: 5,
-    text: 'La calidez de Pablo y Vanina no tiene comparación. Explicaron todo el proceso en la almazara y la cata fue fantástica. 100% recomendable.',
-    date: 'Hace 3 meses'
+    date: 'Visita reciente',
+    text: 'Super recomendable. Pablo te atiende de maravilla, lo notamos que le pone pasión y dedicación al producto, el resultado excelente, un producto de primera calidad. Saludos desde Puerto Deseado, Santa Cruz.'
   },
   {
-    author: 'Sofía Rossi',
+    author: 'Ludmila Lon',
     rating: 5,
-    text: 'Un rincón mágico en Lunlunta. Calidad de nivel internacional con el encanto de una empresa familiar mendocina.',
-    date: 'Hace 1 mes'
+    date: 'Hace 1 año',
+    text: 'Visité la fábrica, excelente atención. Proyecto familiar que se nota le ponen pasión y dedicación para hacer excelentes productos. Si degustás este aceite, ya nada será lo mismo, ¡otro nivel! ¡Sigan así!'
   },
   {
-    author: 'Santiago Reinoso',
+    author: 'Pablo Savarro',
+    badge: 'Local Guide',
     rating: 5,
-    text: 'Visita obligada en Maipú. Cero comercial, muy familiar, personalizado y el blend Corte Único con sello IG Mendoza es insuperable.',
-    date: 'Hace 3 semanas'
+    date: 'Hace 2 años',
+    text: 'Hermosa experiencia. Probamos el mejor aceite de oliva de nuestras vidas y viendo cómo lo fabrican y el amor que le ponen a cada etapa, entendemos por qué es tan bueno. Muchas gracias Vanina por la visita con toda la paciencia.'
+  },
+  {
+    author: 'Ale B',
+    badge: 'Local Guide',
+    rating: 5,
+    date: 'Hace 4 años',
+    text: 'Espectacular. Una pequeña olivícola trabajada y atendida por sus dueños. Cuidan mucho la calidad del producto y se nota en el aroma y sabor exquisito de sus aceites. Excelente la visita guiada que hacen, con degustación incluida. Los recomiendo 100%.'
+  },
+  {
+    author: 'Ana Ruiz',
+    rating: 5,
+    date: 'Hace 6 meses',
+    text: 'Increíble atención y exquisita calidad los aceites. Trabajan en familia, están en todos los detalles. Muy bonito el lugar y su vista.'
+  },
+  {
+    author: 'Francisco Cortese',
+    badge: 'Local Guide',
+    rating: 5,
+    date: 'Hace 2 años',
+    text: 'Definitivamente Mendoza no es solo vinos. Si uno quiere aprender sobre el aceite de oliva, desde que la planta crece, hasta que se envasa, no dude en visitar este lugar.'
+  },
+  {
+    author: 'Aleidy Alfonzo',
+    rating: 5,
+    date: 'Hace 3 años',
+    text: 'Olivícola familiar donde sus dueños, Vanina y Pablo te atienden con esmero. Los aceites son de excelente calidad, son exquisitos, me encantó la degustación. La atención es de primera.'
+  },
+  {
+    author: 'Sebastian Garcia Burgos',
+    badge: 'Local Guide',
+    rating: 5,
+    date: 'Hace 8 años',
+    text: 'Hermosa experiencia. Participamos de la molienda y probamos el exquisito aceite arauco recién elaborado. Muy buena la atención de Vanina y Pablo.'
+  },
+  {
+    author: 'Fernando Bou',
+    badge: 'Local Guide',
+    rating: 5,
+    date: 'Visita reciente',
+    text: 'Unos capis los dueños... te asesoran con mucha onda.'
+  },
+  {
+    author: 'Demian Leandro',
+    badge: 'Local Guide',
+    rating: 5,
+    date: 'Hace 6 años',
+    text: 'Agradezco la atención y la pasión que demuestran en su trabajo, lo pasamos genial, degustamos y aprendimos la diferencia entre un aceite de oliva de verdad y el comercial. ¡La mejor para ustedes!'
+  },
+  {
+    author: 'Carla Gregor',
+    badge: 'Local Guide',
+    rating: 5,
+    date: 'Hace 8 años',
+    text: 'Atención impecable, cordial, muy clara la explicación de Pablo. El aceite de lo mejor, bien logrado, de mucha calidad. El blend y el aromatizado con albahaca exquisitos.'
   }
 ];
 
@@ -56,6 +121,7 @@ const INSTAGRAM_PHOTOS = [
 export const HomePage: React.FC = () => {
   const { navigate } = useNavigation();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [showAllReviews, setShowAllReviews] = useState(false);
 
   // Auto-avance suave del carrusel cada 6 segundos
   useEffect(() => {
@@ -72,6 +138,8 @@ export const HomePage: React.FC = () => {
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   };
+
+  const displayedReviews = showAllReviews ? REAL_GOOGLE_REVIEWS : REAL_GOOGLE_REVIEWS.slice(0, 6);
 
   return (
     <div className="bg-[#FAF9F5] text-[#2C2A26]">
@@ -230,7 +298,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============================================================== */}
-      {/* SECCIÓN 4: RESEÑAS DE GOOGLE / MAPS ("Que se vea bastante")    */}
+      {/* SECCIÓN 4: RESEÑAS REALES DE GOOGLE MAPS + CAMINOS Y SABORES   */}
       {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#E8E4DC] bg-[#FDFCFA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -244,12 +312,44 @@ export const HomePage: React.FC = () => {
               </h2>
             </div>
 
-
+            <div className="flex items-center gap-2.5">
+              <div className="flex text-amber-500">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <span className="text-sm font-semibold text-[#1C1E1A]">5.0 en Google</span>
+              <span className="text-xs text-[#706E66]">• Opiniones reales</span>
+            </div>
           </div>
 
-          {/* Testimonios limpios con la estética sobria original */}
+          {/* Distinción Nacional: Caminos y Sabores */}
+          <div className="p-6 sm:p-7 rounded-lg bg-[#FAF9F5] border border-[#E8E4DC] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-[#9B907B]">
+                RECONOCIMIENTO NACIONAL • FERIA CAMINOS Y SABORES
+              </span>
+              <h3 className="font-display text-lg sm:text-xl text-[#1C1E1A] font-normal">
+                1.º Puesto y Premio al Mejor Aceite de Oliva Virgen Extra del País
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5A5750] font-light">
+                Moluá Corte Único fue consagrado ganador en el concurso <em>«Experiencias del Sabor»</em> en el predio La Rural, Buenos Aires.
+              </p>
+            </div>
+            <a
+              href="https://www.caminosysabores.com.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors shrink-0"
+            >
+              <span>caminosysabores.com.ar</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#525B44]" />
+            </a>
+          </div>
+
+          {/* Reseñas 100% reales de visitantes de Google Maps */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {GOOGLE_REVIEWS.map((rev, idx) => (
+            {displayedReviews.map((rev, idx) => (
               <div
                 key={idx}
                 className="p-6 rounded-lg bg-[#FAF9F5] border border-[#E8E4DC] flex flex-col justify-between space-y-4 shadow-2xs"
@@ -266,21 +366,37 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="pt-3 border-t border-[#E8E4DC]/60 flex items-center justify-between text-xs text-[#706E66]">
-                  <span className="font-semibold text-[#1C1E1A]">{rev.author}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-semibold text-[#1C1E1A]">{rev.author}</span>
+                    {rev.badge && (
+                      <span className="text-[10px] text-[#9B907B] bg-white px-2 py-0.5 rounded border border-[#E8E4DC]">
+                        {rev.badge}
+                      </span>
+                    )}
+                  </div>
                   <span>{rev.date}</span>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="text-center pt-2">
+          {/* Controles para ver más reseñas y enlace a Google Maps */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <button
+              onClick={() => setShowAllReviews(!showAllReviews)}
+              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs uppercase tracking-wider font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors cursor-pointer"
+            >
+              <span>{showAllReviews ? 'Ver menos opiniones' : `Ver más opiniones (${REAL_GOOGLE_REVIEWS.length - 6} más)`}</span>
+              {showAllReviews ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            </button>
+
             <a
               href="https://www.google.com/maps/search/?api=1&query=Olivicola+Molua+Lunlunta+Mendoza"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#525B44] hover:text-[#1C1E1A] transition-colors"
             >
-              <span>Ver todas las reseñas en Google Maps</span>
+              <span>Ver todas en Google Maps</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -309,8 +425,17 @@ export const HomePage: React.FC = () => {
               El aceite de oliva virgen extra proviene de la molienda temprana de aceitunas recolectadas manualmente en su óptimo estado de madurez y procesadas inmediatamente mediante un sistema de extracción en frío. Su acidez menor al 0,3% es indicativa de su calidad.
             </p>
 
-            <p className="text-sm text-[#706E66] font-light">
-              Nuestro blend insignia <strong className="font-medium text-[#1C1E1A]">Moluá Corte Único</strong> cuenta con el sello distintivo de calidad de la <strong className="font-medium text-[#1C1E1A]">Indicación Geográfica Mendoza (IG Mendoza)</strong>.
+            <p className="text-sm text-[#706E66] font-light leading-relaxed">
+              Nuestro blend insignia <strong className="font-medium text-[#1C1E1A]">Moluá Corte Único</strong> cuenta con el sello distintivo de calidad de la <strong className="font-medium text-[#1C1E1A]">Indicación Geográfica Mendoza (IG Mendoza)</strong> y fue galardonado con el 1.º Puesto al Mejor Aceite de Oliva Virgen Extra del país en el concurso <em>«Experiencias del Sabor»</em> de la feria{' '}
+              <a
+                href="https://www.caminosysabores.com.ar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#525B44] underline hover:text-[#1C1E1A] font-medium inline-flex items-center gap-1"
+              >
+                <span>Caminos y Sabores</span>
+                <ExternalLink className="w-3 h-3 inline" />
+              </a>.
             </p>
 
             <div className="pt-2">
