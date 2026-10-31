@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, MapPin, Mail, Phone, MessageCircle, ArrowRight, ExternalLink } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, Mail, Phone, MessageCircle, ArrowRight, ExternalLink } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext';
 
 const HERO_SLIDES = [
@@ -17,27 +17,6 @@ const HERO_SLIDES = [
     image: '/images/terroir/003.webp',
     alt: 'Aceite de oliva virgen extra recién extraído en frío',
     caption: 'Extracción en frío continua a menos de 27 °C'
-  }
-];
-
-const GOOGLE_REVIEWS = [
-  {
-    author: 'Mariana Gomez',
-    rating: 5,
-    text: 'Hermosa experiencia. La visita guiada por sus propios dueños es cálida, instructiva y apasionante. El aceite Arauco y el Corte Único son sublimes.',
-    date: 'Hace 2 meses'
-  },
-  {
-    author: 'Carlos Benítez',
-    rating: 5,
-    text: 'La calidez de Pablo y Vanina no tiene comparación. Explicaron todo el proceso en la almazara y la cata fue fantástica. 100% recomendable.',
-    date: 'Hace 3 meses'
-  },
-  {
-    author: 'Sofía Rossi',
-    rating: 5,
-    text: 'Un rincón mágico en Lunlunta. Calidad de nivel internacional con el encanto de una empresa familiar mendocina.',
-    date: 'Hace 1 mes'
   }
 ];
 
@@ -146,22 +125,14 @@ export const HomePage: React.FC = () => {
       <section className="py-16 sm:py-24 border-b border-[#E8E4DC] bg-[#FDFCFA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Ilustración / Elemento visual */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="p-8 sm:p-12 rounded-2xl bg-[#F4F1EA] border border-[#E8E4DC] text-center max-w-sm">
-                <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[#525B44]/10 flex items-center justify-center text-[#525B44]">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12A10 10 0 0 1 12 2Z" />
-                    <path d="M12 6v6l4 2" />
-                    <path d="m8 14 3-3" />
-                  </svg>
-                </div>
-                <h4 className="font-display text-xl text-[#1C1E1A] mb-2 font-normal">
-                  Sustentabilidad Activa
-                </h4>
-                <p className="text-xs text-[#706E66] font-light leading-relaxed">
-                  Extracción en frío continua a menos de 27 °C, energías renovables y economía circular en el corazón de Lunlunta.
-                </p>
+            {/* Foto del proceso de extracción / sustentabilidad */}
+            <div className="lg:col-span-5">
+              <div className="rounded-lg overflow-hidden border border-[#E8E4DC] shadow-xs bg-[#EFECE6] aspect-4/3 sm:aspect-16/11">
+                <img
+                  src="/images/tourism/015.webp"
+                  alt="Extracción de aceite de oliva mediante un proceso moderno y sustentable en Olivícola Moluá"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
 
@@ -171,38 +142,11 @@ export const HomePage: React.FC = () => {
                 INNOVACIÓN Y SUSTENTABILIDAD
               </h2>
 
-              <p className="text-lg sm:text-xl text-[#4A4740] font-light leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#5A5750] font-light leading-relaxed">
                 Podrán vivenciar la experiencia de la extracción del aceite de oliva mediante un proceso moderno y sustentable.
               </p>
 
-              {/* BLOQUE DE RESEÑAS DE GOOGLE PARA DARLE IMPORTANCIA */}
-              <div className="pt-4 border-t border-[#E8E4DC]">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="flex text-amber-500">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-                  <span className="text-sm font-semibold text-[#1C1E1A]">5.0 en Google Reviews</span>
-                  <span className="text-xs text-[#706E66]">• 78 opiniones verificadas</span>
-                </div>
-
-                {/* Testimonios reales destacados */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-                  {GOOGLE_REVIEWS.slice(0, 2).map((rev, i) => (
-                    <div key={i} className="p-3.5 rounded-md bg-[#F8F7F3] border border-[#E8E4DC]/80 text-xs">
-                      <p className="text-[#4A4740] font-light italic mb-2">
-                        «{rev.text}»
-                      </p>
-                      <div className="text-[11px] font-semibold text-[#1C1E1A]">
-                        {rev.author} <span className="text-[#8C8880] font-normal">• {rev.date}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
+              <div className="pt-2">
                 <button
                   onClick={() => navigate('nosotros')}
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm tracking-wider uppercase font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors cursor-pointer group"
