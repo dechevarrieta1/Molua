@@ -8,7 +8,6 @@ import { ProductosPage } from './pages/ProductosPage';
 import { TurismoPage } from './pages/TurismoPage';
 import { ContactoPage } from './pages/ContactoPage';
 import { Footer } from './components/Footer';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 const PageContent: React.FC = () => {
   const { currentRoute } = useNavigation();
@@ -34,7 +33,6 @@ export function App() {
           <PageContent />
         </div>
         <Footer />
-        <FloatingWhatsApp />
       </div>
     </NavigationProvider>
   );
