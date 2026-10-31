@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "vite build",
+    "typecheck": "tsc -b",
     "package": "pnpm run build && cd dist && zip -FSr ../molua-production-ready.zip .",
     "lint": "oxlint",
     "preview": "vite preview"
@@ -29,7 +30,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.89.0",
     "tailwindcss": "^4.3.3",
-    "typescript": "~7.0.2",
+    "typescript": "^5.8.3",
     "vite": "^8.3.5"
   }
 }
