@@ -1,8 +1,9 @@
+import React from 'react';
 import { MapPin, Navigation, Car, Clock, ExternalLink } from 'lucide-react';
 import { MOLUA_DATA } from '../data/moluaContent';
 
 export const TerroirMap: React.FC = () => {
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Olivicola Molua La Falda 188 Lunlunta Maipu Mendoza')}`;
+  const googleMapsUrl = 'https://www.google.com/maps/place/Molu%C3%A1/@-33.0497306,-68.8139908,17z/data=!3m1!4b1!4m6!3m5!1s0x967e747f8b5995a3:0xc5a56ca1c08acb0b!8m2!3d-33.0497306!4d-68.8139908!16s%2Fg%2F11w7_f_wpx?entry=ttu';
 
   return (
     <section className="py-24 bg-[#EFECE6]/50 dark:bg-[#141712]/50 border-t border-[#9B907B]/20 dark:border-[#9B907B]/30 relative paper-grain transition-colors duration-300">
@@ -20,17 +21,17 @@ export const TerroirMap: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          {/* Interactive Map Frame / OpenStreetMap */}
+          {/* Interactive Map Frame */}
           <div className="lg:col-span-8 rounded-3xl overflow-hidden border border-[#9B907B]/30 dark:border-[#9B907B]/40 shadow-md min-h-[440px] sm:min-h-[520px] relative">
             <iframe
               title="Ubicación Olivícola Moluá en Lunlunta"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13386.13837920155!2d-68.835!3d-33.023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e0a8110b42f63%3A0x67db238b68aa4a85!2sLunlunta%2C%20Mendoza!5e0!3m2!1ses!2sar!4v1714000000000!5m2!1ses!2sar"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4733.341280713751!2d-68.81399078750924!3d-33.04973057699439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e747f8b5995a3%3A0xc5a56ca1c08acb0b!2zTW9sdcOh!5e1!3m2!1ses-419!2sar!4v1793715235592!5m2!1ses-419!2sar"
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: '440px' }}
               allowFullScreen={false}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               className="w-full h-full filter saturate-[0.85] contrast-[1.05] dark:opacity-90 transition-opacity"
             />
             {/* Overlay badge on map */}
@@ -59,24 +60,36 @@ export const TerroirMap: React.FC = () => {
                 <div className="flex items-start gap-4">
                   <MapPin className="w-6 h-6 text-[#9B907B] dark:text-[#C5A059] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs sm:text-sm font-mono font-bold uppercase text-[#1C1E1A] dark:text-[#F8F7F3] block mb-1">Dirección</span>
-                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE]">{MOLUA_DATA.brand.address}</p>
+                    <span className="text-xs sm:text-sm font-mono font-bold uppercase text-[#1C1E1A] dark:text-[#F8F7F3] block mb-1">
+                      Dirección
+                    </span>
+                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE]">
+                      {MOLUA_DATA.brand.address}
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <Car className="w-6 h-6 text-[#C5A059] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs sm:text-sm font-mono font-bold uppercase text-[#1C1E1A] dark:text-[#F8F7F3] block mb-1">Distancia</span>
-                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE]">25 minutos desde Mendoza Capital por Acceso Sur y Ruta 60.</p>
+                    <span className="text-xs sm:text-sm font-mono font-bold uppercase text-[#1C1E1A] dark:text-[#F8F7F3] block mb-1">
+                      Distancia
+                    </span>
+                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE]">
+                      25 minutos desde Mendoza Capital por Acceso Sur y Ruta 60.
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <Clock className="w-6 h-6 text-[#525B44] dark:text-[#84936F] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs sm:text-sm font-mono font-bold uppercase text-[#1C1E1A] dark:text-[#F8F7F3] block mb-1">Horarios con Reserva</span>
-                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE]">Lunes a Sábados de 09:00 a 18:00 hs previa coordinación.</p>
+                    <span className="text-xs sm:text-sm font-mono font-bold uppercase text-[#1C1E1A] dark:text-[#F8F7F3] block mb-1">
+                      Horarios con Reserva
+                    </span>
+                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE]">
+                      Lunes a Sábados de 09:00 a 18:00 hs previa coordinación.
+                    </p>
                   </div>
                 </div>
               </div>

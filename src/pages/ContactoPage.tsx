@@ -19,15 +19,16 @@ export const ContactoPage: React.FC = () => {
         {/* Mapa con reseñas */}
         <div className="rounded-lg overflow-hidden border border-[#E8E4DC] shadow-xs bg-white">
           <iframe
-            title="Mapa interactivo y reseñas de Olivícola Moluá"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13386.13837920155!2d-68.835!3d-33.023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e0a8110b42f63%3A0x67db238b68aa4a85!2sLunlunta%2C%20Mendoza!5e0!3m2!1ses!2sar!4v1714000000000!5m2!1ses!2sar"
-            width="100%"
-            height="380"
-            style={{ border: 0 }}
-            allowFullScreen={false}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+              title="Ubicación Olivícola Moluá en Lunlunta"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4733.341280713751!2d-68.81399078750924!3d-33.04973057699439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e747f8b5995a3%3A0xc5a56ca1c08acb0b!2zTW9sdcOh!5e1!3m2!1ses-419!2sar!4v1793715235592!5m2!1ses-419!2sar"
+              width="100%"
+              height="100%"
+              style={{ border: 0, minHeight: '440px' }}
+              allowFullScreen={false}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="w-full h-full filter saturate-[0.85] contrast-[1.05] dark:opacity-90 transition-opacity"
+            />
         </div>
 
         {/* Datos de contacto y Formulario */}
