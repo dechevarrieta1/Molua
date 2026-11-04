@@ -164,7 +164,7 @@ export function buildVisitorConfirmationEmail(data: InquiryEmailData): string {
           🌿 Finca & Almazara en Lunlunta
         </h3>
         <p style="margin:0 0 12px; font-size:13px; color:#595751; line-height:1.5;">
-          Elaboramos partidas limitadas de Aceite de Oliva Virgen Extra de alta gama (Corte Único con sello IG Mendoza, 100% Arauco y 100% Nevadillo) y ofrecemos degustaciones guiadas personalizadas con reserva previa.
+          Elaboramos partidas limitadas de Aceite de Oliva Virgen Extra de alta gama (Corte Único con sello IG Mendoza, Arauco y Nevadillo) y ofrecemos degustaciones guiadas personalizadas con reserva previa.
         </p>
         <p style="margin:0; font-size:13px; color:#1C1E1A; font-family:monospace;">
           📍 La Falda 188, Lunlunta, Maipú, Mendoza (a 25 min de la Ciudad).

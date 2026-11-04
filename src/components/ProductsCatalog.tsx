@@ -62,7 +62,7 @@ export const ProductsCatalog: React.FC = () => {
                 Aceite de Oliva Virgen Extra
               </h3>
               <p className="text-sm sm:text-base text-white/85 font-light max-w-md mb-4 leading-relaxed">
-                Corte Único con sello IG Mendoza, varietales 100% Arauco y 100% Nevadillo, y Bag in Box 3L.
+                Corte Único con sello IG Mendoza, varietales Arauco y Nevadillo, y Bag in Box 3L.
               </p>
               <span className="inline-flex items-center gap-2 text-sm font-mono text-[#C5A059] uppercase tracking-wider font-semibold group-hover:translate-x-1 transition-transform">
                 Ver variedad Virgen Extra <ChevronRight className="w-4 h-4" />

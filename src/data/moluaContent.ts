@@ -109,7 +109,7 @@ export const MOLUA_DATA = {
     },
     {
       id: 'arauco',
-      name: 'Moluá Varietal 100% Arauco',
+      name: 'Moluá Varietal Arauco',
       category: 'aove',
       categoryLabel: 'Aceite de Oliva Virgen Extra',
       badge: 'Varietal Argentino',
@@ -130,7 +130,7 @@ export const MOLUA_DATA = {
     },
     {
       id: 'nevadillo',
-      name: 'Moluá Varietal 100% Nevadillo',
+      name: 'Moluá Varietal Nevadillo',
       category: 'aove',
       categoryLabel: 'Aceite de Oliva Virgen Extra',
       badge: 'Elegancia & Sutileza',

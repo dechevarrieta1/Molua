@@ -36,7 +36,7 @@ const AOVE_PRODUCTS: Product[] = [
   },
   {
     id: 'arauco',
-    name: 'Moluá varietal 100% Arauco',
+    name: 'Moluá varietal Arauco',
     image: '/images/products/arauco.webp',
     hasIGMendoza: false,
     desc: 'Obtenido por molienda directa de aceitunas variedad Arauco en su óptimo estado de madurez. Rico en polifenoles. Su frutado a aceituna intenso con notas herbáceas, amargo y picante lo hace especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.',
@@ -50,7 +50,7 @@ const AOVE_PRODUCTS: Product[] = [
   },
   {
     id: 'nevadillo',
-    name: 'Moluá varietal 100% Nevadillo',
+    name: 'Moluá varietal Nevadillo',
     image: '/images/products/nevadillo.webp',
     hasIGMendoza: false,
     desc: 'Obtenido por molienda directa de aceitunas variedad Nevadillo en su óptimo estado de madurez. Su frutado complejo con aromas a hierbas recién cortadas y frutos secos, con picante medio lo convierte ideal para ensaladas, pizzas y pastas, exquisito con pan tostado y embutidos.',
@@ -166,9 +166,6 @@ export const ProductosPage: React.FC = () => {
                 <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal">
                   Aceite de Oliva virgen extra
                 </h3>
-                <p className="text-xs text-[#706E66] font-light mt-1">
-                  Corte Único IG Mendoza, Arauco, Nevadillo y Bag in Box 3L
-                </p>
               </div>
 
               <button
@@ -209,9 +206,6 @@ export const ProductosPage: React.FC = () => {
                 <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal">
                   Saborizados
                 </h3>
-                <p className="text-xs text-[#706E66] font-light mt-1">
-                  Molienda natural con Albahaca, Limón fresco y Finas Hierbas
-                </p>
               </div>
 
               <button
@@ -467,11 +461,8 @@ export const ProductosPage: React.FC = () => {
                 PEDIDOS & CONSULTAS
               </span>
               <h3 className="font-display text-2xl sm:text-3xl text-[#1C1E1A] font-normal">
-                Disfrutá nuestros aceites en tu mesa
+                Venta en la almazara y envíos a todo el país
               </h3>
-              <p className="text-sm text-[#5A5750] font-light leading-relaxed">
-                Hacemos envíos y ventas directas en finca en botellas y cajas cerradas. Consultanos por disponibilidad de partidas.
-              </p>
 
               <div className="space-y-3 pt-4 text-sm text-[#4A4740]">
                 <div className="flex items-start gap-3">

@@ -18,7 +18,7 @@ export const NosotrosPage: React.FC = () => {
         {/* Textos exactos del cliente con tipografía Open Sans 300 */}
         <div className="space-y-6 text-base sm:text-lg text-[#777777] font-light leading-[1.8]">
           <p className="text-justify">
-            Somos una empresa familiar ubicada en suelo mendocino, dedicada a la producción de aceite de oliva virgen extra desde el año 2009.
+            Somos una empresa familiar ubicada en suelo mendocino, dedicada a la extracción de aceite de oliva virgen extra desde el año 2009.
           </p>
           <p className="text-justify">
             Elaboramos partidas limitadas con materia prima de máxima calidad. Esto sumado al uso de última tecnología, a la formación continua y a la pasión con que lo hacemos, da como resultado aceites altamente premiados.

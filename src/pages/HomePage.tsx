@@ -80,20 +80,6 @@ const REAL_GOOGLE_REVIEWS: Review[] = [
     text: 'Olivícola familiar donde sus dueños, Vanina y Pablo te atienden con esmero. Los aceites son de excelente calidad, son exquisitos, me encantó la degustación. La atención es de primera.'
   },
   {
-    author: 'Sebastian Garcia Burgos',
-    badge: 'Local Guide',
-    rating: 5,
-    date: 'Hace 8 años',
-    text: 'Hermosa experiencia. Participamos de la molienda y probamos el exquisito aceite arauco recién elaborado. Muy buena la atención de Vanina y Pablo.'
-  },
-  {
-    author: 'Fernando Bou',
-    badge: 'Local Guide',
-    rating: 5,
-    date: 'Visita reciente',
-    text: 'Unos capis los dueños... te asesoran con mucha onda.'
-  },
-  {
     author: 'Demian Leandro',
     badge: 'Local Guide',
     rating: 5,
@@ -139,7 +125,7 @@ export const HomePage: React.FC = () => {
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   };
 
-  const displayedReviews = showAllReviews ? REAL_GOOGLE_REVIEWS : REAL_GOOGLE_REVIEWS.slice(0, 6);
+  const displayedReviews = showAllReviews ? REAL_GOOGLE_REVIEWS : REAL_GOOGLE_REVIEWS.slice(0, 2);
 
   return (
     <div className="bg-[#FAF9F5] text-[#2C2A26]">
@@ -208,52 +194,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============================================================== */}
-      {/* SECCIÓN 2: QUIÉNES SOMOS (Al principio, con foto general)      */}
-      {/* ============================================================== */}
-      <section className="py-16 sm:py-24 border-b border-[#E8E4DC] bg-[#FDFCFA]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Foto general del olivar centenario de Lunlunta (sin personas) */}
-            <div className="lg:col-span-5">
-              <div className="rounded-lg overflow-hidden border border-[#E8E4DC] shadow-xs bg-[#EFECE6] aspect-4/3 sm:aspect-16/11">
-                <img
-                  src="/images/terroir/002.webp"
-                  alt="Olivar centenario y terruño de Lunlunta en Olivícola Moluá"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-
-            {/* Contenido institucional exacto */}
-            <div className="lg:col-span-7 space-y-6">
-              <h2 className="font-display text-2xl sm:text-3xl text-[#1C1E1A] uppercase tracking-wider font-normal">
-                QUIÉNES SOMOS
-              </h2>
-
-              <p className="text-base sm:text-lg text-[#5A5750] font-light leading-relaxed">
-                Somos una empresa familiar ubicada en suelo mendocino, dedicada a la producción de aceite de oliva virgen extra desde el año 2009.
-              </p>
-
-              <p className="text-base sm:text-lg text-[#5A5750] font-light leading-relaxed">
-                Elaboramos partidas limitadas con materia prima de máxima calidad. Esto sumado al uso de última tecnología, a la formación continua y a la pasión con que lo hacemos, da como resultado aceites altamente premiados.
-              </p>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => navigate('nosotros')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm tracking-wider uppercase font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors cursor-pointer group"
-                >
-                  <span>VER MÁS…</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* SECCIÓN 3: INNOVACIÓN Y SUSTENTABILIDAD (Foto 015)             */}
+      {/* SECCIÓN 2: INNOVACIÓN Y SUSTENTABILIDAD (Foto 015)             */}
       {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#E8E4DC] bg-[#FAF9F5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -376,7 +317,7 @@ export const HomePage: React.FC = () => {
               onClick={() => setShowAllReviews(!showAllReviews)}
               className="inline-flex items-center gap-1.5 px-5 py-2 text-xs uppercase tracking-wider font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors cursor-pointer"
             >
-              <span>{showAllReviews ? 'Ver menos opiniones' : `Ver más opiniones (${REAL_GOOGLE_REVIEWS.length - 6} más)`}</span>
+              <span>{showAllReviews ? 'Ver menos opiniones' : `Ver más opiniones (${REAL_GOOGLE_REVIEWS.length - 2} más)`}</span>
               {showAllReviews ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
 
@@ -446,49 +387,45 @@ export const HomePage: React.FC = () => {
       {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#E8E4DC] bg-[#FDFCFA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="font-display text-3xl sm:text-4xl text-[#1C1E1A] font-normal tracking-wide">
-              Turismo
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-10">
-            <div className="md:col-span-5 space-y-4">
-              <div className="w-12 h-0.5 bg-[#9B907B]" />
-              <p className="text-lg sm:text-xl font-medium text-[#1C1E1A] leading-snug">
-                Una buena alternativa de turismo rural guiada por sus dueños
-              </p>
-              <div className="pt-2">
-                <button
-                  onClick={() => navigate('turismo')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm tracking-wider uppercase font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors cursor-pointer group"
-                >
-                  <span>VER MÁS…</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
-
-            <div className="md:col-span-7 space-y-4 text-base sm:text-lg text-[#5A5750] font-light leading-relaxed">
-              <p>
-                En una de las mejores zonas olivícolas, en Lunlunta, Maipú, a tan sólo 25km de la ciudad. Los invitamos a conocer todo acerca del aceite de oliva, visitar la planta de extracción y finalmente degustar los aceites.
-              </p>
-              <p>
-                Los esperamos con mucho gusto.
-              </p>
-              <p className="font-serif italic text-xl text-[#1C1E1A] pt-2">
-                — Vanina y Pablo
-              </p>
-            </div>
-          </div>
-
           {/* Foto 005 limpia sin texto */}
-          <div className="rounded-lg overflow-hidden shadow-xs border border-[#E8E4DC]">
+          <div className="mb-10 rounded-lg overflow-hidden shadow-xs border border-[#E8E4DC]">
             <img
               src="/images/terroir/005.webp"
               alt="Turismo rural y visitas guiadas en Olivícola Moluá, Lunlunta, Maipú"
-              className="w-full h-72 sm:h-96 object-cover"
+              className="w-full h-64 sm:h-96 object-cover"
             />
+          </div>
+
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-[#1C1E1A] font-normal tracking-wide">
+              Turismo
+            </h2>
+
+            <p className="text-lg sm:text-xl font-medium text-[#1C1E1A] leading-snug">
+              Una buena alternativa de turismo rural guiada por sus dueños
+            </p>
+
+            <p className="text-base sm:text-lg text-[#5A5750] font-light leading-relaxed">
+              En una de las mejores zonas olivícolas, en Lunlunta, Maipú, a tan sólo 25km de la ciudad. Los invitamos a conocer todo acerca del aceite de oliva, visitar la planta de extracción y finalmente degustar los aceites.
+            </p>
+
+            <p className="text-base sm:text-lg text-[#5A5750] font-light leading-relaxed">
+              Los esperamos con mucho gusto.
+            </p>
+
+            <p className="font-serif italic text-xl text-[#1C1E1A]">
+              — Vanina y Pablo
+            </p>
+
+            <div className="pt-2">
+              <button
+                onClick={() => navigate('turismo')}
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm tracking-wider uppercase font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] border border-[#9B907B]/30 rounded-sm transition-colors cursor-pointer group"
+              >
+                <span>VER MÁS…</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
