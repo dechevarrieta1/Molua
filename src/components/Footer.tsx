@@ -3,7 +3,11 @@ import { MapPin, Mail, Phone, MessageCircle, ExternalLink } from 'lucide-react';
 import { useNavigation, type Route } from '../context/NavigationContext';
 
 export const Footer: React.FC = () => {
-  const { navigate } = useNavigation();
+  const { currentRoute, navigate } = useNavigation();
+
+  if (currentRoute !== 'home') {
+    return null;
+  }
 
   const navItems: { route: Route; label: string }[] = [
     { route: 'home', label: 'Home' },
@@ -24,9 +28,6 @@ export const Footer: React.FC = () => {
               alt="Olivícola Moluá"
               className="h-10 w-auto opacity-95"
             />
-            <p className="text-xs text-[#A6A298] font-light leading-relaxed max-w-sm">
-              Empresa familiar en Lunlunta, Maipú, Mendoza. Aceite de oliva virgen extra de alta gama, extracción en frío y partidas limitadas desde 2009.
-            </p>
             <p className="text-xs text-[#9B907B] font-light italic">
               «Los esperamos con mucho gusto.» — Vanina y Pablo
             </p>

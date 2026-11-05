@@ -220,10 +220,6 @@ export const HomePage: React.FC = () => {
                 Podrán vivenciar la experiencia de la extracción del aceite de oliva mediante un proceso moderno y sustentable.
               </p>
 
-              <p className="text-base text-[#6E6B63] font-light leading-relaxed">
-                Cuidamos nuestro entorno incorporando energías naturales renovables, disminuyendo los residuos y generando un ciclo productivo sustentable en el corazón de Lunlunta.
-              </p>
-
               <div className="pt-2">
                 <button
                   onClick={() => navigate('nosotros')}
@@ -400,10 +396,6 @@ export const HomePage: React.FC = () => {
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-[#1C1E1A] font-normal tracking-wide">
               Turismo
             </h2>
-
-            <p className="text-lg sm:text-xl font-medium text-[#1C1E1A] leading-snug">
-              Una buena alternativa de turismo rural guiada por sus dueños
-            </p>
 
             <p className="text-base sm:text-lg text-[#5A5750] font-light leading-relaxed">
               En una de las mejores zonas olivícolas, en Lunlunta, Maipú, a tan sólo 25km de la ciudad. Los invitamos a conocer todo acerca del aceite de oliva, visitar la planta de extracción y finalmente degustar los aceites.

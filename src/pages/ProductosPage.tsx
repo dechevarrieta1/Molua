@@ -122,7 +122,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
 
 export const ProductosPage: React.FC = () => {
   // Estado para la categoría abierta: 'aove' | 'saborizados' | null
-  const [activeCategory, setActiveCategory] = useState<'aove' | 'saborizados' | null>('aove');
+  const [activeCategory, setActiveCategory] = useState<'aove' | 'saborizados' | null>(null);
   const [selectedProductModal, setSelectedProductModal] = useState<Product | null>(null);
 
   const toggleCategory = (cat: 'aove' | 'saborizados') => {
