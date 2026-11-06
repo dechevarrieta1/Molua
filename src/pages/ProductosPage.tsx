@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, FileText, Download, Check, MapPin, Mail, Phone, MessageCircle, X } from 'lucide-react';
-import { ContactForm } from '../components/ContactForm';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 interface TastingNotes {
   color: string;
@@ -23,7 +23,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: 'corte-unico',
     name: 'Moluá Corte Único',
-    image: '/images/products/corte-unico.webp',
+    image: '/images/products/Aceite corte unico.png',
     hasIGMendoza: true,
     desc: 'Cada año realizamos un corte especial de nuestros aceites varietales Nevadillo, Frantoio y Arauco logrando un blend que combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas. Este blend posee el sello distintivo de calidad de la Indicación geográfica Mendoza.',
     presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o caja 12 x 500ml)',
@@ -37,7 +37,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: 'arauco',
     name: 'Moluá varietal Arauco',
-    image: '/images/products/arauco.webp',
+    image: '/images/products/Aceite Arauco.png',
     hasIGMendoza: false,
     desc: 'Obtenido por molienda directa de aceitunas variedad Arauco en su óptimo estado de madurez. Rico en polifenoles. Su frutado a aceituna intenso con notas herbáceas, amargo y picante lo hace especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.',
     presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)',
@@ -51,7 +51,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: 'nevadillo',
     name: 'Moluá varietal Nevadillo',
-    image: '/images/products/nevadillo.webp',
+    image: '/images/products/Aceite Nevadillo.png',
     hasIGMendoza: false,
     desc: 'Obtenido por molienda directa de aceitunas variedad Nevadillo en su óptimo estado de madurez. Su frutado complejo con aromas a hierbas recién cortadas y frutos secos, con picante medio lo convierte ideal para ensaladas, pizzas y pastas, exquisito con pan tostado y embutidos.',
     presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)',
@@ -65,7 +65,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: 'bag-in-box',
     name: 'Moluá Bag in Box – Frutado medio',
-    image: '/images/products/bib-3l.webp',
+    image: '/images/products/Caja de aceite de oliva Moluá.png',
     hasIGMendoza: false,
     desc: 'Cada año realizamos un corte de nuestros aceites para obtener este aceite de oliva virgen extra de intensidad media. Debido a la cosecha de aceitunas en su punto óptimo de maduración, el envero, y sumado a su inmediata molienda obtenemos de frutado fresco y herbáceo, con notas de amargor y picante equilibrados. El envase bag in box proporciona una óptima conservación debido a la barrera anti oxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.',
     presentation: 'Bag in box de 3 litros',
@@ -82,7 +82,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
   {
     id: 'albahaca',
     name: 'Moluá a la Albahaca',
-    image: '/images/products/albahaca.webp',
+    image: '/images/products/Aceite a la Albahaca.png',
     desc: 'Obtenido por molienda directa de aceitunas y albahaca fresca, obteniéndose un aderezo para pastas, sopas, ensaladas, arroces y quesos.',
     presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
     pdfUrl: '/docs/ficha-tecnica-albahaca.pdf',
@@ -95,7 +95,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
   {
     id: 'limon',
     name: 'Moluá al Limón',
-    image: '/images/products/limon.webp',
+    image: '/images/products/Aceite al limon.png',
     desc: 'Obtenido por molienda directa de aceitunas y limón, obteniéndose un aderezo para ensaladas verdes, carnes de aves o pescados y repostería.',
     presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
     pdfUrl: '/docs/ficha-tecnica-limon.pdf',
@@ -108,7 +108,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
   {
     id: 'finas-hierbas',
     name: 'Moluá a las Finas hierbas',
-    image: '/images/products/finas-hierbas.webp',
+    image: '/images/products/Aceite a las finas hierbas.png',
     desc: 'Obtenido por molienda de aceitunas y macerado con una selección de hierbas aromáticas (tomillo, laurel, orégano y romero), obteniéndose un aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.',
     presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
     pdfUrl: '/docs/ficha-tecnica-finas-hierbas.pdf',
@@ -124,6 +124,8 @@ export const ProductosPage: React.FC = () => {
   // Estado para la categoría abierta: 'aove' | 'saborizados' | null
   const [activeCategory, setActiveCategory] = useState<'aove' | 'saborizados' | null>(null);
   const [selectedProductModal, setSelectedProductModal] = useState<Product | null>(null);
+
+  useLockBodyScroll(Boolean(selectedProductModal), () => setSelectedProductModal(null));
 
   const toggleCategory = (cat: 'aove' | 'saborizados') => {
     setActiveCategory((prev) => (prev === cat ? null : cat));
@@ -250,7 +252,7 @@ export const ProductosPage: React.FC = () => {
                   className="bg-white rounded-lg border border-[#E8E4DC] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xs hover:border-[#9B907B] transition-colors"
                 >
                   <div className="space-y-4">
-                    <div className="relative aspect-4/3 rounded-md overflow-hidden bg-[#FAF9F5] border border-[#EFECE6]">
+                    <div className="relative aspect-4/3 rounded-md overflow-hidden bg-white border border-[#EFECE6]">
                       <img
                         src={prod.image}
                         alt={prod.name}
@@ -330,7 +332,7 @@ export const ProductosPage: React.FC = () => {
                   className="bg-white rounded-lg border border-[#E8E4DC] p-6 flex flex-col justify-between space-y-5 shadow-xs hover:border-[#9B907B] transition-colors"
                 >
                   <div className="space-y-4">
-                    <div className="aspect-4/3 rounded-md overflow-hidden bg-[#FAF9F5] border border-[#EFECE6]">
+                    <div className="aspect-4/3 rounded-md overflow-hidden bg-white border border-[#EFECE6]">
                       <img
                         src={prod.image}
                         alt={prod.name}
@@ -381,129 +383,128 @@ export const ProductosPage: React.FC = () => {
         )}
 
         {/* ============================================================== */}
-        {/* MODAL DE NOTAS DE CATA / FICHA TÉCNICA                        */}
+        {/* BLOQUE DE CONTACTO AL PIE (Igual que en Nosotros)             */}
         {/* ============================================================== */}
-        {selectedProductModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fadeIn">
-            <div className="bg-[#FAF9F5] border border-[#E8E4DC] rounded-lg max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-xl relative max-h-[90vh] overflow-y-auto">
-              <button
-                onClick={() => setSelectedProductModal(null)}
-                className="absolute top-4 right-4 p-2 text-[#706E66] hover:text-[#1C1E1A] transition-colors cursor-pointer"
-                aria-label="Cerrar ficha"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div>
-                <span className="text-xs uppercase tracking-widest text-[#9B907B] font-semibold">
-                  FICHA TÉCNICA OFICIAL
-                </span>
-                <h3 className="font-display text-2xl text-[#1C1E1A] font-normal mt-1">
-                  {selectedProductModal.name}
-                </h3>
-                <p className="text-xs text-[#706E66] mt-1 font-light">
-                  {selectedProductModal.presentation}
-                </p>
-              </div>
-
-              {/* Notas de Cata exactas del Anexo */}
-              <div className="space-y-4 pt-4 border-t border-[#E8E4DC]">
-                <h4 className="text-sm font-semibold uppercase tracking-wider text-[#1C1E1A]">
-                  Notas de cata
-                </h4>
-
-                <div className="space-y-3 text-sm text-[#4A4740]">
-                  <div>
-                    <span className="font-semibold text-[#1C1E1A]">Color: </span>
-                    <span className="font-light">{selectedProductModal.tastingNotes.color}</span>
-                  </div>
-                  <div>
-                    <span className="font-semibold text-[#1C1E1A]">Aroma: </span>
-                    <span className="font-light">{selectedProductModal.tastingNotes.aroma}</span>
-                  </div>
-                  <div>
-                    <span className="font-semibold text-[#1C1E1A]">Sabor: </span>
-                    <span className="font-light">{selectedProductModal.tastingNotes.sabor}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#E8E4DC] flex items-center justify-between gap-4">
-                {selectedProductModal.pdfUrl && (
-                  <a
-                    href={selectedProductModal.pdfUrl}
-                    download
-                    className="inline-flex items-center gap-2 text-xs tracking-wider uppercase font-semibold text-[#525B44] hover:text-[#1C1E1A] transition-colors"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Descargar PDF</span>
-                  </a>
-                )}
-
-                <button
-                  onClick={() => setSelectedProductModal(null)}
-                  className="px-6 py-2.5 text-xs tracking-wider uppercase font-semibold text-white bg-[#525B44] hover:bg-[#434b37] rounded-sm transition-colors cursor-pointer ml-auto"
-                >
-                  Cerrar
-                </button>
-              </div>
-            </div>
+        <div className="pt-8 border-t border-[#E8E4DC] space-y-4">
+          <div className="flex items-start gap-3 text-sm text-[#4A4740]">
+            <MapPin className="w-5 h-5 text-[#9B907B] shrink-0 mt-0.5" />
+            <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
           </div>
-        )}
 
-        {/* ============================================================== */}
-        {/* BLOQUE DE CONTACTO & FORMULARIO (Solicitado en PRODUCTOS)     */}
-        {/* ============================================================== */}
-        <div className="pt-12 border-t border-[#E8E4DC] space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="text-xs uppercase tracking-widest text-[#9B907B] font-semibold">
-                PEDIDOS & CONSULTAS
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl text-[#1C1E1A] font-normal">
-                Venta en la almazara y envíos a todo el país
-              </h3>
+          <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
+            <a
+              href="mailto:aceitemolua@gmail.com"
+              className="inline-flex items-center gap-2 hover:text-[#1C1E1A] underline decoration-[#9B907B]/40"
+            >
+              <Mail className="w-4 h-4 text-[#9B907B]" />
+              <span>aceitemolua@gmail.com</span>
+            </a>
 
-              <div className="space-y-3 pt-4 text-sm text-[#4A4740]">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#9B907B] shrink-0 mt-0.5" />
-                  <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#9B907B] shrink-0" />
-                  <a href="mailto:aceitemolua@gmail.com" className="hover:text-[#1C1E1A] underline decoration-[#9B907B]/40">
-                    aceitemolua@gmail.com
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#9B907B] shrink-0" />
-                  <a href="tel:+5492616811168" className="hover:text-[#1C1E1A]">
-                    +54 (0261) 156811168
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <a
-                    href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Quisiera%20consultar%20por%20sus%20aceites."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-800 font-medium"
-                  >
-                    +54 (0261) 156811168 (WhatsApp)
-                  </a>
-                </div>
-              </div>
-            </div>
+            <a
+              href="tel:+5492616811168"
+              className="inline-flex items-center gap-2 hover:text-[#1C1E1A]"
+            >
+              <Phone className="w-4 h-4 text-[#9B907B]" />
+              <span>+54 (0261) 156811168</span>
+            </a>
 
-            <div className="lg:col-span-7">
-              <ContactForm
-                defaultSubject="Consulta sobre Productos y Catálogo"
-                title="Formulario de contacto"
-              />
-            </div>
+            <a
+              href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-900 font-medium"
+            >
+              <MessageCircle className="w-4 h-4 text-emerald-600" />
+              <span>+54 (0261) 156811168 (WhatsApp)</span>
+            </a>
           </div>
         </div>
       </div>
+
+      {/* ============================================================== */}
+      {/* MODAL DE NOTAS DE CATA / FICHA TÉCNICA                        */}
+      {/* ============================================================== */}
+      {selectedProductModal && (
+        <div
+          onClick={() => setSelectedProductModal(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white border border-[#E8E4DC] rounded-lg max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-xl relative max-h-[90vh] overflow-y-auto"
+          >
+            <button
+              onClick={() => setSelectedProductModal(null)}
+              className="absolute top-4 right-4 p-2 text-[#706E66] hover:text-[#1C1E1A] transition-colors cursor-pointer"
+              aria-label="Cerrar ficha"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="w-full h-56 bg-white flex items-center justify-center rounded-md">
+              <img
+                src={selectedProductModal.image}
+                alt={selectedProductModal.name}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+
+            <div>
+              <span className="text-xs uppercase tracking-widest text-[#9B907B] font-semibold">
+                FICHA TÉCNICA OFICIAL
+              </span>
+              <h3 className="font-display text-2xl text-[#1C1E1A] font-normal mt-1">
+                {selectedProductModal.name}
+              </h3>
+              <p className="text-xs text-[#706E66] mt-1 font-light">
+                {selectedProductModal.presentation}
+              </p>
+            </div>
+
+            {/* Notas de Cata exactas del Anexo */}
+            <div className="space-y-4 pt-4 border-t border-[#E8E4DC]">
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-[#1C1E1A]">
+                Notas de cata
+              </h4>
+
+              <div className="space-y-3 text-sm text-[#4A4740]">
+                <div>
+                  <span className="font-semibold text-[#1C1E1A]">Color: </span>
+                  <span className="font-light">{selectedProductModal.tastingNotes.color}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#1C1E1A]">Aroma: </span>
+                  <span className="font-light">{selectedProductModal.tastingNotes.aroma}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#1C1E1A]">Sabor: </span>
+                  <span className="font-light">{selectedProductModal.tastingNotes.sabor}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#E8E4DC] flex items-center justify-between gap-4">
+              {selectedProductModal.pdfUrl && (
+                <a
+                  href={selectedProductModal.pdfUrl}
+                  download
+                  className="inline-flex items-center gap-2 text-xs tracking-wider uppercase font-semibold text-[#525B44] hover:text-[#1C1E1A] transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Descargar PDF</span>
+                </a>
+              )}
+
+              <button
+                onClick={() => setSelectedProductModal(null)}
+                className="px-6 py-2.5 text-xs tracking-wider uppercase font-semibold text-white bg-[#525B44] hover:bg-[#434b37] rounded-sm transition-colors cursor-pointer ml-auto"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

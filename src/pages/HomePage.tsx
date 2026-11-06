@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, MapPin, Mail, Phone, MessageCircle, ArrowRight, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, ArrowRight, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigation } from '../context/NavigationContext';
 
 const HERO_SLIDES = [
@@ -484,50 +484,6 @@ export const HomePage: React.FC = () => {
                   </div>
                 </a>
               ))}
-            </div>
-          </div>
-
-          {/* Datos de contacto limpios y botón Contacto */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[#E8E4DC]">
-            <div className="flex items-start gap-3 text-sm text-[#4A4740]">
-              <MapPin className="w-5 h-5 text-[#9B907B] shrink-0 mt-0.5" />
-              <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
-            </div>
-
-            <div className="space-y-2 text-sm text-[#4A4740]">
-              <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#9B907B] shrink-0" />
-                <a href="mailto:aceitemolua@gmail.com" className="hover:text-[#1C1E1A] underline decoration-[#9B907B]/40">
-                  aceitemolua@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#9B907B] shrink-0" />
-                <a href="tel:+5492616811168" className="hover:text-[#1C1E1A]">
-                  +54 (0261) 156811168
-                </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                <a
-                  href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#1C1E1A] font-medium text-emerald-800"
-                >
-                  +54 (0261) 156811168 (WhatsApp)
-                </a>
-              </div>
-            </div>
-
-            <div className="flex md:justify-end items-center">
-              <button
-                onClick={() => navigate('contacto')}
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 text-sm tracking-wider uppercase font-semibold text-white bg-[#525B44] hover:bg-[#434b37] rounded-sm transition-colors cursor-pointer shadow-xs"
-              >
-                <span>Contacto…</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
             </div>
           </div>
         </div>

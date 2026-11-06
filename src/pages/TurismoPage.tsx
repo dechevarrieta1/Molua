@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Clock, Users, Heart, MapPin, Mail, Phone, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
-import { ContactForm } from '../components/ContactForm';
 
 const TOURISM_GALLERY = [
   { image: '/images/tourism/014.webp', title: 'Cata guiada y reconocimiento del buen aceite' },
@@ -155,52 +154,39 @@ export const TurismoPage: React.FC = () => {
             />
           </div>
 
-          {/* Grid: Datos a la izquierda, Formulario a la derecha */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
-            <div className="lg:col-span-5 space-y-4">
-              <h4 className="font-display text-xl text-[#1C1E1A] font-normal">
-                Canales de Reserva
-              </h4>
-              <p className="text-sm text-[#5A5750] font-light leading-relaxed">
-                Recomendamos reservar con anticipación para coordinar el horario de visita guiada con los productores.
-              </p>
-
-              <div className="space-y-3 pt-3 text-sm text-[#4A4740]">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#9B907B] shrink-0 mt-0.5" />
-                  <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#9B907B] shrink-0" />
-                  <a href="mailto:aceitemolua@gmail.com" className="hover:text-[#1C1E1A] underline decoration-[#9B907B]/40">
-                    aceitemolua@gmail.com
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#9B907B] shrink-0" />
-                  <a href="tel:+5492616811168" className="hover:text-[#1C1E1A]">
-                    +54 (0261) 156811168
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <a
-                    href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Quisiera%20reservar%20una%20visita%20guiada."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-800 font-medium"
-                  >
-                    +54 (0261) 156811168 (WhatsApp)
-                  </a>
-                </div>
-              </div>
+          {/* Bloque de contacto al pie (Igual que en Nosotros) */}
+          <div className="pt-8 border-t border-[#E8E4DC] space-y-4">
+            <div className="flex items-start gap-3 text-sm text-[#4A4740]">
+              <MapPin className="w-5 h-5 text-[#9B907B] shrink-0 mt-0.5" />
+              <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
             </div>
 
-            <div className="lg:col-span-7">
-              <ContactForm
-                defaultSubject="Reserva de Visita y Cata Guiada"
-                title="Formulario de contacto para visitas"
-              />
+            <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
+              <a
+                href="mailto:aceitemolua@gmail.com"
+                className="inline-flex items-center gap-2 hover:text-[#1C1E1A] underline decoration-[#9B907B]/40"
+              >
+                <Mail className="w-4 h-4 text-[#9B907B]" />
+                <span>aceitemolua@gmail.com</span>
+              </a>
+
+              <a
+                href="tel:+5492616811168"
+                className="inline-flex items-center gap-2 hover:text-[#1C1E1A]"
+              >
+                <Phone className="w-4 h-4 text-[#9B907B]" />
+                <span>+54 (0261) 156811168</span>
+              </a>
+
+              <a
+                href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-900 font-medium"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <span>+54 (0261) 156811168 (WhatsApp)</span>
+              </a>
             </div>
           </div>
         </div>

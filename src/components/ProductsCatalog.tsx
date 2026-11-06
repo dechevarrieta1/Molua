@@ -198,12 +198,12 @@ export const ProductsCatalog: React.FC = () => {
                     {/* Product Bottle Visual (Big, High-Res, Monumental) */}
                     <div
                       onClick={() => setSelectedProduct(product)}
-                      className="cursor-pointer relative h-[380px] sm:h-[440px] w-full flex items-center justify-center py-6 bg-gradient-to-b from-[#EFECE6]/50 dark:from-[#252A20]/60 to-transparent rounded-2xl mb-8 overflow-hidden"
+                      className="cursor-pointer relative h-[380px] sm:h-[440px] w-full flex items-center justify-center py-6 bg-white rounded-2xl mb-8 overflow-hidden"
                     >
                       <img
                         src={product.imageHD || product.image}
                         alt={product.name}
-                        className="h-full w-auto object-contain filter drop-shadow-xl transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-[#141712]/5 dark:bg-[#141712]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span className="px-5 py-2.5 rounded-full bg-[#141712]/90 dark:bg-[#252A20]/95 border dark:border-[#9B907B]/40 text-[#F8F7F3] text-sm font-mono tracking-wider flex items-center gap-2 font-semibold shadow-lg">
@@ -283,11 +283,11 @@ export const ProductsCatalog: React.FC = () => {
                     <span className="text-sm font-mono text-[#9B907B] dark:text-[#C5A059] font-bold">
                       [{String(idx + 1).padStart(2, '0')}]
                     </span>
-                    <div className="w-16 h-20 shrink-0 flex items-center justify-center bg-[#EFECE6]/50 dark:bg-[#252A20]/50 rounded-lg p-2">
+                    <div className="w-16 h-20 shrink-0 flex items-center justify-center bg-white rounded-lg p-2">
                       <img
                         src={product.imageHD || product.image}
                         alt={product.name}
-                        className="max-h-full w-auto object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform"
+                        className="max-h-full w-auto object-contain group-hover:scale-110 transition-transform"
                       />
                     </div>
                     <div>

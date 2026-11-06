@@ -20,7 +20,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
     >
       <div
-        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#F8F7F3] dark:bg-[#181C15] rounded-3xl border border-[#9B907B]/40 dark:border-[#9B907B]/50 shadow-2xl transition-colors duration-300"
+        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#181C15] rounded-3xl border border-[#9B907B]/40 dark:border-[#9B907B]/50 shadow-2xl transition-colors duration-300"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -34,7 +34,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 p-8 sm:p-14">
           {/* Left Column: Product Bottle Image */}
-          <div className="md:col-span-5 flex flex-col items-center justify-center p-8 rounded-2xl bg-gradient-to-b from-[#EFECE6]/90 dark:from-[#252A20]/90 to-[#EFECE6]/40 dark:to-[#181C15]/40 border border-[#9B907B]/25 dark:border-[#9B907B]/35 relative">
+          <div className="md:col-span-5 flex flex-col items-center justify-center p-8 rounded-2xl bg-white border border-[#9B907B]/25 dark:border-[#9B907B]/35 relative">
             {product.hasIGMendoza && (
               <div className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141712] dark:bg-[#252A20] text-[#C5A059] text-xs font-mono tracking-wider font-semibold border dark:border-[#9B907B]/30">
                 <Award className="w-3.5 h-3.5" />
@@ -44,7 +44,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
             <img
               src={product.imageHD || product.image}
               alt={product.name}
-              className="h-80 sm:h-[480px] w-auto object-contain filter drop-shadow-2xl transition-transform duration-500 hover:scale-105"
+              className="h-80 sm:h-[480px] w-auto object-contain transition-transform duration-500 hover:scale-105"
             />
             <div className="mt-6 text-center">
               <span className="text-xs sm:text-sm font-mono tracking-widest text-[#706E66] dark:text-[#A6A298] uppercase block font-semibold">
