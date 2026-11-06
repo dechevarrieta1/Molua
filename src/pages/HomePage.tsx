@@ -379,14 +379,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============================================================== */}
-      {/* SECCIÓN 6: TURISMO (Foto 005)                                 */}
+      {/* SECCIÓN 6: TURISMO (Foto 014)                                 */}
       {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#E8E4DC] bg-[#FDFCFA]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Foto 005 limpia sin texto */}
+          {/* Foto 014 limpia sin texto */}
           <div className="mb-10 rounded-lg overflow-hidden shadow-xs border border-[#E8E4DC]">
             <img
-              src="/images/terroir/005.webp"
+              src="/images/tourism/014.webp"
               alt="Turismo rural y visitas guiadas en Olivícola Moluá, Lunlunta, Maipú"
               className="w-full h-64 sm:h-96 object-cover"
             />
