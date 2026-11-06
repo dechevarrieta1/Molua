@@ -38,7 +38,7 @@ export const Sustentabilidad: React.FC = () => {
             className="lg:col-span-7 relative group overflow-hidden rounded-2xl border border-[#9B907B]/20 dark:border-[#9B907B]/35 shadow-md"
           >
             <img
-              src="/images/terroir/004.webp"
+              src="/images/finca/almazara-extraccion-en-frio.webp"
               alt="Planta de extracción centrífuga en frío de Olivícola Moluá"
               className="w-full h-[460px] sm:h-[560px] object-cover transition-transform duration-700 group-hover:scale-105"
             />

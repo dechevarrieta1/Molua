@@ -15,17 +15,39 @@ export const NosotrosPage: React.FC = () => {
           </h5>
         </div>
 
-        {/* Textos exactos del cliente con tipografía Open Sans 300 */}
-        <div className="space-y-6 text-base sm:text-lg text-[#777777] font-light leading-[1.8]">
-          <p className="text-justify">
-            Somos una empresa familiar ubicada en suelo mendocino, dedicada a la extracción de aceite de oliva virgen extra desde el año 2009.
-          </p>
-          <p className="text-justify">
-            Elaboramos partidas limitadas con materia prima de máxima calidad. Esto sumado al uso de última tecnología, a la formación continua y a la pasión con que lo hacemos, da como resultado aceites altamente premiados.
-          </p>
-          <p className="text-justify">
-            Cuidamos nuestro entorno, incorporando energías naturales renovables, disminuyendo los residuos y generando un proceso sustentable.
-          </p>
+        {/* Bloque principal con texto e imagen */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          {/* Textos exactos del cliente con tipografía Open Sans 300 */}
+          <div className="md:col-span-7 space-y-6 text-base sm:text-lg text-[#777777] font-light leading-[1.8]">
+            <p className="text-justify">
+              Somos una empresa familiar ubicada en suelo mendocino, dedicada a la extracción de aceite de oliva virgen extra desde el año 2009.
+            </p>
+            <p className="text-justify">
+              Elaboramos partidas limitadas con materia prima de máxima calidad. Esto sumado al uso de última tecnología, a la formación continua y a la pasión con que lo hacemos, da como resultado aceites altamente premiados.
+            </p>
+            <p className="text-justify">
+              Cuidamos nuestro entorno, incorporando energías naturales renovables, disminuyendo los residuos y generando un proceso sustentable.
+            </p>
+            <p className="font-serif italic text-xl text-[#1C1E1A] pt-2">
+              — Vanina y Pablo
+            </p>
+          </div>
+
+          {/* Fotografía representativa del lugar familiar */}
+          <div className="md:col-span-5">
+            <div className="relative rounded-lg overflow-hidden border border-[#E8E4DC] shadow-xs bg-[#EFECE6] aspect-3/4 max-w-sm mx-auto">
+              <img
+                src="/images/finca/finca-patio-olivo.webp"
+                alt="Finca Olivícola Moluá en Lunlunta"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent p-4 text-white">
+                <span className="text-xs uppercase tracking-wider font-medium">
+                  Finca Lunlunta • Familia Moluá
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
 

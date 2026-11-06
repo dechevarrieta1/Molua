@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Clock, Users, Heart, MapPin, Mail, Phone, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const TOURISM_GALLERY = [
-  { image: '/images/tourism/014.webp', title: 'Cata guiada y reconocimiento del buen aceite' },
-  { image: '/images/tourism/015.webp', title: 'Planta de extracción en frío y almazara' },
-  { image: '/images/tourism/016.webp', title: 'Recorrido por el olivar de Lunlunta' },
-  { image: '/images/tourism/017.webp', title: 'Copas de degustación técnica oficial' },
-  { image: '/images/tourism/018.webp', title: 'Línea de embotellado en origen' },
-  { image: '/images/tourism/019.webp', title: 'Experiencias familiares con niños en finca' },
+  { image: '/images/finca/cata-cucharas-degustacion.webp', title: 'Cata guiada y reconocimiento del buen aceite' },
+  { image: '/images/finca/almazara-extraccion-en-frio.webp', title: 'Planta de extracción en frío y moderna almazara' },
+  { image: '/images/finca/finca-patio-olivo.webp', title: 'Paseo por la finca y olivo centenario en Lunlunta' },
+  { image: '/images/finca/espacio-chimenea-degustacion.webp', title: 'Sala de visitas y calidez en degustación' },
+  { image: '/images/finca/fuente-azulejos-cosecha.webp', title: 'Fuente y mural tradicional de la cosecha' },
+  { image: '/images/finca/almazara-recepcion-molienda.webp', title: 'Recepción de aceitunas y tolva de molienda' },
 ];
 
 export const TurismoPage: React.FC = () => {

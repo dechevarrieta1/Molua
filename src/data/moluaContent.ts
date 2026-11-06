@@ -278,12 +278,12 @@ export const MOLUA_DATA = {
       }
     ],
     gallery: [
-      { src: '/images/tourism/014.webp', title: 'Sala de degustación', caption: 'Copas profesionales y mise en place para la cata técnica.' },
-      { src: '/images/tourism/015.webp', title: 'Cata compartida', caption: 'Descubriendo los matices sensoriales de cada varietal.' },
-      { src: '/images/tourism/016.webp', title: 'Vasos oficiales', caption: 'Vasos cobalto estandarizados para análisis organoléptico.' },
-      { src: '/images/tourism/017.webp', title: 'Planta de extracción', caption: 'Tecnología en frío y tanques de guarda de acero inoxidable.' },
-      { src: '/images/tourism/018.webp', title: 'Paseo por el olivar', caption: 'Caminatas guiadas por el cultivo bajo el sol mendocino.' },
-      { src: '/images/tourism/019.webp', title: 'Portal de Lunlunta', caption: 'Fachada tradicional de piedra y bienvenida a Moluá.' },
+      { src: '/images/finca/cata-cucharas-degustacion.webp', title: 'Sala de degustación', caption: 'Copas profesionales y mise en place para la cata técnica.' },
+      { src: '/images/finca/almazara-extraccion-en-frio.webp', title: 'Planta de extracción', caption: 'Tecnología moderna en frío Mori-Tem y tanques de guarda.' },
+      { src: '/images/finca/finca-patio-olivo.webp', title: 'Paseo por el olivar', caption: 'Caminatas guiadas por el cultivo bajo el sol mendocino.' },
+      { src: '/images/finca/espacio-chimenea-degustacion.webp', title: 'Calidez en finca', caption: 'Encuentro y degustación junto a la salamandra.' },
+      { src: '/images/finca/fuente-azulejos-cosecha.webp', title: 'Portal y azulejos', caption: 'Mural tradicional de la cosecha en Lunlunta.' },
+      { src: '/images/finca/almazara-recepcion-molienda.webp', title: 'Recepción y molienda', caption: 'Tolva y sinfín de recepción inmediata en almazara.' },
     ]
   },
 
@@ -312,9 +312,9 @@ export const MOLUA_DATA = {
   ],
 
   instagramFeed: [
-    { id: 'ig-1', image: '/images/terroir/001.webp', tag: '@aceitemolua', title: 'Cosecha manual al alba en Lunlunta' },
-    { id: 'ig-2', image: '/images/terroir/003.webp', tag: '@aceitemolua', title: 'Frutos en envero: el punto exacto' },
-    { id: 'ig-3', image: '/images/terroir/002.webp', tag: '@aceitemolua', title: 'La fuerza de nuestros olivos' },
-    { id: 'ig-4', image: '/images/terroir/006.webp', tag: '@aceitemolua', title: 'Puesta de sol sobre el terruño' },
+    { id: 'ig-1', image: '/images/finca/cata-cucharas-degustacion.webp', tag: '@aceitemolua', title: 'Cata técnica oficial' },
+    { id: 'ig-2', image: '/images/finca/olivos-frutos-cosecha.webp', tag: '@aceitemolua', title: 'Frutos en envero: el punto exacto' },
+    { id: 'ig-3', image: '/images/finca/finca-patio-olivo.webp', tag: '@aceitemolua', title: 'La fuerza de nuestros olivos' },
+    { id: 'ig-4', image: '/images/finca/maridaje-arauco-quesos.webp', tag: '@aceitemolua', title: 'Maridaje y notas de cata' },
   ]
 };

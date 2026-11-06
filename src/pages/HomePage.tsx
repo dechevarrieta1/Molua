@@ -4,16 +4,20 @@ import { useNavigation } from '../context/NavigationContext';
 
 const HERO_SLIDES = [
   {
-    image: '/images/terroir/001.webp',
-    alt: 'Olivar centenario de Lunlunta con vista a la Cordillera de los Andes',
+    image: '/images/finca/finca-patio-olivo.webp',
+    alt: 'Galería y olivo centenario en finca Lunlunta',
   },
   {
-    image: '/images/terroir/002.webp',
-    alt: 'Olivos centenarios cultivados con respeto al ecosistema natural',
+    image: '/images/finca/olivos-frutos-cosecha.webp',
+    alt: 'Olivares de Moluá con frutos en óptimo punto de madurez',
   },
   {
-    image: '/images/terroir/003.webp',
-    alt: 'Cosecha manual de aceitunas en su óptimo punto de envero',
+    image: '/images/finca/cartel-molua-olivar.webp',
+    alt: 'Olivícola Moluá en Lunlunta, Maipú',
+  },
+  {
+    image: '/images/finca/trio-botellas-varietales.webp',
+    alt: 'Línea de Aceites de Oliva Virgen Extra Moluá',
   }
 ];
 
@@ -96,12 +100,12 @@ const REAL_GOOGLE_REVIEWS: Review[] = [
 ];
 
 const INSTAGRAM_PHOTOS = [
-  { image: '/images/tourism/014.webp', title: 'Cata guiada en finca' },
-  { image: '/images/tourism/015.webp', title: 'Nuestra almazara en frío' },
-  { image: '/images/tourism/016.webp', title: 'El olivar al atardecer' },
-  { image: '/images/tourism/017.webp', title: 'Degustación y copas de cata' },
-  { image: '/images/tourism/018.webp', title: 'Embotellado en origen' },
-  { image: '/images/tourism/019.webp', title: 'Visitas familiares en Lunlunta' },
+  { image: '/images/finca/cata-cucharas-degustacion.webp', title: 'Cata técnica oficial' },
+  { image: '/images/finca/almazara-cartel-azulejos.webp', title: 'Almazara Moluá' },
+  { image: '/images/finca/maridaje-arauco-quesos.webp', title: 'Moluá Arauco & Maridaje' },
+  { image: '/images/finca/maridaje-limon-citricos.webp', title: 'Saborizado al Limón' },
+  { image: '/images/finca/corte-unico-presentacion.webp', title: 'Corte Único IG Mendoza' },
+  { image: '/images/finca/fuente-azulejos-cosecha.webp', title: 'Mural de azulejos de la cosecha' },
 ];
 
 export const HomePage: React.FC = () => {
@@ -203,7 +207,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5">
               <div className="rounded-lg overflow-hidden border border-[#E8E4DC] shadow-xs bg-[#EFECE6] aspect-4/3 sm:aspect-16/11">
                 <img
-                  src="/images/tourism/015.webp"
+                  src="/images/finca/almazara-extraccion-en-frio.webp"
                   alt="Extracción de aceite de oliva mediante un proceso moderno y sustentable en Olivícola Moluá"
                   className="w-full h-full object-cover"
                 />
@@ -337,7 +341,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 rounded-lg overflow-hidden shadow-xs border border-[#E8E4DC]">
             <img
-              src="/images/terroir/004.webp"
+              src="/images/finca/aceitunas-envero-cosecha.webp"
               alt="Molienda temprana y extracción en frío en Olivícola Moluá"
               className="w-full h-64 sm:h-96 object-cover"
             />
@@ -386,7 +390,7 @@ export const HomePage: React.FC = () => {
           {/* Foto 014 limpia sin texto */}
           <div className="mb-10 rounded-lg overflow-hidden shadow-xs border border-[#E8E4DC]">
             <img
-              src="/images/tourism/014.webp"
+              src="/images/finca/espacio-chimenea-degustacion.webp"
               alt="Turismo rural y visitas guiadas en Olivícola Moluá, Lunlunta, Maipú"
               className="w-full h-64 sm:h-96 object-cover"
             />

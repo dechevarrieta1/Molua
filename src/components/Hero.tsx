@@ -97,7 +97,7 @@ export const Hero: React.FC = () => {
           {/* Main Panorama: Photo 001 */}
           <div className="md:col-span-7 group relative overflow-hidden rounded-2xl border border-[#9B907B]/25 dark:border-[#9B907B]/35 min-h-[420px] md:min-h-[540px] shadow-sm">
             <img
-              src="/images/terroir/001.webp"
+              src="/images/finca/finca-patio-olivo.webp"
               alt="Olivar de Moluá con vista a la Cordillera de los Andes, Lunlunta"
               className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
@@ -116,7 +116,7 @@ export const Hero: React.FC = () => {
           <div className="md:col-span-5 flex flex-col gap-6">
             <div className="group relative overflow-hidden rounded-2xl border border-[#9B907B]/25 dark:border-[#9B907B]/35 min-h-[250px] shadow-sm flex-1">
               <img
-                src="/images/terroir/002.webp"
+                src="/images/finca/olivos-frutos-cosecha.webp"
                 alt="Olivo centenario en Lunlunta"
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
@@ -133,7 +133,7 @@ export const Hero: React.FC = () => {
 
             <div className="group relative overflow-hidden rounded-2xl border border-[#9B907B]/25 dark:border-[#9B907B]/35 min-h-[250px] shadow-sm flex-1">
               <img
-                src="/images/terroir/003.webp"
+                src="/images/finca/aceitunas-envero-cosecha.webp"
                 alt="Aceitunas en envero para molienda en frío"
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
