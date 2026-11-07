@@ -50,10 +50,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   };
 
   return (
-    <div className="bg-white p-6 sm:p-8 rounded-lg border border-[#E8E4DC] shadow-xs">
-      <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal tracking-wide mb-6">
-        {title}
-      </h3>
+    <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm">
+      <div className="flex items-center gap-2.5 mb-6">
+        <span className="w-1.5 h-6 bg-[#3489C2] block" />
+        <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal tracking-wide">
+          {title}
+        </h3>
+      </div>
 
       {status === 'success' ? (
         <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-md text-center space-y-4">
@@ -76,7 +79,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="form-name" className="block text-xs uppercase tracking-wider text-[#6E6B63] font-semibold mb-1.5">
+              <label htmlFor="form-name" className="block text-xs uppercase tracking-wider text-[#1E201C] font-semibold mb-1.5">
                 Nombre y Apellido *
               </label>
               <input
@@ -86,12 +89,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Juan Pérez"
-                className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#D5D0C6] focus:border-[#9B907B] focus:ring-1 focus:ring-[#9B907B] rounded-sm text-sm text-[#1C1E1A] placeholder:text-[#A09D95] outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#D5D0C6] focus:border-[#3489C2] focus:ring-1 focus:ring-[#3489C2] rounded-sm text-sm text-[#1E201C] placeholder:text-[#A09D95] outline-none transition-colors"
               />
             </div>
 
             <div>
-              <label htmlFor="form-email" className="block text-xs uppercase tracking-wider text-[#6E6B63] font-semibold mb-1.5">
+              <label htmlFor="form-email" className="block text-xs uppercase tracking-wider text-[#1E201C] font-semibold mb-1.5">
                 Correo Electrónico *
               </label>
               <input
@@ -101,14 +104,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="juan@ejemplo.com"
-                className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#D5D0C6] focus:border-[#9B907B] focus:ring-1 focus:ring-[#9B907B] rounded-sm text-sm text-[#1C1E1A] placeholder:text-[#A09D95] outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#D5D0C6] focus:border-[#3489C2] focus:ring-1 focus:ring-[#3489C2] rounded-sm text-sm text-[#1E201C] placeholder:text-[#A09D95] outline-none transition-colors"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="form-phone" className="block text-xs uppercase tracking-wider text-[#6E6B63] font-semibold mb-1.5">
+              <label htmlFor="form-phone" className="block text-xs uppercase tracking-wider text-[#1E201C] font-semibold mb-1.5">
                 Teléfono / WhatsApp
               </label>
               <input
@@ -117,12 +120,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="+54 9 261 ..."
-                className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#D5D0C6] focus:border-[#9B907B] focus:ring-1 focus:ring-[#9B907B] rounded-sm text-sm text-[#1C1E1A] placeholder:text-[#A09D95] outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#D5D0C6] focus:border-[#3489C2] focus:ring-1 focus:ring-[#3489C2] rounded-sm text-sm text-[#1E201C] placeholder:text-[#A09D95] outline-none transition-colors"
               />
             </div>
 
             <div>
-              <label htmlFor="form-subject" className="block text-xs uppercase tracking-wider text-[#6E6B63] font-semibold mb-1.5">
+              <label htmlFor="form-subject" className="block text-xs uppercase tracking-wider text-[#1E201C] font-semibold mb-1.5">
                 Asunto
               </label>
               <input
@@ -130,13 +133,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 type="text"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#D5D0C6] focus:border-[#9B907B] focus:ring-1 focus:ring-[#9B907B] rounded-sm text-sm text-[#1C1E1A] outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 bg-white border border-[#D5D0C6] focus:border-[#3489C2] focus:ring-1 focus:ring-[#3489C2] rounded-sm text-sm text-[#1E201C] outline-none transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="form-message" className="block text-xs uppercase tracking-wider text-[#6E6B63] font-semibold mb-1.5">
+            <label htmlFor="form-message" className="block text-xs uppercase tracking-wider text-[#1E201C] font-semibold mb-1.5">
               Mensaje o Consulta *
             </label>
             <textarea
@@ -146,7 +149,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Escribinos tu consulta sobre aceites, visitas o pedidos..."
-              className="w-full px-3.5 py-2.5 bg-[#FAF9F5] border border-[#D5D0C6] focus:border-[#9B907B] focus:ring-1 focus:ring-[#9B907B] rounded-sm text-sm text-[#1C1E1A] placeholder:text-[#A09D95] outline-none transition-colors resize-y"
+              className="w-full px-3.5 py-2.5 bg-white border border-[#D5D0C6] focus:border-[#3489C2] focus:ring-1 focus:ring-[#3489C2] rounded-sm text-sm text-[#1E201C] placeholder:text-[#A09D95] outline-none transition-colors resize-y"
             />
           </div>
 
@@ -170,7 +173,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#525B44] hover:bg-[#434b37] disabled:opacity-50 rounded-sm transition-colors cursor-pointer shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] disabled:opacity-50 rounded-sm transition-colors cursor-pointer shadow-sm"
             >
               {status === 'submitting' ? (
                 <>

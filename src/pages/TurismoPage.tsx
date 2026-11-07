@@ -14,23 +14,23 @@ export const TurismoPage: React.FC = () => {
   const [activePhoto, setActivePhoto] = useState(0);
 
   return (
-    <div className="bg-[#FAF9F5] text-[#2C2A26] min-h-screen py-12 sm:py-20">
+    <div className="bg-[#FEF6E9] text-[#1E201C] min-h-screen py-12 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Encabezado */}
-        <div className="border-b border-[#E8E4DC] pb-6">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#9B907B] block mb-2">
-            EXPERIENCIAS EN FINCA
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1C1E1A] font-normal tracking-wide">
-            TURISMO
-          </h1>
+        {/* Encabezado con estilo de referencia */}
+        <div className="border-b border-[#3489C2]/20 pb-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1E201C] font-semibold tracking-wider uppercase">
+              TURISMO
+            </h1>
+          </div>
         </div>
 
         {/* ============================================================== */}
         {/* GALERÍA DE FOTOS (Fotos 014, 015, 016, 017, 018, 019)         */}
         {/* ============================================================== */}
         <div className="space-y-4">
-          <div className="relative rounded-lg overflow-hidden border border-[#E8E4DC] bg-[#EFECE6] aspect-16/9 sm:aspect-21/9 max-h-[500px]">
+          <div className="relative rounded-lg overflow-hidden border border-[#E8DEC8] bg-[#FAF5EB] aspect-16/9 sm:aspect-21/9 max-h-[500px] shadow-sm">
             <img
               src={TOURISM_GALLERY[activePhoto].image}
               alt={TOURISM_GALLERY[activePhoto].title}
@@ -39,21 +39,21 @@ export const TurismoPage: React.FC = () => {
 
             <button
               onClick={() => setActivePhoto((prev) => (prev === 0 ? TOURISM_GALLERY.length - 1 : prev - 1))}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-[#1C1E1A] flex items-center justify-center cursor-pointer shadow-xs transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#1E201C] flex items-center justify-center cursor-pointer shadow-sm transition-colors"
               aria-label="Foto anterior"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => setActivePhoto((prev) => (prev + 1) % TOURISM_GALLERY.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-[#1C1E1A] flex items-center justify-center cursor-pointer shadow-xs transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#1E201C] flex items-center justify-center cursor-pointer shadow-sm transition-colors"
               aria-label="Foto siguiente"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
-          <div className="text-xs text-[#706E66] font-light tracking-wide px-1">
-            {TOURISM_GALLERY[activePhoto].title}
+          <div className="text-xs text-[#6B685F] font-light tracking-wide px-1 font-mono">
+            [ {activePhoto + 1} / {TOURISM_GALLERY.length} ] {TOURISM_GALLERY[activePhoto].title}
           </div>
 
           {/* Miniaturas de la galería */}
@@ -63,7 +63,7 @@ export const TurismoPage: React.FC = () => {
                 key={idx}
                 onClick={() => setActivePhoto(idx)}
                 className={`relative aspect-4/3 rounded overflow-hidden border transition-all cursor-pointer ${
-                  activePhoto === idx ? 'ring-2 ring-[#525B44] border-transparent' : 'border-[#E8E4DC] opacity-70 hover:opacity-100'
+                  activePhoto === idx ? 'ring-2 ring-[#3489C2] border-transparent' : 'border-[#E8DEC8] opacity-70 hover:opacity-100'
                 }`}
               >
                 <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
@@ -75,7 +75,7 @@ export const TurismoPage: React.FC = () => {
         {/* ============================================================== */}
         {/* TEXTO DESCRIPTIVO EXACTO                                      */}
         {/* ============================================================== */}
-        <div className="max-w-4xl space-y-6 text-base sm:text-lg text-[#4A4740] font-light leading-relaxed">
+        <div className="max-w-4xl space-y-6 text-base sm:text-lg text-[#3A3832] font-light leading-relaxed">
           <p>
             En Moluá podrán introducirse en el mundo del cultivo del olivo, conocer el proceso de extracción hasta el embotellado y finalmente mediante una cata dirigida conocer las cualidades del aceite de oliva, sus variedades, sus usos, sus maridajes y reconocimiento del buen aceite.
           </p>
@@ -86,40 +86,40 @@ export const TurismoPage: React.FC = () => {
         {/* ============================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Modalidad 1 */}
-          <div className="bg-white p-6 sm:p-8 rounded-lg border border-[#E8E4DC] shadow-xs space-y-4">
-            <div className="w-10 h-10 rounded-full bg-[#525B44]/10 text-[#525B44] flex items-center justify-center">
+          <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm space-y-4">
+            <div className="w-10 h-10 rounded-full bg-[#3489C2]/15 text-[#3489C2] flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
-            <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal">
+            <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
               Visitas individuales o grupales
             </h3>
-            <div className="space-y-2 text-sm text-[#5A5750] pt-2 border-t border-[#EFECE6]">
+            <div className="space-y-2 text-sm text-[#4A4740] pt-2 border-t border-[#E8DEC8]">
               <div>
-                <span className="font-semibold text-[#1C1E1A]">Horarios: </span>
+                <span className="font-semibold text-[#1E201C]">Horarios: </span>
                 <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
               </div>
-              <div className="flex items-center gap-2 text-[#525B44] font-medium">
-                <Clock className="w-4 h-4 text-[#9B907B]" />
+              <div className="flex items-center gap-2 text-[#3489C2] font-medium">
+                <Clock className="w-4 h-4 text-[#3489C2]" />
                 <span>Duración: 40 minutos</span>
               </div>
             </div>
           </div>
 
           {/* Modalidad 2 */}
-          <div className="bg-white p-6 sm:p-8 rounded-lg border border-[#E8E4DC] shadow-xs space-y-4">
-            <div className="w-10 h-10 rounded-full bg-[#9B907B]/15 text-[#9B907B] flex items-center justify-center">
+          <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm space-y-4">
+            <div className="w-10 h-10 rounded-full bg-[#5F6450]/15 text-[#5F6450] flex items-center justify-center">
               <Heart className="w-5 h-5" />
             </div>
-            <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal">
+            <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
               Visitas familiares orientadas para niños
             </h3>
-            <div className="space-y-2 text-sm text-[#5A5750] pt-2 border-t border-[#EFECE6]">
+            <div className="space-y-2 text-sm text-[#4A4740] pt-2 border-t border-[#E8DEC8]">
               <div>
-                <span className="font-semibold text-[#1C1E1A]">Horarios: </span>
+                <span className="font-semibold text-[#1E201C]">Horarios: </span>
                 <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
               </div>
-              <div className="flex items-center gap-2 text-[#525B44] font-medium">
-                <Clock className="w-4 h-4 text-[#9B907B]" />
+              <div className="flex items-center gap-2 text-[#5F6450] font-medium">
+                <Clock className="w-4 h-4 text-[#5F6450]" />
                 <span>Duración: 30 minutos</span>
               </div>
             </div>
@@ -129,13 +129,16 @@ export const TurismoPage: React.FC = () => {
         {/* ============================================================== */}
         {/* LOS ESPERAMOS EN (Mapa + Reseñas + Formulario)                */}
         {/* ============================================================== */}
-        <div className="pt-12 border-t border-[#E8E4DC] space-y-8">
+        <div className="pt-12 border-t border-[#3489C2]/20 space-y-8">
           <div>
-            <span className="text-xs uppercase tracking-widest text-[#9B907B] font-semibold block mb-2">
-              LUNLUNTA, MAIPÚ
-            </span>
-            <h3 className="font-display text-2xl sm:text-3xl text-[#1C1E1A] font-normal">
-              Los esperamos en
+            <div className="flex items-center gap-3 mb-2">
+              <span className="w-1.5 h-6 bg-[#3489C2] block" />
+              <span className="text-xs uppercase tracking-widest text-[#3489C2] font-semibold font-mono">
+                LUNLUNTA, MAIPÚ
+              </span>
+            </div>
+            <h3 className="font-display text-2xl sm:text-3xl text-[#1E201C] font-normal">
+              Los esperamos en nuestra almazara
             </h3>
           </div>
 

@@ -17,8 +17,8 @@ export const Nosotros: React.FC = () => {
           >
             <div className="relative z-10 overflow-hidden rounded-3xl border border-[#9B907B]/30 dark:border-[#9B907B]/45 shadow-xl">
               <img
-                src="/images/finca/finca-patio-olivo.webp"
-                alt="Puesta de sol sobre los olivares de Moluá en Lunlunta"
+                src="/images/finca/nosotros-familia-molua.webp"
+                alt="Vanina y Pablo en Finca Olivícola Moluá en Lunlunta"
                 className="w-full h-[520px] sm:h-[620px] object-cover transition-transform duration-700 hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/85 via-transparent to-transparent opacity-85" />

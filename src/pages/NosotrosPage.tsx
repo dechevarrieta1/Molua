@@ -1,25 +1,24 @@
 import React from 'react';
 import { MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
 export const NosotrosPage: React.FC = () => {
-
   return (
-    <div className="bg-[#FAF9F5] text-[#2C2A26] min-h-[80vh] py-12 sm:py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Encabezado exacto de la página original */}
-        <div className="border-b border-[#E8E4DC] pb-6 space-y-2">
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#1C1E1A] font-normal tracking-wide">
-            Nosotros
-          </h1>
-          <h5 className="font-display text-xl sm:text-2xl text-[#525B44] font-normal">
-            Olivícola Moluá
-          </h5>
+    <div className="bg-[#FEF6E9] text-[#1E201C] min-h-[85vh] py-12 sm:py-20">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Encabezado: Nosotros */}
+        <div className="border-b border-[#3489C2]/20 pb-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1E201C] font-semibold tracking-wider uppercase">
+              NOSOTROS
+            </h1>
+          </div>
         </div>
 
-        {/* Bloque principal con texto e imagen */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-          {/* Textos exactos del cliente con tipografía Open Sans 300 */}
-          <div className="md:col-span-7 space-y-6 text-base sm:text-lg text-[#777777] font-light leading-[1.8]">
-            <p className="text-justify">
+        {/* Bloque principal con texto y una sola foto */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Textos exactos de Nosotros */}
+          <div className="lg:col-span-6 space-y-4 text-sm sm:text-base text-[#3A3832] font-light leading-relaxed">
+            <p className="text-justify font-normal text-[#1E201C]">
               Somos una empresa familiar ubicada en suelo mendocino, dedicada a la extracción de aceite de oliva virgen extra desde el año 2009.
             </p>
             <p className="text-justify">
@@ -28,50 +27,46 @@ export const NosotrosPage: React.FC = () => {
             <p className="text-justify">
               Cuidamos nuestro entorno, incorporando energías naturales renovables, disminuyendo los residuos y generando un proceso sustentable.
             </p>
-            <p className="font-serif italic text-xl text-[#1C1E1A] pt-2">
-              — Vanina y Pablo
-            </p>
+            <div className="pt-2">
+              <p className="font-serif italic text-xl text-[#1E201C]">
+                — Vanina y Pablo
+              </p>
+            </div>
           </div>
 
-          {/* Fotografía representativa del lugar familiar */}
-          <div className="md:col-span-5">
-            <div className="relative rounded-lg overflow-hidden border border-[#E8E4DC] shadow-xs bg-[#EFECE6] aspect-3/4 max-w-sm mx-auto">
+          {/* Fotografía de la familia Moluá en almazara */}
+          <div className="lg:col-span-6 flex justify-center">
+            <div className="w-full max-w-xl rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FAF5EB]">
               <img
-                src="/images/finca/finca-patio-olivo.webp"
-                alt="Finca Olivícola Moluá en Lunlunta"
-                className="w-full h-full object-cover"
+                src="/images/finca/nosotros-familia-molua.webp"
+                alt="Vanina, Pablo y familia en la almazara de Olivícola Moluá en Lunlunta, Maipú"
+                className="w-full h-auto object-contain block"
               />
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent p-4 text-white">
-                <span className="text-xs uppercase tracking-wider font-medium">
-                  Finca Lunlunta • Familia Moluá
-                </span>
-              </div>
             </div>
           </div>
         </div>
 
-
         {/* Bloque de contacto al pie */}
-        <div className="pt-8 border-t border-[#E8E4DC] space-y-4">
+        <div className="pt-8 border-t border-[#3489C2]/20 space-y-4">
           <div className="flex items-start gap-3 text-sm text-[#4A4740]">
-            <MapPin className="w-5 h-5 text-[#9B907B] shrink-0 mt-0.5" />
+            <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 mt-0.5" />
             <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
             <a
               href="mailto:aceitemolua@gmail.com"
-              className="inline-flex items-center gap-2 hover:text-[#1C1E1A] underline decoration-[#9B907B]/40"
+              className="inline-flex items-center gap-2 hover:text-[#1E201C] underline decoration-[#3489C2]/40"
             >
-              <Mail className="w-4 h-4 text-[#9B907B]" />
+              <Mail className="w-4 h-4 text-[#3489C2]" />
               <span>aceitemolua@gmail.com</span>
             </a>
 
             <a
               href="tel:+5492616811168"
-              className="inline-flex items-center gap-2 hover:text-[#1C1E1A]"
+              className="inline-flex items-center gap-2 hover:text-[#1E201C]"
             >
-              <Phone className="w-4 h-4 text-[#9B907B]" />
+              <Phone className="w-4 h-4 text-[#3489C2]" />
               <span>+54 (0261) 156811168</span>
             </a>
 
@@ -79,9 +74,9 @@ export const NosotrosPage: React.FC = () => {
               href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-900 font-medium"
+              className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-950 font-semibold"
             >
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
               <span>+54 (0261) 156811168 (WhatsApp)</span>
             </a>
           </div>

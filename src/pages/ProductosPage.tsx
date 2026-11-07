@@ -132,31 +132,36 @@ export const ProductosPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FAF9F5] text-[#2C2A26] min-h-screen py-12 sm:py-20">
+    <div className="bg-[#FEF6E9] text-[#1E201C] min-h-screen py-12 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Encabezado */}
-        <div className="border-b border-[#E8E4DC] pb-6">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#9B907B] block mb-2">
-            CATÁLOGO
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1C1E1A] font-normal tracking-wide">
-            PRODUCTOS
-          </h1>
+        {/* Encabezado con estilo de referencia */}
+        <div className="border-b border-[#3489C2]/20 pb-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#5F6450] font-mono block mb-1">
+                CATALOGO
+              </span>
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1E201C] font-semibold tracking-wider uppercase">
+                PRODUCTOS
+              </h1>
+            </div>
+          </div>
         </div>
 
         {/* ============================================================== */}
-        {/* LOS DOS BOTONES / CUADROS PRINCIPALES (Estilo Bodega Laur)     */}
+        {/* LOS DOS BOTONES / CUADROS PRINCIPALES                         */}
         {/* ============================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Cuadro 1: Aceite de Oliva virgen extra (Foto 007) */}
+          {/* Cuadro 1: Aceite de Oliva virgen extra */}
           <div
-            className={`group rounded-lg overflow-hidden border transition-all duration-300 bg-white ${
+            className={`group rounded-lg overflow-hidden border transition-all duration-300 bg-[#FAF5EB] ${
               activeCategory === 'aove'
-                ? 'border-[#525B44] ring-2 ring-[#525B44]/20 shadow-md'
-                : 'border-[#E8E4DC] hover:border-[#9B907B] shadow-xs'
+                ? 'border-[#3489C2] ring-2 ring-[#3489C2]/30 shadow-md'
+                : 'border-[#E8DEC8] hover:border-[#3489C2]/50 shadow-xs'
             }`}
           >
-            <div className="aspect-16/10 overflow-hidden bg-[#EFECE6]">
+            <div className="aspect-16/10 overflow-hidden bg-[#FEF6E9]">
               <img
                 src="/images/products/cat-aove.webp"
                 alt="Aceite de Oliva Virgen Extra Moluá"
@@ -165,17 +170,17 @@ export const ProductosPage: React.FC = () => {
             </div>
             <div className="p-6 sm:p-8 flex items-center justify-between gap-4">
               <div>
-                <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal">
+                <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
                   Aceite de Oliva virgen extra
                 </h3>
               </div>
 
               <button
                 onClick={() => toggleCategory('aove')}
-                className={`px-5 py-2.5 text-xs tracking-wider uppercase font-semibold rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                className={`px-5 py-2.5 text-xs tracking-wider uppercase font-semibold rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 shadow-xs ${
                   activeCategory === 'aove'
-                    ? 'bg-[#525B44] text-white'
-                    : 'bg-[#EFECE6] text-[#1C1E1A] hover:bg-[#E5E0D8]'
+                    ? 'bg-[#3489C2] text-white'
+                    : 'bg-[#FEF6E9] text-[#1E201C] hover:bg-white border border-[#E8DEC8]'
                 }`}
               >
                 <span>{activeCategory === 'aove' ? 'Ocultar' : 'Ver más'}</span>
@@ -188,15 +193,15 @@ export const ProductosPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Cuadro 2: Saborizados (Foto 008) */}
+          {/* Cuadro 2: Saborizados */}
           <div
-            className={`group rounded-lg overflow-hidden border transition-all duration-300 bg-white ${
+            className={`group rounded-lg overflow-hidden border transition-all duration-300 bg-[#FAF5EB] ${
               activeCategory === 'saborizados'
-                ? 'border-[#525B44] ring-2 ring-[#525B44]/20 shadow-md'
-                : 'border-[#E8E4DC] hover:border-[#9B907B] shadow-xs'
+                ? 'border-[#3489C2] ring-2 ring-[#3489C2]/30 shadow-md'
+                : 'border-[#E8DEC8] hover:border-[#3489C2]/50 shadow-xs'
             }`}
           >
-            <div className="aspect-16/10 overflow-hidden bg-[#EFECE6]">
+            <div className="aspect-16/10 overflow-hidden bg-[#FEF6E9]">
               <img
                 src="/images/products/cat-saborizados.webp"
                 alt="Aceites Saborizados Moluá — Molienda Directa"
@@ -205,17 +210,17 @@ export const ProductosPage: React.FC = () => {
             </div>
             <div className="p-6 sm:p-8 flex items-center justify-between gap-4">
               <div>
-                <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal">
+                <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
                   Saborizados
                 </h3>
               </div>
 
               <button
                 onClick={() => toggleCategory('saborizados')}
-                className={`px-5 py-2.5 text-xs tracking-wider uppercase font-semibold rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                className={`px-5 py-2.5 text-xs tracking-wider uppercase font-semibold rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 shadow-xs ${
                   activeCategory === 'saborizados'
-                    ? 'bg-[#525B44] text-white'
-                    : 'bg-[#EFECE6] text-[#1C1E1A] hover:bg-[#E5E0D8]'
+                    ? 'bg-[#3489C2] text-white'
+                    : 'bg-[#FEF6E9] text-[#1E201C] hover:bg-white border border-[#E8DEC8]'
                 }`}
               >
                 <span>{activeCategory === 'saborizados' ? 'Ocultar' : 'Ver más'}</span>
@@ -249,44 +254,44 @@ export const ProductosPage: React.FC = () => {
               {AOVE_PRODUCTS.map((prod) => (
                 <div
                   key={prod.id}
-                  className="bg-white rounded-lg border border-[#E8E4DC] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xs hover:border-[#9B907B] transition-colors"
+                  className="bg-[#FAF5EB] rounded-lg border border-[#E8DEC8] p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xs hover:border-[#3489C2]/50 transition-colors"
                 >
                   <div className="space-y-4">
-                    <div className="relative aspect-4/3 rounded-md overflow-hidden bg-white border border-[#EFECE6]">
+                    <div className="relative aspect-4/3 rounded-md overflow-hidden bg-white border border-[#E8DEC8]">
                       <img
                         src={prod.image}
                         alt={prod.name}
                         className="w-full h-full object-contain p-4"
                       />
                       {prod.hasIGMendoza && (
-                        <div className="absolute top-3 left-3 bg-[#525B44] text-white text-[10px] tracking-wider font-semibold uppercase px-2.5 py-1 rounded-sm shadow-xs flex items-center gap-1">
-                          <Check className="w-3 h-3 text-emerald-300" />
+                        <div className="absolute top-3 left-3 bg-[#5F6450] text-white text-[10px] tracking-wider font-semibold uppercase px-2.5 py-1 rounded-sm shadow-xs flex items-center gap-1 font-mono">
+                          <Check className="w-3 h-3 text-[#C5A059]" />
                           <span>IG Mendoza</span>
                         </div>
                       )}
                     </div>
 
                     <div>
-                      <h3 className="font-display text-xl sm:text-2xl text-[#1C1E1A] font-normal">
+                      <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
                         {prod.name}
                       </h3>
-                      <p className="text-sm text-[#5A5750] font-light leading-relaxed mt-2">
+                      <p className="text-sm text-[#4A4740] font-light leading-relaxed mt-2">
                         {prod.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#EFECE6] space-y-3">
-                    <div className="text-xs text-[#706E66]">
-                      <span className="font-semibold text-[#1C1E1A]">Presentación:</span> {prod.presentation}
+                  <div className="pt-4 border-t border-[#E8DEC8] space-y-3">
+                    <div className="text-xs text-[#6B685F]">
+                      <span className="font-semibold text-[#1E201C]">Presentación:</span> {prod.presentation}
                     </div>
 
                     <div className="flex items-center gap-3 pt-1">
                       <button
                         onClick={() => setSelectedProductModal(prod)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs tracking-wider uppercase font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] rounded-sm transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer shadow-xs"
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#9B907B]" />
+                        <FileText className="w-3.5 h-3.5" />
                         <span>Ficha Técnica</span>
                       </button>
 
@@ -294,7 +299,7 @@ export const ProductosPage: React.FC = () => {
                         <a
                           href={prod.pdfUrl}
                           download
-                          className="inline-flex items-center gap-1 px-3 py-2 text-xs text-[#6E6B63] hover:text-[#1C1E1A] transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-2 text-xs text-[#3489C2] hover:text-[#1E201C] font-semibold transition-colors"
                           title="Descargar PDF oficial"
                         >
                           <Download className="w-3.5 h-3.5" />
@@ -313,13 +318,13 @@ export const ProductosPage: React.FC = () => {
         {/* DESPLEGABLE: SABORIZADOS                                      */}
         {/* ============================================================== */}
         {activeCategory === 'saborizados' && (
-          <section className="pt-6 pb-12 border-t border-[#E8E4DC] space-y-10 animate-fadeIn">
+          <section className="pt-6 pb-12 border-t border-[#3489C2]/20 space-y-10 animate-fadeIn">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#9B907B]">
+                <span className="text-xs font-semibold uppercase tracking-widest text-[#5F6450] font-mono">
                   LÍNEA ESPECIALIDADES
                 </span>
-                <h2 className="font-display text-2xl sm:text-3xl text-[#1C1E1A] font-normal mt-1">
+                <h2 className="font-display text-2xl sm:text-3xl text-[#1E201C] font-normal mt-1">
                   Aceites Saborizados
                 </h2>
               </div>
@@ -329,10 +334,10 @@ export const ProductosPage: React.FC = () => {
               {SABORIZADOS_PRODUCTS.map((prod) => (
                 <div
                   key={prod.id}
-                  className="bg-white rounded-lg border border-[#E8E4DC] p-6 flex flex-col justify-between space-y-5 shadow-xs hover:border-[#9B907B] transition-colors"
+                  className="bg-[#FAF5EB] rounded-lg border border-[#E8DEC8] p-6 flex flex-col justify-between space-y-5 shadow-xs hover:border-[#3489C2]/50 transition-colors"
                 >
                   <div className="space-y-4">
-                    <div className="aspect-4/3 rounded-md overflow-hidden bg-white border border-[#EFECE6]">
+                    <div className="aspect-4/3 rounded-md overflow-hidden bg-white border border-[#E8DEC8]">
                       <img
                         src={prod.image}
                         alt={prod.name}
@@ -341,26 +346,26 @@ export const ProductosPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <h3 className="font-display text-lg sm:text-xl text-[#1C1E1A] font-normal">
+                      <h3 className="font-display text-lg sm:text-xl text-[#1E201C] font-normal">
                         {prod.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#5A5750] font-light leading-relaxed mt-2">
+                      <p className="text-xs sm:text-sm text-[#4A4740] font-light leading-relaxed mt-2">
                         {prod.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#EFECE6] space-y-3">
-                    <div className="text-xs text-[#706E66]">
-                      <span className="font-semibold text-[#1C1E1A]">Presentación:</span> {prod.presentation}
+                  <div className="pt-4 border-t border-[#E8DEC8] space-y-3">
+                    <div className="text-xs text-[#6B685F]">
+                      <span className="font-semibold text-[#1E201C]">Presentación:</span> {prod.presentation}
                     </div>
 
                     <div className="flex items-center gap-3 pt-1">
                       <button
                         onClick={() => setSelectedProductModal(prod)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs tracking-wider uppercase font-semibold text-[#1C1E1A] bg-[#EFECE6] hover:bg-[#E5E0D8] rounded-sm transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer shadow-xs"
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#9B907B]" />
+                        <FileText className="w-3.5 h-3.5" />
                         <span>Ficha Técnica</span>
                       </button>
 
@@ -368,7 +373,7 @@ export const ProductosPage: React.FC = () => {
                         <a
                           href={prod.pdfUrl}
                           download
-                          className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-[#6E6B63] hover:text-[#1C1E1A] transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-[#3489C2] hover:text-[#1E201C] font-semibold transition-colors"
                           title="Descargar PDF oficial"
                         >
                           <Download className="w-3.5 h-3.5" />
@@ -383,28 +388,28 @@ export const ProductosPage: React.FC = () => {
         )}
 
         {/* ============================================================== */}
-        {/* BLOQUE DE CONTACTO AL PIE (Igual que en Nosotros)             */}
+        {/* BLOQUE DE CONTACTO AL PIE                                      */}
         {/* ============================================================== */}
-        <div className="pt-8 border-t border-[#E8E4DC] space-y-4">
+        <div className="pt-8 border-t border-[#3489C2]/20 space-y-4">
           <div className="flex items-start gap-3 text-sm text-[#4A4740]">
-            <MapPin className="w-5 h-5 text-[#9B907B] shrink-0 mt-0.5" />
+            <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 mt-0.5" />
             <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
             <a
               href="mailto:aceitemolua@gmail.com"
-              className="inline-flex items-center gap-2 hover:text-[#1C1E1A] underline decoration-[#9B907B]/40"
+              className="inline-flex items-center gap-2 hover:text-[#1E201C] underline decoration-[#3489C2]/40"
             >
-              <Mail className="w-4 h-4 text-[#9B907B]" />
+              <Mail className="w-4 h-4 text-[#3489C2]" />
               <span>aceitemolua@gmail.com</span>
             </a>
 
             <a
               href="tel:+5492616811168"
-              className="inline-flex items-center gap-2 hover:text-[#1C1E1A]"
+              className="inline-flex items-center gap-2 hover:text-[#1E201C]"
             >
-              <Phone className="w-4 h-4 text-[#9B907B]" />
+              <Phone className="w-4 h-4 text-[#3489C2]" />
               <span>+54 (0261) 156811168</span>
             </a>
 
@@ -412,9 +417,9 @@ export const ProductosPage: React.FC = () => {
               href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-900 font-medium"
+              className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-950 font-semibold"
             >
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
               <span>+54 (0261) 156811168 (WhatsApp)</span>
             </a>
           </div>
@@ -427,68 +432,68 @@ export const ProductosPage: React.FC = () => {
       {selectedProductModal && (
         <div
           onClick={() => setSelectedProductModal(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm animate-fadeIn"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white border border-[#E8E4DC] rounded-lg max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-xl relative max-h-[90vh] overflow-y-auto"
+            className="bg-[#FEF6E9] border border-[#E8DEC8] rounded-lg max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto"
           >
             <button
               onClick={() => setSelectedProductModal(null)}
-              className="absolute top-4 right-4 p-2 text-[#706E66] hover:text-[#1C1E1A] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 text-[#6B685F] hover:text-[#1E201C] transition-colors cursor-pointer"
               aria-label="Cerrar ficha"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-full h-56 bg-white flex items-center justify-center rounded-md">
+            <div className="w-full h-56 bg-white flex items-center justify-center rounded-md border border-[#E8DEC8]">
               <img
                 src={selectedProductModal.image}
                 alt={selectedProductModal.name}
-                className="max-h-full max-w-full object-contain"
+                className="max-h-full max-w-full object-contain p-4"
               />
             </div>
 
             <div>
-              <span className="text-xs uppercase tracking-widest text-[#9B907B] font-semibold">
+              <span className="text-xs uppercase tracking-widest text-[#5F6450] font-semibold font-mono">
                 FICHA TÉCNICA OFICIAL
               </span>
-              <h3 className="font-display text-2xl text-[#1C1E1A] font-normal mt-1">
+              <h3 className="font-display text-2xl text-[#1E201C] font-normal mt-1">
                 {selectedProductModal.name}
               </h3>
-              <p className="text-xs text-[#706E66] mt-1 font-light">
+              <p className="text-xs text-[#6B685F] mt-1 font-light">
                 {selectedProductModal.presentation}
               </p>
             </div>
 
             {/* Notas de Cata exactas del Anexo */}
-            <div className="space-y-4 pt-4 border-t border-[#E8E4DC]">
-              <h4 className="text-sm font-semibold uppercase tracking-wider text-[#1C1E1A]">
-                Notas de cata
+            <div className="space-y-4 pt-4 border-t border-[#E8DEC8]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1E201C] font-mono">
+                NOTAS DE CATA ORGANOLÉPTICAS
               </h4>
 
-              <div className="space-y-3 text-sm text-[#4A4740]">
+              <div className="space-y-3 text-sm text-[#3A3832]">
                 <div>
-                  <span className="font-semibold text-[#1C1E1A]">Color: </span>
+                  <span className="font-semibold text-[#1E201C]">Color: </span>
                   <span className="font-light">{selectedProductModal.tastingNotes.color}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#1C1E1A]">Aroma: </span>
+                  <span className="font-semibold text-[#1E201C]">Aroma: </span>
                   <span className="font-light">{selectedProductModal.tastingNotes.aroma}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#1C1E1A]">Sabor: </span>
+                  <span className="font-semibold text-[#1E201C]">Sabor: </span>
                   <span className="font-light">{selectedProductModal.tastingNotes.sabor}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E8E4DC] flex items-center justify-between gap-4">
+            <div className="pt-4 border-t border-[#E8DEC8] flex items-center justify-between gap-4">
               {selectedProductModal.pdfUrl && (
                 <a
                   href={selectedProductModal.pdfUrl}
                   download
-                  className="inline-flex items-center gap-2 text-xs tracking-wider uppercase font-semibold text-[#525B44] hover:text-[#1C1E1A] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs tracking-wider uppercase font-semibold text-[#3489C2] hover:text-[#2B73A4] transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   <span>Descargar PDF</span>
@@ -497,7 +502,7 @@ export const ProductosPage: React.FC = () => {
 
               <button
                 onClick={() => setSelectedProductModal(null)}
-                className="px-6 py-2.5 text-xs tracking-wider uppercase font-semibold text-white bg-[#525B44] hover:bg-[#434b37] rounded-sm transition-colors cursor-pointer ml-auto"
+                className="px-6 py-2.5 text-xs tracking-wider uppercase font-semibold text-white bg-[#5F6450] hover:bg-[#4A4E3E] rounded-sm transition-colors cursor-pointer ml-auto shadow-xs"
               >
                 Cerrar
               </button>

@@ -6,28 +6,37 @@
 @theme {
   --color-pantone-7531: #9B907B;
   --color-olive-dark: #141712;
-  --color-olive-leaf: #4A533C;
+  --color-olive-leaf: #5F6450;
   --color-gold-oil: #C5A059;
-  --color-paper: #F8F7F3;
-  --color-stone: #EFECE6;
+  --color-paper: #FEF6E9;
+  --color-stone: #F9F3E6;
   --color-carbon-dark: #121410;
   --color-carbon-surface: #1B1E17;
   --color-carbon-card: #22261E;
+  --color-molua-blue: #3489C2;
+  --color-molua-blue-hover: #2976A8;
+  --color-molua-blue-dark: #1E5C85;
+  --color-molua-cream: #FEF6E9;
+  --color-molua-cream-soft: #F9F3E6;
+  --color-molua-olive: #5F6450;
+  --color-molua-olive-dark: #4A4E3E;
+  --color-molua-charcoal: #1E201C;
+  --color-molua-sand: #EFE7D8;
 }
 
 @layer base {
   :root {
-    --bg-page: #F8F7F3;
-    --bg-surface: #EFECE6;
-    --text-primary: #1C1E1A;
-    --text-muted: #6E6B63;
-    --border-subtle: rgba(155, 144, 123, 0.22);
+    --bg-page: #FEF6E9;
+    --bg-surface: #F9F3E6;
+    --text-primary: #1E201C;
+    --text-muted: #6B685F;
+    --border-subtle: rgba(52, 137, 194, 0.20);
   }
 
   .dark {
     --bg-page: #121410;
     --bg-surface: #1B1E17;
-    --text-primary: #F8F7F3;
+    --text-primary: #FEF6E9;
     --text-muted: #A6A298;
     --border-subtle: rgba(155, 144, 123, 0.28);
   }
