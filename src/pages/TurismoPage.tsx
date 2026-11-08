@@ -29,12 +29,12 @@ export const TurismoPage: React.FC = () => {
         {/* ============================================================== */}
         {/* GALERÍA DE FOTOS (Fotos 014, 015, 016, 017, 018, 019)         */}
         {/* ============================================================== */}
-        <div className="space-y-4">
-          <div className="relative rounded-lg overflow-hidden border border-[#E8DEC8] bg-[#FAF5EB] aspect-16/9 sm:aspect-21/9 max-h-[500px] shadow-sm">
+        <div className="max-w-5xl mx-auto space-y-4 w-full">
+          <div className="w-full mx-auto relative rounded-xl overflow-hidden border border-[#E8DEC8] bg-[#FAF5EB] aspect-4/3 sm:aspect-16/10 lg:aspect-[16/9.5] max-h-[620px] shadow-sm">
             <img
               src={TOURISM_GALLERY[activePhoto].image}
               alt={TOURISM_GALLERY[activePhoto].title}
-              className="w-full h-full object-cover transition-opacity duration-300"
+              className="w-full h-full object-cover object-center transition-opacity duration-300"
             />
 
             <button
@@ -52,18 +52,18 @@ export const TurismoPage: React.FC = () => {
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
-          <div className="text-xs text-[#6B685F] font-light tracking-wide px-1 font-mono">
+          <div className="text-center text-xs text-[#6B685F] font-light tracking-wide px-1 font-mono">
             [ {activePhoto + 1} / {TOURISM_GALLERY.length} ] {TOURISM_GALLERY[activePhoto].title}
           </div>
 
           {/* Miniaturas de la galería */}
-          <div className="grid grid-cols-6 gap-2 sm:gap-3">
+          <div className="grid grid-cols-6 gap-2 sm:gap-3 w-full mx-auto">
             {TOURISM_GALLERY.map((item, idx) => (
               <button
                 key={idx}
                 onClick={() => setActivePhoto(idx)}
-                className={`relative aspect-4/3 rounded overflow-hidden border transition-all cursor-pointer ${
-                  activePhoto === idx ? 'ring-2 ring-[#3489C2] border-transparent' : 'border-[#E8DEC8] opacity-70 hover:opacity-100'
+                className={`relative aspect-4/3 rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                  activePhoto === idx ? 'ring-2 ring-[#3489C2] border-transparent scale-[1.02]' : 'border-[#E8DEC8] opacity-70 hover:opacity-100'
                 }`}
               >
                 <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
