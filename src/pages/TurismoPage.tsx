@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, Users, Heart, MapPin, Mail, Phone, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Users, Heart, MapPin, Mail, Phone, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const TOURISM_GALLERY = [
   { image: '/images/finca/cata-cucharas-degustacion.webp', title: 'Cata guiada y reconocimiento del buen aceite' },
@@ -84,44 +84,36 @@ export const TurismoPage: React.FC = () => {
         {/* ============================================================== */}
         {/* LAS 2 MODALIDADES DE VISITA EXACTAS                          */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           {/* Modalidad 1 */}
-          <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm space-y-4">
-            <div className="w-10 h-10 rounded-full bg-[#3489C2]/15 text-[#3489C2] flex items-center justify-center">
-              <Users className="w-5 h-5" />
+          <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm flex flex-col justify-between space-y-4">
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-full bg-[#3489C2]/15 text-[#3489C2] flex items-center justify-center">
+                <Users className="w-5 h-5" />
+              </div>
+              <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
+                Visitas individuales o grupales
+              </h3>
             </div>
-            <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
-              Visitas individuales o grupales
-            </h3>
-            <div className="space-y-2 text-sm text-[#4A4740] pt-2 border-t border-[#E8DEC8]">
-              <div>
-                <span className="font-semibold text-[#1E201C]">Horarios: </span>
-                <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
-              </div>
-              <div className="flex items-center gap-2 text-[#3489C2] font-medium">
-                <Clock className="w-4 h-4 text-[#3489C2]" />
-                <span>Duración: 40 minutos</span>
-              </div>
+            <div className="text-sm text-[#4A4740] pt-4 border-t border-[#E8DEC8]">
+              <span className="font-semibold text-[#1E201C]">Horarios: </span>
+              <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
             </div>
           </div>
 
           {/* Modalidad 2 */}
-          <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm space-y-4">
-            <div className="w-10 h-10 rounded-full bg-[#5F6450]/15 text-[#5F6450] flex items-center justify-center">
-              <Heart className="w-5 h-5" />
+          <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm flex flex-col justify-between space-y-4">
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-full bg-[#3489C2]/15 text-[#3489C2] flex items-center justify-center">
+                <Heart className="w-5 h-5" />
+              </div>
+              <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
+                Visitas familiares orientadas para niños
+              </h3>
             </div>
-            <h3 className="font-display text-xl sm:text-2xl text-[#1E201C] font-normal">
-              Visitas familiares orientadas para niños
-            </h3>
-            <div className="space-y-2 text-sm text-[#4A4740] pt-2 border-t border-[#E8DEC8]">
-              <div>
-                <span className="font-semibold text-[#1E201C]">Horarios: </span>
-                <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
-              </div>
-              <div className="flex items-center gap-2 text-[#5F6450] font-medium">
-                <Clock className="w-4 h-4 text-[#5F6450]" />
-                <span>Duración: 30 minutos</span>
-              </div>
+            <div className="text-sm text-[#4A4740] pt-4 border-t border-[#E8DEC8]">
+              <span className="font-semibold text-[#1E201C]">Horarios: </span>
+              <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
             </div>
           </div>
         </div>
@@ -158,26 +150,34 @@ export const TurismoPage: React.FC = () => {
           </div>
 
           {/* Bloque de contacto al pie (Igual que en Nosotros) */}
-          <div className="pt-8 border-t border-[#E8E4DC] space-y-4">
-            <div className="flex items-start gap-3 text-sm text-[#4A4740]">
-              <MapPin className="w-5 h-5 text-[#9B907B] shrink-0 mt-0.5" />
-              <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
-            </div>
+          <div className="pt-8 border-t border-[#3489C2]/20 space-y-4">
+            <a
+              href="https://www.google.com/maps/place/Molu%C3%A1/@-33.0497306,-68.8139908,17z/data=!3m1!4b1!4m6!3m5!1s0x967e747f8b5995a3:0xc5a56ca1c08acb0b!8m2!3d-33.0497306!4d-68.8139908!16s%2Fg%2F11w7_f_wpx?entry=ttu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-start gap-3 text-sm text-[#4A4740] hover:text-[#1E201C] transition-colors group"
+              title="Ver ubicación exacta en Google Maps"
+            >
+              <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+              <span className="group-hover:underline decoration-[#3489C2]/40">
+                La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina
+              </span>
+            </a>
 
             <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
               <a
                 href="mailto:aceitemolua@gmail.com"
-                className="inline-flex items-center gap-2 hover:text-[#1C1E1A] underline decoration-[#9B907B]/40"
+                className="inline-flex items-center gap-2 hover:text-[#1E201C] underline decoration-[#3489C2]/40"
               >
-                <Mail className="w-4 h-4 text-[#9B907B]" />
+                <Mail className="w-4 h-4 text-[#3489C2]" />
                 <span>aceitemolua@gmail.com</span>
               </a>
 
               <a
                 href="tel:+5492616811168"
-                className="inline-flex items-center gap-2 hover:text-[#1C1E1A]"
+                className="inline-flex items-center gap-2 hover:text-[#1E201C]"
               >
-                <Phone className="w-4 h-4 text-[#9B907B]" />
+                <Phone className="w-4 h-4 text-[#3489C2]" />
                 <span>+54 (0261) 156811168</span>
               </a>
 
@@ -185,9 +185,9 @@ export const TurismoPage: React.FC = () => {
                 href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-900 font-medium"
+                className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-950 font-semibold"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <MessageCircle className="w-4 h-4 text-[#25D366]" />
                 <span>+54 (0261) 156811168 (WhatsApp)</span>
               </a>
             </div>

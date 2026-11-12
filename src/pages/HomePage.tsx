@@ -1,33 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Star, ArrowRight, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
-import { useNavigation } from '../context/NavigationContext';
+import React, { useState, useEffect } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Star,
+  ArrowRight,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import { useNavigation } from "../context/NavigationContext";
 
 const HERO_SLIDES = [
   {
-    imageDesktop: '/images/finca/carousel/cartel-molua-almazara-desktop.webp',
-    imageMobile: '/images/finca/carousel/cartel-molua-almazara-mobile.webp',
-    alt: 'Almazara Moluá en Lunlunta, Maipú',
+    imageDesktop: "/images/finca/carousel/cartel-molua-almazara-desktop.webp",
+    imageMobile: "/images/finca/carousel/cartel-molua-almazara-mobile.webp",
+    alt: "Almazara Moluá en Lunlunta, Maipú",
   },
   {
-    imageDesktop: '/images/finca/carousel/finca-patio-olivo-desktop.webp',
-    imageMobile: '/images/finca/carousel/finca-patio-olivo-mobile.webp',
-    alt: 'Galería y olivo centenario en finca Lunlunta',
+    imageDesktop: "/images/finca/carousel/finca-patio-olivo-desktop.webp",
+    imageMobile: "/images/finca/carousel/finca-patio-olivo-mobile.webp",
+    alt: "Galería y olivo centenario en finca Lunlunta",
   },
   {
-    imageDesktop: '/images/finca/carousel/hero-botellas-clean-desktop.webp',
-    imageMobile: '/images/finca/carousel/hero-botellas-clean-mobile.webp',
-    alt: 'Aceite de Oliva Virgen Extra Moluá en Lunlunta, Maipú',
+    imageDesktop: "/images/finca/carousel/hero-botellas-clean-desktop.webp",
+    imageMobile: "/images/finca/carousel/hero-botellas-clean-mobile.webp",
+    alt: "Aceite de Oliva Virgen Extra Moluá en Lunlunta, Maipú",
   },
   {
-    imageDesktop: '/images/finca/carousel/olivos-frutos-cosecha-desktop.webp',
-    imageMobile: '/images/finca/carousel/olivos-frutos-cosecha-mobile.webp',
-    alt: 'Olivares de Moluá con frutos en óptimo punto de madurez',
+    imageDesktop: "/images/finca/carousel/olivos-frutos-cosecha-desktop.webp",
+    imageMobile: "/images/finca/carousel/olivos-frutos-cosecha-mobile.webp",
+    alt: "Olivares de Moluá con frutos en óptimo punto de madurez",
   },
   {
-    imageDesktop: '/images/finca/carousel/trio-botellas-varietales-desktop.webp',
-    imageMobile: '/images/finca/carousel/trio-botellas-varietales-mobile.webp',
-    alt: 'Línea de Aceites de Oliva Virgen Extra Moluá',
-  }
+    imageDesktop:
+      "/images/finca/carousel/trio-botellas-varietales-desktop.webp",
+    imageMobile: "/images/finca/carousel/trio-botellas-varietales-mobile.webp",
+    alt: "Línea de Aceites de Oliva Virgen Extra Moluá",
+  },
 ];
 
 interface Review {
@@ -40,81 +49,99 @@ interface Review {
 
 const REAL_GOOGLE_REVIEWS: Review[] = [
   {
-    author: 'Facundo Ferreyra',
-    badge: 'Local Guide',
+    author: "Facundo Ferreyra",
+    badge: "Local Guide",
     rating: 5,
-    date: 'Hace 3 años',
-    text: 'Una pequeña Olivícola con una gran propuesta. Esta Olivícola elabora excelentes aceites de olivas, todos los productos son de excelente calidad. Me encantó el saborizado con albahaca. Muy buena la atención y la explicación de cómo elaboran sus productos. Merece la pena ir a visitarlos.'
+    date: "Hace 3 años",
+    text: "Una pequeña Olivícola con una gran propuesta. Esta Olivícola elabora excelentes aceites de olivas, todos los productos son de excelente calidad. Me encantó el saborizado con albahaca. Muy buena la atención y la explicación de cómo elaboran sus productos. Merece la pena ir a visitarlos.",
   },
   {
-    author: 'Carlos Rogel',
-    badge: 'Local Guide • Santa Cruz',
+    author: "Carlos Rogel",
+    badge: "Local Guide • Santa Cruz",
     rating: 5,
-    date: 'Visita reciente',
-    text: 'Super recomendable. Pablo te atiende de maravilla, lo notamos que le pone pasión y dedicación al producto, el resultado excelente, un producto de primera calidad. Saludos desde Puerto Deseado, Santa Cruz.'
+    date: "Visita reciente",
+    text: "Super recomendable. Pablo te atiende de maravilla, lo notamos que le pone pasión y dedicación al producto, el resultado excelente, un producto de primera calidad. Saludos desde Puerto Deseado, Santa Cruz.",
   },
   {
-    author: 'Ludmila Lon',
+    author: "Ludmila Lon",
     rating: 5,
-    date: 'Hace 1 año',
-    text: 'Visité la fábrica, excelente atención. Proyecto familiar que se nota le ponen pasión y dedicación para hacer excelentes productos. Si degustás este aceite, ya nada será lo mismo, ¡otro nivel! ¡Sigan así!'
+    date: "Hace 1 año",
+    text: "Visité la fábrica, excelente atención. Proyecto familiar que se nota le ponen pasión y dedicación para hacer excelentes productos. Si degustás este aceite, ya nada será lo mismo, ¡otro nivel! ¡Sigan así!",
   },
   {
-    author: 'Pablo Savarro',
-    badge: 'Local Guide',
+    author: "Pablo Savarro",
+    badge: "Local Guide",
     rating: 5,
-    date: 'Hace 2 años',
-    text: 'Hermosa experiencia. Probamos el mejor aceite de oliva de nuestras vidas y viendo cómo lo fabrican y el amor que le ponen a cada etapa, entendemos por qué es tan bueno. Muchas gracias Vanina por la visita con toda la paciencia.'
+    date: "Hace 2 años",
+    text: "Hermosa experiencia. Probamos el mejor aceite de oliva de nuestras vidas y viendo cómo lo fabrican y el amor que le ponen a cada etapa, entendemos por qué es tan bueno. Muchas gracias Vanina por la visita con toda la paciencia.",
   },
   {
-    author: 'Ale B',
-    badge: 'Local Guide',
+    author: "Ale B",
+    badge: "Local Guide",
     rating: 5,
-    date: 'Hace 4 años',
-    text: 'Espectacular. Una pequeña olivícola trabajada y atendida por sus dueños. Cuidan mucho la calidad del producto y se nota en el aroma y sabor exquisito de sus aceites. Excelente la visita guiada que hacen, con degustación incluida. Los recomiendo 100%.'
+    date: "Hace 4 años",
+    text: "Espectacular. Una pequeña olivícola trabajada y atendida por sus dueños. Cuidan mucho la calidad del producto y se nota en el aroma y sabor exquisito de sus aceites. Excelente la visita guiada que hacen, con degustación incluida. Los recomiendo 100%.",
   },
   {
-    author: 'Ana Ruiz',
+    author: "Ana Ruiz",
     rating: 5,
-    date: 'Hace 6 meses',
-    text: 'Increíble atención y exquisita calidad los aceites. Trabajan en familia, están en todos los detalles. Muy bonito el lugar y su vista.'
+    date: "Hace 6 meses",
+    text: "Increíble atención y exquisita calidad los aceites. Trabajan en familia, están en todos los detalles. Muy bonito el lugar y su vista.",
   },
   {
-    author: 'Francisco Cortese',
-    badge: 'Local Guide',
+    author: "Francisco Cortese",
+    badge: "Local Guide",
     rating: 5,
-    date: 'Hace 2 años',
-    text: 'Definitivamente Mendoza no es solo vinos. Si uno quiere aprender sobre el aceite de oliva, desde que la planta crece, hasta que se envasa, no dude en visitar este lugar.'
+    date: "Hace 2 años",
+    text: "Definitivamente Mendoza no es solo vinos. Si uno quiere aprender sobre el aceite de oliva, desde que la planta crece, hasta que se envasa, no dude en visitar este lugar.",
   },
   {
-    author: 'Aleidy Alfonzo',
+    author: "Aleidy Alfonzo",
     rating: 5,
-    date: 'Hace 3 años',
-    text: 'Olivícola familiar donde sus dueños, Vanina y Pablo te atienden con esmero. Los aceites son de excelente calidad, son exquisitos, me encantó la degustación. La atención es de primera.'
+    date: "Hace 3 años",
+    text: "Olivícola familiar donde sus dueños, Vanina y Pablo te atienden con esmero. Los aceites son de excelente calidad, son exquisitos, me encantó la degustación. La atención es de primera.",
   },
   {
-    author: 'Demian Leandro',
-    badge: 'Local Guide',
+    author: "Demian Leandro",
+    badge: "Local Guide",
     rating: 5,
-    date: 'Hace 6 años',
-    text: 'Agradezco la atención y la pasión que demuestran en su trabajo, lo pasamos genial, degustamos y aprendimos la diferencia entre un aceite de oliva de verdad y el comercial. ¡La mejor para ustedes!'
+    date: "Hace 6 años",
+    text: "Agradezco la atención y la pasión que demuestran en su trabajo, lo pasamos genial, degustamos y aprendimos la diferencia entre un aceite de oliva de verdad y el comercial. ¡La mejor para ustedes!",
   },
   {
-    author: 'Carla Gregor',
-    badge: 'Local Guide',
+    author: "Carla Gregor",
+    badge: "Local Guide",
     rating: 5,
-    date: 'Hace 8 años',
-    text: 'Atención impecable, cordial, muy clara la explicación de Pablo. El aceite de lo mejor, bien logrado, de mucha calidad. El blend y el aromatizado con albahaca exquisitos.'
-  }
+    date: "Hace 8 años",
+    text: "Atención impecable, cordial, muy clara la explicación de Pablo. El aceite de lo mejor, bien logrado, de mucha calidad. El blend y el aromatizado con albahaca exquisitos.",
+  },
 ];
 
 const INSTAGRAM_PHOTOS = [
-  { image: '/images/finca/cata-cucharas-degustacion.webp', title: 'Cata técnica oficial' },
-  { image: '/images/finca/almazara-cartel-azulejos.webp', title: 'Almazara Moluá' },
-  { image: '/images/finca/maridaje-arauco-quesos.webp', title: 'Moluá Arauco & Maridaje' },
-  { image: '/images/finca/maridaje-limon-citricos.webp', title: 'Saborizado al Limón' },
-  { image: '/images/finca/corte-unico-presentacion.webp', title: 'Corte Único IG Mendoza' },
-  { image: '/images/finca/fuente-azulejos-cosecha.webp', title: 'Mural de azulejos de la cosecha' },
+  {
+    image: "/images/finca/cata-cucharas-degustacion.webp",
+    title: "Cata técnica oficial",
+  },
+  {
+    image: "/images/finca/almazara-cartel-azulejos.webp",
+    title: "Almazara Moluá",
+  },
+  {
+    image: "/images/finca/maridaje-arauco-quesos.webp",
+    title: "Moluá Arauco & Maridaje",
+  },
+  {
+    image: "/images/finca/maridaje-limon-citricos.webp",
+    title: "Saborizado al Limón",
+  },
+  {
+    image: "/images/finca/corte-unico-presentacion.webp",
+    title: "Corte Único IG Mendoza",
+  },
+  {
+    image: "/images/finca/fuente-azulejos-cosecha.webp",
+    title: "Mural de azulejos de la cosecha",
+  },
 ];
 
 export const HomePage: React.FC = () => {
@@ -138,7 +165,9 @@ export const HomePage: React.FC = () => {
     setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   };
 
-  const displayedReviews = showAllReviews ? REAL_GOOGLE_REVIEWS : REAL_GOOGLE_REVIEWS.slice(0, 2);
+  const displayedReviews = showAllReviews
+    ? REAL_GOOGLE_REVIEWS
+    : REAL_GOOGLE_REVIEWS.slice(0, 2);
 
   return (
     <div className="bg-[#FEF6E9] text-[#1E201C]">
@@ -151,21 +180,22 @@ export const HomePage: React.FC = () => {
             <div
               key={idx}
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
               }`}
             >
               <picture className="w-full h-full block">
                 <source
                   media="(min-width: 640px)"
                   srcSet={slide.imageDesktop}
-                  width="1920"
-                  height="820"
+                  width="2880"
+                  height="1230"
                 />
                 <img
                   src={slide.imageMobile}
                   alt={slide.alt}
-                  width="1080"
-                  height="1080"
+                  width="2160"
+                  height="2160"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
               </picture>
@@ -195,7 +225,9 @@ export const HomePage: React.FC = () => {
                 key={idx}
                 onClick={() => setCurrentSlide(idx)}
                 className={`h-2 transition-all rounded-full cursor-pointer ${
-                  idx === currentSlide ? 'w-8 bg-[#3489C2] shadow-sm' : 'w-2.5 bg-white/75 hover:bg-white'
+                  idx === currentSlide
+                    ? "w-8 bg-[#3489C2] shadow-sm"
+                    : "w-2.5 bg-white/75 hover:bg-white"
                 }`}
                 aria-label={`Ir a foto ${idx + 1}`}
               />
@@ -220,7 +252,7 @@ export const HomePage: React.FC = () => {
               </h1>
             </div>
             <p className="text-[#6B685F] text-base sm:text-lg md:text-right font-light max-w-md">
-              Somos una empresa familiar comprometida con la pureza y calidad
+              Somos una empresa familiar comprometida con la pureza
             </p>
           </div>
         </div>
@@ -253,12 +285,13 @@ export const HomePage: React.FC = () => {
               </div>
 
               <p className="text-lg sm:text-xl text-[#4A4740] font-light leading-relaxed">
-                Podrán vivenciar la experiencia de la extracción del aceite de oliva mediante un proceso moderno y sustentable.
+                Podrán vivenciar la experiencia de la extracción del aceite de
+                oliva mediante un proceso moderno y sustentable.
               </p>
 
               <div className="pt-2">
                 <button
-                  onClick={() => navigate('nosotros')}
+                  onClick={() => navigate("nosotros")}
                   className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer group shadow-xs"
                 >
                   <span>VER MÁS…</span>
@@ -278,7 +311,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#3489C2]/20 pb-5">
             <div>
               <div className="flex items-center gap-3">
-                <span className="w-1.5 h-8 bg-[#5F6450] block" />
+                <span className="w-1.5 h-8 bg-[#3489C2] block" />
                 <h2 className="font-display text-2xl sm:text-3xl text-[#1E201C] font-normal tracking-wide">
                   Lo que dicen nuestros visitantes
                 </h2>
@@ -296,7 +329,10 @@ export const HomePage: React.FC = () => {
                 <div className="space-y-2">
                   <div className="flex text-amber-500">
                     {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                      <Star
+                        key={i}
+                        className="w-3.5 h-3.5 fill-amber-400 text-amber-400"
+                      />
                     ))}
                   </div>
                   <p className="text-sm sm:text-base text-[#3A3832] font-light italic leading-relaxed">
@@ -306,7 +342,9 @@ export const HomePage: React.FC = () => {
 
                 <div className="pt-3 border-t border-[#E8DEC8]/80 flex items-center justify-between text-xs text-[#6B685F]">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[#1E201C]">{rev.author}</span>
+                    <span className="font-semibold text-[#1E201C]">
+                      {rev.author}
+                    </span>
                     {rev.badge && (
                       <span className="text-[10px] text-[#5F6450] bg-white px-2 py-0.5 rounded border border-[#E8DEC8]">
                         {rev.badge}
@@ -325,12 +363,20 @@ export const HomePage: React.FC = () => {
               onClick={() => setShowAllReviews(!showAllReviews)}
               className="inline-flex items-center gap-1.5 px-5 py-2 text-xs uppercase tracking-wider font-semibold text-[#1E201C] bg-[#FAF5EB] hover:bg-[#F3ECE0] border border-[#3489C2]/30 rounded-sm transition-colors cursor-pointer"
             >
-              <span>{showAllReviews ? 'Ver menos opiniones' : `Ver más opiniones (${REAL_GOOGLE_REVIEWS.length - 2} más)`}</span>
-              {showAllReviews ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              <span>
+                {showAllReviews
+                  ? "Ver menos opiniones"
+                  : `Ver más opiniones (${REAL_GOOGLE_REVIEWS.length - 2} más)`}
+              </span>
+              {showAllReviews ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
             </button>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Olivicola+Molua+Lunlunta+Mendoza"
+              href="https://www.google.com/maps/place/Molu%C3%A1/@-33.0497306,-68.8139908,17z/data=!3m1!4b1!4m6!3m5!1s0x967e747f8b5995a3:0xc5a56ca1c08acb0b!8m2!3d-33.0497306!4d-68.8139908!16s%2Fg%2F11w7_f_wpx?entry=ttu"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#3489C2] hover:text-[#2B73A4] transition-colors"
@@ -369,11 +415,25 @@ export const HomePage: React.FC = () => {
               </div>
 
               <p className="text-base sm:text-lg text-[#4A4740] font-light leading-relaxed">
-                El aceite de oliva virgen extra proviene de la molienda temprana de aceitunas recolectadas manualmente en su óptimo estado de madurez y procesadas inmediatamente mediante un sistema de extracción en frío. Su acidez menor al 0,3% es indicativa de su calidad.
+                El aceite de oliva virgen extra proviene de la molienda temprana
+                de aceitunas recolectadas manualmente en su óptimo estado de
+                madurez y procesadas inmediatamente mediante un sistema de
+                extracción en frío. Su acidez menor al 0,3% es indicativa de su
+                calidad.
               </p>
 
               <p className="text-sm sm:text-base text-[#6B685F] font-light leading-relaxed">
-                Nuestro blend insignia <strong className="font-medium text-[#1E201C]">Moluá Corte Único</strong> cuenta con el sello distintivo de calidad de la <strong className="font-medium text-[#1E201C]">Indicación Geográfica Mendoza (IG Mendoza)</strong> y fue galardonado con el 1.º Puesto al Mejor Aceite de Oliva Virgen Extra del país en el concurso <em>«Experiencias del Sabor»</em> de la feria{' '}
+                Nuestro blend insignia{" "}
+                <strong className="font-medium text-[#1E201C]">
+                  Moluá Corte Único
+                </strong>{" "}
+                cuenta con el sello distintivo de calidad de la{" "}
+                <strong className="font-medium text-[#1E201C]">
+                  Indicación Geográfica Mendoza (IG Mendoza)
+                </strong>{" "}
+                y fue galardonado con el 1.º Puesto al Mejor Aceite de Oliva
+                Virgen Extra del país en el concurso{" "}
+                <em>«Experiencias del Sabor»</em> de la feria{" "}
                 <a
                   href="https://caminosysabores.com.ar/prensa/un-viaje-de-sabores-y-tradicion-el-legado-de-una-familia-mendocina-en-la-industria-del-aceite-de-oliva/"
                   target="_blank"
@@ -382,12 +442,13 @@ export const HomePage: React.FC = () => {
                 >
                   <span>Caminos y Sabores</span>
                   <ExternalLink className="w-3 h-3 inline" />
-                </a>.
+                </a>
+                .
               </p>
 
               <div className="pt-2">
                 <button
-                  onClick={() => navigate('productos')}
+                  onClick={() => navigate("productos")}
                   className="inline-flex items-center gap-2 px-8 py-3.5 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer shadow-sm group"
                 >
                   <span>Ver productos…</span>
@@ -408,14 +469,17 @@ export const HomePage: React.FC = () => {
             {/* Contenido de Turismo */}
             <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
               <div className="flex items-center gap-3">
-                <span className="w-1.5 h-7 bg-[#5F6450] block" />
+                <span className="w-1.5 h-7 bg-[#3489C2] block" />
                 <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-[#1E201C] font-normal tracking-wide">
                   Turismo y Visitas Guiadas
                 </h2>
               </div>
 
               <p className="text-base sm:text-lg text-[#4A4740] font-light leading-relaxed">
-                En una de las mejores zonas olivícolas, en Lunlunta, Maipú, a tan sólo 25km de la ciudad. Los invitamos a conocer todo acerca del aceite de oliva, visitar la planta de extracción y finalmente degustar los aceites.
+                En una de las mejores zonas olivícolas, en Lunlunta, Maipú, a
+                tan sólo 25km de la ciudad. Los invitamos a conocer todo acerca
+                del aceite de oliva, visitar la planta de extracción y
+                finalmente degustar los aceites.
               </p>
 
               <p className="text-base sm:text-lg text-[#4A4740] font-light leading-relaxed">
@@ -428,7 +492,7 @@ export const HomePage: React.FC = () => {
 
               <div className="pt-2">
                 <button
-                  onClick={() => navigate('turismo')}
+                  onClick={() => navigate("turismo")}
                   className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#5F6450] hover:bg-[#4A4E3E] rounded-sm transition-colors cursor-pointer group shadow-sm"
                 >
                   <span>CONOCER VISITAS Y CATAS…</span>
@@ -454,7 +518,7 @@ export const HomePage: React.FC = () => {
       {/* ============================================================== */}
       {/* SECCIÓN 7: ENCUÉNTRANOS EN (Mapa + Instagram + Datos)          */}
       {/* ============================================================== */}
-      <section className="py-16 sm:py-24 bg-[#FAF5EB]">
+      <section className="pt-16 sm:pt-24 pb-10 bg-[#FAF5EB]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div>
             <div className="flex items-center gap-3 mb-6">
@@ -471,13 +535,13 @@ export const HomePage: React.FC = () => {
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4733.341280713751!2d-68.81399078750924!3d-33.04973057699439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e747f8b5995a3%3A0xc5a56ca1c08acb0b!2zTW9sdcOh!5e1!3m2!1ses-419!2sar!4v1793715235592!5m2!1ses-419!2sar"
                 width="100%"
                 height="100%"
-                style={{ border: 0, minHeight: '440px' }}
+                style={{ border: 0, minHeight: "440px" }}
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
                 className="w-full h-full filter saturate-[0.85] contrast-[1.05] transition-opacity"
               />
-            </div>  
+            </div>
           </div>
 
           {/* Tira de fotos de Instagram */}

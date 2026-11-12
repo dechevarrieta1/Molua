@@ -48,10 +48,18 @@ export const NosotrosPage: React.FC = () => {
 
         {/* Bloque de contacto al pie */}
         <div className="pt-8 border-t border-[#3489C2]/20 space-y-4">
-          <div className="flex items-start gap-3 text-sm text-[#4A4740]">
-            <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 mt-0.5" />
-            <span>La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina</span>
-          </div>
+          <a
+            href="https://www.google.com/maps/place/Molu%C3%A1/@-33.0497306,-68.8139908,17z/data=!3m1!4b1!4m6!3m5!1s0x967e747f8b5995a3:0xc5a56ca1c08acb0b!8m2!3d-33.0497306!4d-68.8139908!16s%2Fg%2F11w7_f_wpx?entry=ttu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-start gap-3 text-sm text-[#4A4740] hover:text-[#1E201C] transition-colors group"
+            title="Ver ubicación exacta en Google Maps"
+          >
+            <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+            <span className="group-hover:underline decoration-[#3489C2]/40">
+              La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina
+            </span>
+          </a>
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
             <a

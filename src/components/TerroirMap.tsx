@@ -35,7 +35,13 @@ export const TerroirMap: React.FC = () => {
               className="w-full h-full filter saturate-[0.85] contrast-[1.05] dark:opacity-90 transition-opacity"
             />
             {/* Overlay badge on map */}
-            <div className="absolute top-6 left-6 bg-[#141712]/95 dark:bg-[#1C2018]/95 text-[#F8F7F3] p-4 rounded-xl border border-[#9B907B]/40 shadow-xl backdrop-blur-sm pointer-events-none">
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-6 left-6 bg-[#141712]/95 dark:bg-[#1C2018]/95 text-[#F8F7F3] p-4 rounded-xl border border-[#9B907B]/40 shadow-xl backdrop-blur-sm hover:border-[#C5A059] transition-colors"
+              title="Ver ubicación exacta en Google Maps"
+            >
               <div className="flex items-center gap-2 text-sm font-serif font-bold text-white mb-1">
                 <MapPin className="w-4 h-4 text-[#C5A059]" />
                 Olivícola Moluá
@@ -43,7 +49,7 @@ export const TerroirMap: React.FC = () => {
               <p className="text-xs font-mono text-[#9B907B] dark:text-[#C5A059]">
                 {MOLUA_DATA.brand.coordinates}
               </p>
-            </div>
+            </a>
           </div>
 
           {/* Location Info & How to get there */}
@@ -57,17 +63,23 @@ export const TerroirMap: React.FC = () => {
               </h3>
 
               <div className="space-y-6 mb-8">
-                <div className="flex items-start gap-4">
-                  <MapPin className="w-6 h-6 text-[#9B907B] dark:text-[#C5A059] shrink-0 mt-0.5" />
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 group"
+                  title="Ver ubicación exacta en Google Maps"
+                >
+                  <MapPin className="w-6 h-6 text-[#9B907B] dark:text-[#C5A059] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                   <div>
                     <span className="text-xs sm:text-sm font-mono font-bold uppercase text-[#1C1E1A] dark:text-[#F8F7F3] block mb-1">
                       Dirección
                     </span>
-                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE]">
+                    <p className="text-sm sm:text-base text-[#595751] dark:text-[#CBC7BE] group-hover:underline">
                       {MOLUA_DATA.brand.address}
                     </p>
                   </div>
-                </div>
+                </a>
 
                 <div className="flex items-start gap-4">
                   <Car className="w-6 h-6 text-[#C5A059] shrink-0 mt-0.5" />

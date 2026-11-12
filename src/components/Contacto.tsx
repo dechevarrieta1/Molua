@@ -97,20 +97,26 @@ export const Contacto: React.FC = () => {
                 </div>
               </a>
 
-              <div className="flex items-start gap-5 p-6 rounded-2xl bg-[#EFECE6]/80 dark:bg-[#1C2018] border border-[#9B907B]/20 dark:border-[#9B907B]/35 shadow-sm">
-                <div className="p-4 rounded-xl bg-[#525B44] text-white shrink-0">
+              <a
+                href="https://www.google.com/maps/place/Molu%C3%A1/@-33.0497306,-68.8139908,17z/data=!3m1!4b1!4m6!3m5!1s0x967e747f8b5995a3:0xc5a56ca1c08acb0b!8m2!3d-33.0497306!4d-68.8139908!16s%2Fg%2F11w7_f_wpx?entry=ttu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-5 p-6 rounded-2xl bg-[#EFECE6]/80 dark:bg-[#1C2018] border border-[#9B907B]/20 dark:border-[#9B907B]/35 hover:border-[#525B44] transition-colors group shadow-sm"
+                title="Ver ubicación exacta en Google Maps"
+              >
+                <div className="p-4 rounded-xl bg-[#525B44] text-white shrink-0 group-hover:scale-105 transition-transform">
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
                   <span className="text-xs font-mono tracking-wider text-[#525B44] dark:text-[#84936F] font-bold uppercase block mb-1">
                     Ubicación de la Olivícola
                   </span>
-                  <span className="text-base sm:text-lg font-serif font-bold text-[#1C1E1A] dark:text-[#F8F7F3]">
+                  <span className="text-base sm:text-lg font-serif font-bold text-[#1C1E1A] dark:text-[#F8F7F3] group-hover:underline">
                     {MOLUA_DATA.brand.address}
                   </span>
                   <p className="text-sm text-[#706E66] dark:text-[#A6A298] mt-1">A 150m de Franklin Villanueva, Lunlunta, Maipú</p>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
 
