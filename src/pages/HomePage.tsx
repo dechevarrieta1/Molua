@@ -279,7 +279,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
                 <span className="w-1.5 h-8 bg-[#3489C2] block" />
-                <h2 className="font-display text-2xl sm:text-3xl text-[#1E201C] uppercase tracking-wider font-semibold">
+                <h2 className="font-display text-2xl sm:text-3xl text-[#1E201C] uppercase tracking-wider font-normal">
                   INNOVACIÓN Y SUSTENTABILIDAD
                 </h2>
               </div>

@@ -10,14 +10,9 @@ export const ContactoPage: React.FC = () => {
         <div className="border-b border-[#3489C2]/20 pb-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#5F6450] font-mono block mb-1">
-                CANALES DE ATENCIÓN DIRECTA • VISITAS, VENTAS & PEDIDOS
-              </span>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1E201C] font-semibold tracking-wider uppercase">
-                CONTACTO
-              </h1>
-            </div>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1E201C] font-semibold tracking-wider uppercase">
+              CONTACTO
+            </h1>
           </div>
           <span className="text-xs uppercase tracking-widest text-[#3489C2] font-mono font-medium">
             Lunlunta, Maipú, Mendoza
@@ -47,7 +42,7 @@ export const ContactoPage: React.FC = () => {
                 Olivícola Moluá
               </h3>
               <p className="text-sm text-[#4A4740] font-light leading-relaxed">
-                Estamos a tu disposición para consultas comerciales, venta de partidas limitadas de aceite de oliva virgen extra y reservas de visitas a nuestra almazara en Lunlunta.
+                Estamos a tu disposición para consultas comerciales, venta de aceite de oliva y visitas a nuestra almazara.
               </p>
             </div>
 
@@ -90,11 +85,6 @@ export const ContactoPage: React.FC = () => {
                   +54 (0261) 156811168 (WhatsApp)
                 </a>
               </div>
-            </div>
-
-            <div className="p-4 rounded-md bg-[#FAF5EB] border border-[#E8DEC8] text-xs text-[#6B685F] space-y-1">
-              <p className="font-semibold text-[#1E201C]">Ubicación privilegiada</p>
-              <p>A sólo 25 km de la Ciudad de Mendoza, en la prestigiosa zona de Lunlunta, Maipú.</p>
             </div>
           </div>
 

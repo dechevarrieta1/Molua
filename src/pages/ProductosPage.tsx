@@ -185,14 +185,9 @@ export const ProductosPage: React.FC = () => {
         >
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#5F6450] font-mono block mb-1">
-                CATALOGO
-              </span>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1E201C] font-semibold tracking-wider uppercase">
-                PRODUCTOS
-              </h1>
-            </div>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#1E201C] font-semibold tracking-wider uppercase">
+              PRODUCTOS
+            </h1>
           </div>
 
           {/* Indicador guía para orientar al usuario */}
