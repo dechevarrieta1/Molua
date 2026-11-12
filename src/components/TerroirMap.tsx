@@ -112,7 +112,7 @@ export const TerroirMap: React.FC = () => {
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full bg-[#141712] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#121410] font-mono text-sm tracking-wider uppercase hover:bg-[#9B907B] dark:hover:bg-[#C5A059] transition-colors shadow-md font-semibold cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full bg-[#3489C2] hover:bg-[#2B73A4] text-white font-mono text-sm tracking-wider uppercase transition-colors shadow-md font-semibold cursor-pointer"
               >
                 <Navigation className="w-4 h-4 text-[#C5A059] dark:text-[#121410]" />
                 Abrir en Google Maps

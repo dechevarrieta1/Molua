@@ -320,7 +320,7 @@ export const ProductsCatalog: React.FC = () => {
                         e.stopPropagation();
                         setSelectedProduct(product);
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141712] dark:bg-[#F8F7F3] text-white dark:text-[#121410] text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#9B907B] dark:hover:bg-[#C5A059] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3489C2] hover:bg-[#2B73A4] text-white text-xs font-mono uppercase tracking-wider font-semibold transition-colors cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5 text-[#C5A059] dark:text-[#121410]" />
                       Ver Cata

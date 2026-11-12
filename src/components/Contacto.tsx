@@ -269,7 +269,7 @@ export const Contacto: React.FC = () => {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="w-full flex items-center justify-center gap-2.5 py-4 px-8 rounded-full bg-[#141712] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#121410] font-mono text-sm tracking-wider uppercase hover:bg-[#9B907B] dark:hover:bg-[#C5A059] transition-all duration-300 shadow-md cursor-pointer font-bold disabled:opacity-50"
+                    className="w-full flex items-center justify-center gap-2.5 py-4 px-8 rounded-full bg-[#3489C2] hover:bg-[#2B73A4] text-white font-mono text-sm tracking-wider uppercase transition-all duration-300 shadow-md cursor-pointer font-bold disabled:opacity-50"
                   >
                     {status === 'submitting' ? (
                       <>

@@ -702,7 +702,7 @@ export const ProductosPage: React.FC = () => {
                 <a
                   href={selectedProductModal.pdfUrl}
                   download
-                  className="inline-flex items-center gap-2 text-xs tracking-wider uppercase font-semibold text-[#3489C2] hover:text-[#2B73A4] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors shadow-xs"
                 >
                   <Download className="w-4 h-4" />
                   <span>Descargar PDF</span>
@@ -711,7 +711,7 @@ export const ProductosPage: React.FC = () => {
 
               <button
                 onClick={() => setSelectedProductModal(null)}
-                className="px-6 py-2.5 text-xs tracking-wider uppercase font-semibold text-white bg-[#5F6450] hover:bg-[#4A4E3E] rounded-sm transition-colors cursor-pointer ml-auto shadow-xs"
+                className="px-6 py-2.5 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer ml-auto shadow-xs"
               >
                 Cerrar
               </button>

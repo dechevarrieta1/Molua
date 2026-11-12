@@ -72,7 +72,7 @@ export const Hero: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#productos"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#141712] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#121410] rounded-full text-sm font-mono tracking-wider uppercase hover:bg-[#9B907B] dark:hover:bg-[#C5A059] transition-all duration-300 shadow-md font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#3489C2] hover:bg-[#2B73A4] text-white rounded-full text-sm font-mono tracking-wider uppercase transition-all duration-300 shadow-md font-semibold cursor-pointer"
               >
                 {MOLUA_DATA.hero.ctaCatalogue}
                 <ChevronRight className="w-4 h-4 text-[#C5A059] dark:text-[#121410]" />

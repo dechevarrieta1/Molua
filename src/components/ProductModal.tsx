@@ -120,7 +120,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#141712] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#121410] font-mono text-sm tracking-wider uppercase hover:bg-[#9B907B] dark:hover:bg-[#C5A059] transition-colors font-semibold shadow-md"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#3489C2] hover:bg-[#2B73A4] text-white font-mono text-sm tracking-wider uppercase transition-colors font-semibold shadow-md"
               >
                 <Download className="w-4 h-4" />
                 Descargar Ficha Técnica PDF

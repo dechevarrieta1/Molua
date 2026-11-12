@@ -75,7 +75,7 @@ export const Turismo: React.FC = () => {
                   href={`https://wa.me/5492616811168?text=Hola%20Oliv%C3%ADcola%20Molu%C3%A1%2C%20quisiera%20consultar%20disponibilidad%20para%20la%20experiencia%3A%20${encodeURIComponent(exp.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#141712] dark:bg-[#F8F7F3] text-[#F8F7F3] dark:text-[#121410] font-mono text-xs sm:text-sm tracking-wider uppercase hover:bg-[#9B907B] dark:hover:bg-[#C5A059] transition-colors shrink-0 font-semibold shadow-md cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#3489C2] hover:bg-[#2B73A4] text-white font-mono text-xs sm:text-sm tracking-wider uppercase transition-colors shrink-0 font-semibold shadow-md cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400 dark:text-emerald-700" />
                   Consultar Horarios

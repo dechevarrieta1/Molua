@@ -205,14 +205,14 @@ export const HomePage: React.FC = () => {
           {/* Controles de navegación del carrusel */}
           <button
             onClick={prevSlide}
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-white/85 hover:bg-white text-[#1E201C] flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
+            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-white/85 hover:bg-[#3489C2] text-[#1E201C] hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
             aria-label="Foto anterior"
           >
             <ChevronLeft className="w-5 sm:w-6 h-5 sm:h-6" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-white/85 hover:bg-white text-[#1E201C] flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-white/85 hover:bg-[#3489C2] text-[#1E201C] hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
             aria-label="Foto siguiente"
           >
             <ChevronRight className="w-5 sm:w-6 h-5 sm:h-6" />
@@ -361,7 +361,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button
               onClick={() => setShowAllReviews(!showAllReviews)}
-              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs uppercase tracking-wider font-semibold text-[#1E201C] bg-[#FAF5EB] hover:bg-[#F3ECE0] border border-[#3489C2]/30 rounded-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 text-xs uppercase tracking-wider font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer shadow-xs"
             >
               <span>
                 {showAllReviews
@@ -493,7 +493,7 @@ export const HomePage: React.FC = () => {
               <div className="pt-2">
                 <button
                   onClick={() => navigate("turismo")}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#5F6450] hover:bg-[#4A4E3E] rounded-sm transition-colors cursor-pointer group shadow-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer group shadow-sm"
                 >
                   <span>CONOCER VISITAS Y CATAS…</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

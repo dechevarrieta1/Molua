@@ -39,14 +39,14 @@ export const TurismoPage: React.FC = () => {
 
             <button
               onClick={() => setActivePhoto((prev) => (prev === 0 ? TOURISM_GALLERY.length - 1 : prev - 1))}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#1E201C] flex items-center justify-center cursor-pointer shadow-sm transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-[#3489C2] text-[#1E201C] hover:text-white flex items-center justify-center cursor-pointer shadow-sm transition-colors"
               aria-label="Foto anterior"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => setActivePhoto((prev) => (prev + 1) % TOURISM_GALLERY.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#1E201C] flex items-center justify-center cursor-pointer shadow-sm transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-[#3489C2] text-[#1E201C] hover:text-white flex items-center justify-center cursor-pointer shadow-sm transition-colors"
               aria-label="Foto siguiente"
             >
               <ChevronRight className="w-5 h-5" />
