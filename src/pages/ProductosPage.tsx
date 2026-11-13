@@ -20,6 +20,7 @@ interface TastingNotes {
   color: string;
   aroma: string;
   sabor: string;
+  maridaje: string;
 }
 
 interface Product {
@@ -45,7 +46,8 @@ const AOVE_PRODUCTS: Product[] = [
     tastingNotes: {
       color: 'Amarillo dorado con reflejos verdes.',
       aroma: 'En nariz presenta un frutado medio con notas herbáceas. Su aroma recuerda al tomate maduro, lechuga y fruta exótica, con notas de cáscara de banana y manzana verde.',
-      sabor: 'Equilibrado frutado, amargo y picante de intensidad media. Se caracteriza por sus notas de almendra verde y pimienta negra en el cierre.'
+      sabor: 'Equilibrado frutado, amargo y picante de intensidad media. Se caracteriza por sus notas de almendra verde y pimienta negra en el cierre.',
+      maridaje: 'Combina a la perfección con verduras asadas, pastas frescas, arroces, setas y carnes blancas o rojas.'
     }
   },
   {
@@ -59,7 +61,8 @@ const AOVE_PRODUCTS: Product[] = [
     tastingNotes: {
       color: 'Límpido e intenso dorado con tonalidad hacia los verdes.',
       aroma: 'Presenta mucha expresión aromática y mucha complejidad de atributos positivos. Característico aroma a alcachofa y planta de tomate. Presenta una sensación que recuerda a la hierba fresca recién cortada y a hoja de olivo fresca.',
-      sabor: 'Frutado a aceituna intenso con notas herbáceas. Amargo y picante intenso. Muy complejo con notas verdes a pasto recién cortado, hoja de tomate y almendra fresca al final.'
+      sabor: 'Frutado a aceituna intenso con notas herbáceas. Amargo y picante intenso. Muy complejo con notas verdes a pasto recién cortado, hoja de tomate y almendra fresca al final.',
+      maridaje: 'Carnes a la parrilla, carnes de caza, quesos maduros y curados, ensaladas amargas de carácter.'
     }
   },
   {
@@ -73,7 +76,8 @@ const AOVE_PRODUCTS: Product[] = [
     tastingNotes: {
       color: 'Límpido e intenso dorado con reflejos verdes.',
       aroma: 'En nariz presenta un frutado medio, complejo y elegante, con aroma a hierbas recién cortadas y frutos secos.',
-      sabor: 'Caracterizado por las notas de almendra verde, alcaucil, hoja de tomate y notas frescas de manzana verde.'
+      sabor: 'Caracterizado por las notas de almendra verde, alcaucil, hoja de tomate y notas frescas de manzana verde.',
+      maridaje: 'Ensaladas mixtas, pizzas al horno de barro, pastas secas, tostadas de masa madre y tabla de embutidos.'
     }
   },
   {
@@ -82,12 +86,13 @@ const AOVE_PRODUCTS: Product[] = [
     image: '/images/products/Caja de aceite de oliva Moluá.png',
     hasIGMendoza: false,
     desc: 'Cada año realizamos un corte de nuestros aceites para obtener este aceite de oliva virgen extra de intensidad media. Debido a la cosecha de aceitunas en su punto óptimo de maduración, el envero, y sumado a su inmediata molienda obtenemos de frutado fresco y herbáceo, con notas de amargor y picante equilibrados. El envase bag in box proporciona una óptima conservación debido a la barrera anti oxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.',
-    presentation: 'Bag in box de 3 litros',
+    presentation: 'Bag in box de 3 litros (caja de 4x3 litros)',
     pdfUrl: '/docs/ficha-tecnica-bag-in-box.pdf',
     tastingNotes: {
       color: 'Amarillo dorado con intensos reflejos verdes.',
       aroma: 'En nariz tiene un frutado medio complejo y elegante. Presenta una sensación que recuerda a la almendra fresca, cáscara de banana y hoja de tomate.',
-      sabor: 'Frutado complejo con aromas a hierbas recién cortadas y frutos secos. Amargos y picantes decididos muy bien expresados y equilibrados.'
+      sabor: 'Frutado complejo con aromas a hierbas recién cortadas y frutos secos. Amargos y picantes decididos muy bien expresados y equilibrados.',
+      maridaje: 'Cocina diaria de excelencia, salteados de vegetales, pastas, ensaladas y frituras de alta gastronomía.'
     }
   }
 ];
@@ -103,7 +108,8 @@ const SABORIZADOS_PRODUCTS: Product[] = [
     tastingNotes: {
       color: 'Amarillo dorado con reflejos verdes.',
       aroma: 'Combina aromáticamente el aroma de la albahaca fresca y el frutado de aceituna. Presenta una agradable y delicada persistencia.',
-      sabor: 'Su sabor recuerda a la hoja de albahaca fresca, que junto con el amargor y picante medio del aceite recuerda a la salsa pesto.'
+      sabor: 'Su sabor recuerda a la hoja de albahaca fresca, que junto con el amargor y picante medio del aceite recuerda a la salsa pesto.',
+      maridaje: 'Pastas al dente, burratas, caprese, sopas frías, arroces y bruschettas.'
     }
   },
   {
@@ -116,7 +122,8 @@ const SABORIZADOS_PRODUCTS: Product[] = [
     tastingNotes: {
       color: 'Amarillo dorado con reflejos verdes.',
       aroma: 'Sensación olfativa que recuerda a la cáscara de limón y al frutado fresco y herbáceo de las aceitunas. Es muy aromático y aporta frescura.',
-      sabor: 'Amargo y picante de intensidad media. En boca presenta sensación de frescor a frutado de aceituna con sabor que recuerda al aroma de cítricos frescos.'
+      sabor: 'Amargo y picante de intensidad media. En boca presenta sensación de frescor a frutado de aceituna con sabor que recuerda al aroma de cítricos frescos.',
+      maridaje: 'Ensaladas verdes, carpaccios, pescados a la plancha, pechugas de ave y recetas de pastelería.'
     }
   },
   {
@@ -129,7 +136,8 @@ const SABORIZADOS_PRODUCTS: Product[] = [
     tastingNotes: {
       color: 'Amarillo dorado con tonalidades verdes.',
       aroma: 'Sensación olfativa que recuerda a las hierbas frescas de tomillo, laurel, orégano y romero. Es muy aromático y fresco.',
-      sabor: 'Amargo y picante de intensidad media. En boca presenta frutado de aceituna fresca combinado con la frescura de la selección de aromáticas que lo componen. Armónico y persistente.'
+      sabor: 'Amargo y picante de intensidad media. En boca presenta frutado de aceituna fresca combinado con la frescura de la selección de aromáticas que lo componen. Armónico y persistente.',
+      maridaje: 'Arroces de campo, guisados, pizzas a la leña, pescados al horno y carnes asadas.'
     }
   }
 ];
@@ -665,18 +673,19 @@ export const ProductosPage: React.FC = () => {
               <h3 className="font-display text-2xl text-[#1E201C] font-normal mt-1">
                 {selectedProductModal.name}
               </h3>
-              <p className="text-xs text-[#6B685F] mt-1 font-light">
-                {selectedProductModal.presentation}
-              </p>
             </div>
 
-            {/* Notas de Cata exactas del Anexo */}
+            {/* Especificaciones y Notas de Cata */}
             <div className="space-y-4 pt-4 border-t border-[#E8DEC8]">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1E201C] font-mono">
-                NOTAS DE CATA ORGANOLÉPTICAS
+                ESPECIFICACIONES Y NOTAS DE CATA
               </h4>
 
               <div className="space-y-3 text-sm text-[#3A3832]">
+                <div>
+                  <span className="font-semibold text-[#1E201C]">Presentación: </span>
+                  <span className="font-light">{selectedProductModal.presentation}</span>
+                </div>
                 <div>
                   <span className="font-semibold text-[#1E201C]">Color: </span>
                   <span className="font-light">{selectedProductModal.tastingNotes.color}</span>
@@ -688,6 +697,10 @@ export const ProductosPage: React.FC = () => {
                 <div>
                   <span className="font-semibold text-[#1E201C]">Sabor: </span>
                   <span className="font-light">{selectedProductModal.tastingNotes.sabor}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#1E201C]">Maridaje: </span>
+                  <span className="font-light">{selectedProductModal.tastingNotes.maridaje}</span>
                 </div>
               </div>
             </div>

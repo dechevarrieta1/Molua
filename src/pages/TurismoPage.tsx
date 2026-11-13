@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Users, Heart, MapPin, Mail, Phone, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Users, Heart, MapPin, Mail, Phone, MessageCircle, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 
 const TOURISM_GALLERY = [
   { image: '/images/finca/cata-cucharas-degustacion.webp', title: 'Cata guiada y reconocimiento del buen aceite' },
@@ -95,9 +95,15 @@ export const TurismoPage: React.FC = () => {
                 Visitas individuales o grupales
               </h3>
             </div>
-            <div className="text-sm text-[#4A4740] pt-4 border-t border-[#E8DEC8]">
-              <span className="font-semibold text-[#1E201C]">Horarios: </span>
-              <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
+            <div className="text-sm text-[#4A4740] pt-4 border-t border-[#E8DEC8] space-y-2">
+              <div>
+                <span className="font-semibold text-[#1E201C]">Horarios: </span>
+                <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
+              </div>
+              <div className="flex items-center gap-2 text-[#3489C2] font-medium">
+                <Clock className="w-4 h-4 text-[#3489C2]" />
+                <span>Duración: 40 minutos</span>
+              </div>
             </div>
           </div>
 
@@ -111,9 +117,15 @@ export const TurismoPage: React.FC = () => {
                 Visitas familiares orientadas para niños
               </h3>
             </div>
-            <div className="text-sm text-[#4A4740] pt-4 border-t border-[#E8DEC8]">
-              <span className="font-semibold text-[#1E201C]">Horarios: </span>
-              <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
+            <div className="text-sm text-[#4A4740] pt-4 border-t border-[#E8DEC8] space-y-2">
+              <div>
+                <span className="font-semibold text-[#1E201C]">Horarios: </span>
+                <span className="font-light">contactar por teléfono, WhatsApp o mail</span>
+              </div>
+              <div className="flex items-center gap-2 text-[#3489C2] font-medium">
+                <Clock className="w-4 h-4 text-[#3489C2]" />
+                <span>Duración: 30 minutos</span>
+              </div>
             </div>
           </div>
         </div>

@@ -12,7 +12,7 @@ return [
     'smtp_secure' => 'ssl', // 'ssl' o 'tls'
 
     // Tu cuenta de correo de Gmail o Google Workspace
-    'smtp_user' => 'tu-correo@gmail.com',
+    'smtp_user' => 'aceitemolua@gmail.com',
 
     // Contraseña de Aplicación de 16 caracteres de Google (App Password)
     // Se obtiene en: https://myaccount.google.com/apppasswords
@@ -20,7 +20,7 @@ return [
     'smtp_pass' => 'xxxx xxxx xxxx xxxx',
 
     // Correo institucional que recibe las consultas de la web
-    'notification_email' => 'info@aceitemolua.com.ar',
+    'notification_email' => 'aceitemolua@gmail.com',
     
     // Nombre del remitente
     'from_name' => 'Olivícola Moluá - Finca Lunlunta'

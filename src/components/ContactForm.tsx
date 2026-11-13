@@ -194,7 +194,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
               className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs text-emerald-800 hover:text-emerald-950 hover:bg-emerald-50 rounded transition-colors"
             >
               <MessageCircle className="w-4 h-4 text-emerald-600" />
-              <span>O escribinos directo por WhatsApp</span>
+              <span>Escribinos directo por WhatsApp</span>
             </button>
           </div>
         </form>

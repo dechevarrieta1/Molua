@@ -51,7 +51,7 @@ export function emailDevPlugin(): Plugin {
             const smtpPort = Number(process.env.SMTP_PORT) || 465;
             const smtpUser = process.env.SMTP_USER || '';
             const smtpPass = (process.env.SMTP_PASS || '').replace(/^["']|["']$/g, '').trim();
-            const notificationEmail = process.env.NOTIFICATION_EMAIL || 'info@aceitemolua.com.ar';
+            const notificationEmail = process.env.NOTIFICATION_EMAIL || 'aceitemolua@gmail.com';
 
             const scratchDir = path.resolve(process.cwd(), 'scratch/emails');
             if (!fs.existsSync(scratchDir)) {

@@ -27,9 +27,9 @@ $config = [
     'smtp_host' => getenv('SMTP_HOST') ?: 'smtp.gmail.com',
     'smtp_port' => intval(getenv('SMTP_PORT') ?: 465),
     'smtp_secure' => getenv('SMTP_SECURE') ?: 'ssl',
-    'smtp_user' => getenv('SMTP_USER') ?: '',
+    'smtp_user' => getenv('SMTP_USER') ?: 'aceitemolua@gmail.com',
     'smtp_pass' => getenv('SMTP_PASS') ?: '',
-    'notification_email' => getenv('NOTIFICATION_EMAIL') ?: 'info@aceitemolua.com.ar',
+    'notification_email' => getenv('NOTIFICATION_EMAIL') ?: 'aceitemolua@gmail.com',
     'from_name' => 'Olivícola Moluá'
 ];
 

@@ -134,7 +134,7 @@ export function buildVisitorConfirmationEmail(data: InquiryEmailData): string {
         Gracias por contactarte con nosotros.
       </h1>
       <p style="margin:8px 0 0; font-size:14px; color:#CBC7BE; font-light;">
-        La pureza viva del terruño en cada gota.
+        La calidad viva del terruño en cada gota.
       </p>
     </div>
 

@@ -43,7 +43,7 @@ export const MOLUA_DATA = {
   hero: {
     pretitle: '[ LUNLUNTA • MENDOZA • DESDE 2009 ]',
     title: 'La expresión viva del terruño en cada gota.',
-    subtitle: 'Somos una empresa familiar comprometida con la máxima pureza del aceite de oliva virgen extra. Partidas limitadas elaboradas con pasión, cosecha manual y tecnología de extracción en frío.',
+    subtitle: 'Somos una empresa familiar comprometida con la máxima calidad del aceite de oliva virgen extra. Partidas limitadas elaboradas con pasión, cosecha manual y tecnología de extracción en frío.',
     ctaCatalogue: 'Descubrir Catálogo',
     ctaTourism: 'Visitas & Catas Guiadas',
     features: [
@@ -159,7 +159,7 @@ export const MOLUA_DATA = {
       intensity: 'Media',
       shortDesc: 'Aceite virgen extra de envero protegido al vacío con barrera anti-oxígeno y anti-luz hasta la última gota.',
       fullDesc: 'Cada año realizamos un corte de nuestros aceites para obtener este virgen extra de intensidad media. Debido a la cosecha en su punto óptimo de maduración (el envero) y a su inmediata molienda obtenemos un frutado fresco y herbáceo, con amargor y picante equilibrados. El envase Bag in Box conserva todas sus propiedades intactas gracias a su bolsa hermética que colapsa sin ingreso de aire.',
-      presentation: 'Bag in Box de 3 litros con dosificador hermético antigoteo',
+      presentation: 'Bag in box de 3 litros (caja de 4x3 litros)',
       image: '/images/products/Caja de aceite de oliva Moluá.png',
       imageHD: '/images/products/Caja de aceite de oliva Moluá.png',
       pdfDoc: '/docs/ficha-tecnica-bag-in-box.pdf',

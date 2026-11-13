@@ -13,7 +13,7 @@ const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com';
 const SMTP_PORT = Number(process.env.SMTP_PORT) || 465;
 const SMTP_USER = process.env.SMTP_USER || '';
 const SMTP_PASS = (process.env.SMTP_PASS || '').replace(/^["']|["']$/g, '').trim();
-const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'info@aceitemolua.com.ar';
+const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'aceitemolua@gmail.com';
 
 const server = http.createServer(async (req, res) => {
   // Configuración de CORS

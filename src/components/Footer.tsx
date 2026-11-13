@@ -6,23 +6,23 @@ const GOOGLE_MAPS_EXACT_URL =
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#FAF5EB] text-[#1E201C] pb-12 sm:pb-16">
+    <footer className="bg-[#FAF5EB] text-[#1E201C] pb-12 sm:pb-16 text-center">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="pt-8 border-t border-[#3489C2]/20 space-y-4">
+        <div className="pt-8 border-t border-[#3489C2]/20 space-y-4 flex flex-col items-center">
           <a
             href={GOOGLE_MAPS_EXACT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-start gap-3 text-sm text-[#4A4740] hover:text-[#1E201C] transition-colors group"
+            className="inline-flex items-center justify-center gap-3 text-sm text-[#4A4740] hover:text-[#1E201C] transition-colors group text-center"
             title="Ver ubicación exacta en Google Maps"
           >
-            <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+            <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 group-hover:scale-110 transition-transform" />
             <span className="group-hover:underline decoration-[#3489C2]/40">
               La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina
             </span>
           </a>
 
-          <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-[#4A4740] pt-2 text-center">
             <a
               href="mailto:aceitemolua@gmail.com"
               className="inline-flex items-center gap-2 hover:text-[#1E201C] underline decoration-[#3489C2]/40"

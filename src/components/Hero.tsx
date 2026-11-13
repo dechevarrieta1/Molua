@@ -42,9 +42,8 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-8"
           >
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-serif text-[#1C1E1A] dark:text-[#F8F7F3] leading-[1.05] tracking-tight mb-8">
-              La pureza viva del terruño <br />
-              <span className="italic font-normal text-[#9B907B] dark:text-[#C5A059]">en cada gota.</span>
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-[#1C1E1A] dark:text-[#F8F7F3] leading-[1.1] tracking-tight mb-8">
+              La calidad viva del terruño <span className="italic font-normal text-[#9B907B] dark:text-[#C5A059]">en cada gota.</span>
             </h1>
             <p className="text-xl sm:text-2xl text-[#4A4740] dark:text-[#CBC7BE] font-light max-w-2xl leading-relaxed">
               {MOLUA_DATA.hero.subtitle}

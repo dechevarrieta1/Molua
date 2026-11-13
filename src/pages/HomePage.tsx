@@ -244,15 +244,15 @@ export const HomePage: React.FC = () => {
       {/* ============================================================== */}
       <section className="py-12 sm:py-16 border-b border-[#3489C2]/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-1.5 h-8 sm:h-10 bg-[#3489C2] block" />
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="w-1.5 h-8 sm:h-10 bg-[#3489C2] block shrink-0" />
               <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl text-[#1E201C] font-normal tracking-wide">
                 Bienvenidos a Olivícola Moluá
               </h1>
             </div>
-            <p className="text-[#6B685F] text-base sm:text-lg md:text-right font-light max-w-md">
-              Somos una empresa familiar comprometida con la pureza
+            <p className="text-[#6B685F] text-base sm:text-lg md:text-right font-light whitespace-normal md:whitespace-nowrap">
+              Somos una empresa familiar comprometida con la calidad
             </p>
           </div>
         </div>
