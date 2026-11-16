@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from "react";
 import {
   ChevronDown,
   ChevronUp,
@@ -9,9 +9,9 @@ import {
   ArrowRight,
   ArrowUp,
   Sparkles,
-} from 'lucide-react';
-import { FooterContactBlock } from '../components/Footer';
-import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
+} from "lucide-react";
+import { FooterContactBlock } from "../components/Footer";
+import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
 
 interface TastingNotes {
   color: string;
@@ -34,144 +34,173 @@ interface Product {
 
 const AOVE_PRODUCTS: Product[] = [
   {
-    id: 'corte-unico',
-    name: 'Moluá Corte Único',
-    image: '/images/products/Aceite corte unico.png',
+    id: "corte-unico",
+    name: "Moluá Corte Único",
+    image: "/images/products/Aceite corte unico.png",
     hasIGMendoza: true,
-    desc: 'Cada año realizamos un corte especial de nuestros aceites varietales Nevadillo, Frantoio y Arauco logrando un blend que combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas. Este blend posee el sello distintivo de calidad de la Indicación geográfica Mendoza.',
-    presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o caja 12 x 500ml)',
-    pdfUrl: '/docs/ficha-tecnica-corte-unico.pdf',
+    desc: "Cada año realizamos un corte especial de nuestros aceites varietales Nevadillo, Frantoio y Arauco logrando un blend que combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas. Este blend posee el sello distintivo de calidad de la Indicación geográfica Mendoza.",
+    presentation: "Botella de vidrio 500 ml (caja 6 x 500ml o caja 12 x 500ml)",
+    pdfUrl: "/docs/ficha-tecnica-corte-unico.pdf",
     tastingNotes: {
-      color: 'Amarillo dorado con reflejos verdes.',
-      aroma: 'En nariz presenta un frutado medio con notas herbáceas. Su aroma recuerda al tomate maduro, lechuga y fruta exótica, con notas de cáscara de banana y manzana verde.',
-      sabor: 'Equilibrado frutado, amargo y picante de intensidad media. Se caracteriza por sus notas de almendra verde y pimienta negra en el cierre.',
-      maridaje: 'Combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas.'
-    }
+      color: "Amarillo dorado con reflejos verdes.",
+      aroma:
+        "En nariz presenta un frutado medio con notas herbáceas. Su aroma recuerda al tomate maduro, lechuga y fruta exótica, con notas de cáscara de banana y manzana verde.",
+      sabor:
+        "Equilibrado frutado, amargo y picante de intensidad media. Se caracteriza por sus notas de almendra verde y pimienta negra en el cierre.",
+      maridaje:
+        "Combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas.",
+    },
   },
   {
-    id: 'arauco',
-    name: 'Moluá varietal Arauco',
-    image: '/images/products/Aceite Arauco.png',
+    id: "arauco",
+    name: "Moluá varietal Arauco",
+    image: "/images/products/Aceite Arauco.png",
     hasIGMendoza: false,
-    desc: 'Obtenido por molienda directa de aceitunas variedad Arauco en su óptimo estado de madurez. Rico en polifenoles. Su frutado a aceituna intenso con notas herbáceas, amargo y picante lo hace especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.',
-    presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)',
-    pdfUrl: '/docs/ficha-tecnica-arauco.pdf',
+    desc: "Obtenido por molienda directa de aceitunas variedad Arauco en su óptimo estado de madurez. Rico en polifenoles. Su frutado a aceituna intenso con notas herbáceas, amargo y picante lo hace especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.",
+    presentation: "Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)",
+    pdfUrl: "/docs/ficha-tecnica-arauco.pdf",
     tastingNotes: {
-      color: 'Límpido e intenso dorado con tonalidad hacia los verdes.',
-      aroma: 'Presenta mucha expresión aromática y mucha complejidad de atributos positivos. Característico aroma a alcachofa y planta de tomate. Presenta una sensación que recuerda a la hierba fresca recién cortada y a hoja de olivo fresca.',
-      sabor: 'Frutado a aceituna intenso con notas herbáceas. Amargo y picante intenso. Muy complejo con notas verdes a pasto recién cortado, hoja de tomate y almendra fresca al final.',
-      maridaje: 'Especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.'
-    }
+      color: "Límpido e intenso dorado con tonalidad hacia los verdes.",
+      aroma:
+        "Presenta mucha expresión aromática y mucha complejidad de atributos positivos. Característico aroma a alcachofa y planta de tomate. Presenta una sensación que recuerda a la hierba fresca recién cortada y a hoja de olivo fresca.",
+      sabor:
+        "Frutado a aceituna intenso con notas herbáceas. Amargo y picante intenso. Muy complejo con notas verdes a pasto recién cortado, hoja de tomate y almendra fresca al final.",
+      maridaje:
+        "Especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.",
+    },
   },
   {
-    id: 'nevadillo',
-    name: 'Moluá varietal Nevadillo',
-    image: '/images/products/Aceite Nevadillo.png',
+    id: "nevadillo",
+    name: "Moluá varietal Nevadillo",
+    image: "/images/products/Aceite Nevadillo.png",
     hasIGMendoza: false,
-    desc: 'Obtenido por molienda directa de aceitunas variedad Nevadillo en su óptimo estado de madurez. Su frutado complejo con aromas a hierbas recién cortadas y frutos secos, con picante medio lo convierte ideal para ensaladas, pizzas y pastas, exquisito con pan tostado y embutidos.',
-    presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)',
-    pdfUrl: '/docs/ficha-tecnica-nevadillo.pdf',
+    desc: "Obtenido por molienda directa de aceitunas variedad Nevadillo en su óptimo estado de madurez. Su frutado complejo con aromas a hierbas recién cortadas y frutos secos, con picante medio lo convierte ideal para ensaladas, pizzas y pastas, exquisito con pan tostado y embutidos.",
+    presentation: "Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)",
+    pdfUrl: "/docs/ficha-tecnica-nevadillo.pdf",
     tastingNotes: {
-      color: 'Límpido e intenso dorado con reflejos verdes.',
-      aroma: 'En nariz tiene un frutado medio, complejo y elegante, con aroma a hierbas recién cortadas y frutos secos.',
-      sabor: 'En boca entra amplio y decidido, caracterizado por las notas de almendra verde, alcaucil, hojas de tomate y notas frescas de manzana verde.',
-      maridaje: 'Ideal para ensaladas, pizzas, pastas, y exquisito con pan tostado y embutidos.'
-    }
+      color: "Límpido e intenso dorado con reflejos verdes.",
+      aroma:
+        "En nariz tiene un frutado medio, complejo y elegante, con aroma a hierbas recién cortadas y frutos secos.",
+      sabor:
+        "En boca entra amplio y decidido, caracterizado por las notas de almendra verde, alcaucil, hojas de tomate y notas frescas de manzana verde.",
+      maridaje:
+        "Ideal para ensaladas, pizzas, pastas, y exquisito con pan tostado y embutidos.",
+    },
   },
   {
-    id: 'bag-in-box',
-    name: 'Moluá Bag in Box – Frutado medio',
-    image: '/images/products/Caja de aceite de oliva Moluá.png',
+    id: "bag-in-box",
+    name: "Moluá Bag in Box – Frutado medio",
+    image: "/images/products/Caja de aceite de oliva Moluá.png",
     hasIGMendoza: false,
-    desc: 'Cada año realizamos un corte de nuestros aceites para obtener este aceite de oliva virgen extra de intensidad media. Debido a la cosecha de aceitunas en su punto óptimo de maduración, el envero, y sumado a su inmediata molienda obtenemos de frutado fresco y herbáceo, con notas de amargor y picante equilibrados. El envase bag in box proporciona una óptima conservación debido a la barrera anti oxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.',
-    presentation: 'Bag in Box de 3 litros (caja de 4x3 litros)',
-    modalPresentation: 'Bag in Box de 3 litros (caja de 4x3 litros). Este envase proporciona una óptima conservación debido a la barrera antioxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.',
-    pdfUrl: '/docs/ficha-tecnica-bag-in-box.pdf',
+    desc: "Cada año realizamos un corte de nuestros aceites para obtener este aceite de oliva virgen extra de intensidad media. Debido a la cosecha de aceitunas en su punto óptimo de maduración, el envero, y sumado a su inmediata molienda obtenemos de frutado fresco y herbáceo, con notas de amargor y picante equilibrados. El envase bag in box proporciona una óptima conservación debido a la barrera anti oxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.",
+    presentation: "Bag in Box de 3 litros (caja de 4x3 litros)",
+    modalPresentation:
+      "Bag in Box de 3 litros (caja de 4x3 litros). Este envase proporciona una óptima conservación debido a la barrera antioxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.",
+    pdfUrl: "/docs/ficha-tecnica-bag-in-box.pdf",
     tastingNotes: {
-      color: 'Amarillo dorado con intensos reflejos verdes.',
-      aroma: 'En nariz tiene un frutado medio complejo y elegante. Presenta una sensación que recuerda a la almendra fresca, cáscara de banana y hoja de tomate.',
-      sabor: 'Frutado complejo con aromas a hierbas recién cortadas y frutos secos. Amargos y picantes decididos muy bien expresados y equilibrados.',
-      maridaje: 'Ideal para ensaladas, verduras, pastas, arroces, pizzas. También para frituras.'
-    }
-  }
+      color: "Amarillo dorado con intensos reflejos verdes.",
+      aroma:
+        "En nariz tiene un frutado medio complejo y elegante. Presenta una sensación que recuerda a la almendra fresca, cáscara de banana y hoja de tomate.",
+      sabor:
+        "Frutado complejo con aromas a hierbas recién cortadas y frutos secos. Amargos y picantes decididos muy bien expresados y equilibrados.",
+      maridaje:
+        "Ideal para ensaladas, verduras, pastas, arroces, pizzas. También para frituras.",
+    },
+  },
 ];
 
 const SABORIZADOS_PRODUCTS: Product[] = [
   {
-    id: 'albahaca',
-    name: 'Moluá a la Albahaca',
-    image: '/images/products/Aceite a la Albahaca.png',
-    desc: 'Obtenido por molienda directa de aceitunas y albahaca fresca, obteniéndose un aderezo para pastas, sopas, ensaladas, arroces y quesos.',
-    presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
-    pdfUrl: '/docs/ficha-tecnica-albahaca.pdf',
+    id: "albahaca",
+    name: "Moluá a la Albahaca",
+    image: "/images/products/Aceite a la Albahaca.png",
+    desc: "Obtenido por molienda directa de aceitunas y albahaca fresca, obteniéndose un aderezo para pastas, sopas, ensaladas, arroces y quesos.",
+    presentation: "Botella de vidrio 250 ml (caja 12 x 250ml)",
+    pdfUrl: "/docs/ficha-tecnica-albahaca.pdf",
     tastingNotes: {
-      color: 'Amarillo dorado con reflejos verdes.',
-      aroma: 'Combina aromáticamente el aroma de la albahaca fresca y el frutado de aceituna. Presenta una agradable y delicada persistencia.',
-      sabor: 'Su sabor recuerda a la hoja de albahaca fresca, que junto con el amargor y picante medio del aceite recuerda a la salsa pesto.',
-      maridaje: 'Aderezo para pastas, sopas, ensaladas, arroces y quesos.'
-    }
+      color: "Amarillo dorado con reflejos verdes.",
+      aroma:
+        "Combina aromáticamente el aroma de la albahaca fresca y el frutado de aceituna. Presenta una agradable y delicada persistencia.",
+      sabor:
+        "Su sabor recuerda a la hoja de albahaca fresca, que junto con el amargor y picante medio del aceite recuerda a la salsa pesto.",
+      maridaje: "Aderezo para pastas, sopas, ensaladas, arroces y quesos.",
+    },
   },
   {
-    id: 'limon',
-    name: 'Moluá al Limón',
-    image: '/images/products/Aceite al limon.png',
-    desc: 'Obtenido por molienda directa de aceitunas y limón, obteniéndose un aderezo para ensaladas verdes, carnes de aves o pescados y repostería.',
-    presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
-    pdfUrl: '/docs/ficha-tecnica-limon.pdf',
+    id: "limon",
+    name: "Moluá al Limón",
+    image: "/images/products/Aceite al limon.png",
+    desc: "Obtenido por molienda directa de aceitunas y limón, obteniéndose un aderezo para ensaladas verdes, carnes de aves o pescados y repostería.",
+    presentation: "Botella de vidrio 250 ml (caja 12 x 250ml)",
+    pdfUrl: "/docs/ficha-tecnica-limon.pdf",
     tastingNotes: {
-      color: 'Amarillo dorado con reflejos verdes.',
-      aroma: 'Sensación olfativa que recuerda a la cáscara de limón y al frutado fresco y herbáceo de las aceitunas. Es muy aromático y aporta frescura.',
-      sabor: 'Amargo y picante de intensidad media. En boca presenta sensación de frescor a frutado de aceituna con sabor que recuerda al aroma de cítricos frescos.',
-      maridaje: 'Aderezo para ensaladas verdes, carnes de aves o pescados y repostería.'
-    }
+      color: "Amarillo dorado con reflejos verdes.",
+      aroma:
+        "Sensación olfativa que recuerda a la cáscara de limón y al frutado fresco y herbáceo de las aceitunas. Es muy aromático y aporta frescura.",
+      sabor:
+        "Amargo y picante de intensidad media. En boca presenta sensación de frescor a frutado de aceituna con sabor que recuerda al aroma de cítricos frescos.",
+      maridaje:
+        "Aderezo para ensaladas verdes, carnes de aves o pescados y repostería.",
+    },
   },
   {
-    id: 'finas-hierbas',
-    name: 'Moluá a las Finas hierbas',
-    image: '/images/products/Aceite a las finas hierbas.png',
-    desc: 'Obtenido por molienda de aceitunas y macerado con una selección de hierbas aromáticas (tomillo, laurel, orégano y romero), obteniéndose un aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.',
-    presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
+    id: "finas-hierbas",
+    name: "Moluá a las Finas hierbas",
+    image: "/images/products/Aceite a las finas hierbas.png",
+    desc: "Obtenido por molienda de aceitunas y macerado con una selección de hierbas aromáticas (tomillo, laurel, orégano y romero), obteniéndose un aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.",
+    presentation: "Botella de vidrio 250 ml (caja 12 x 250ml)",
     tastingNotes: {
-      color: 'Amarillo dorado con tonalidades verdes.',
-      aroma: 'Sensación olfativa que recuerda a las hierbas frescas de tomillo, laurel, orégano y romero. Es muy aromático y fresco.',
-      sabor: 'Amargo y picante de intensidad media. En boca presenta frutado de aceituna fresca combinado con la frescura de la selección de aromáticas que lo componen. Armónico y persistente.',
-      maridaje: 'Aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.'
-    }
-  }
+      color: "Amarillo dorado con tonalidades verdes.",
+      aroma:
+        "Sensación olfativa que recuerda a las hierbas frescas de tomillo, laurel, orégano y romero. Es muy aromático y fresco.",
+      sabor:
+        "Amargo y picante de intensidad media. En boca presenta frutado de aceituna fresca combinado con la frescura de la selección de aromáticas que lo componen. Armónico y persistente.",
+      maridaje:
+        "Aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.",
+    },
+  },
 ];
 
 export const ProductosPage: React.FC = () => {
   // Estado para la categoría abierta: 'aove' | 'saborizados' | null
-  const [activeCategory, setActiveCategory] = useState<'aove' | 'saborizados' | null>(null);
-  const [selectedProductModal, setSelectedProductModal] = useState<Product | null>(null);
+  const [activeCategory, setActiveCategory] = useState<
+    "aove" | "saborizados" | null
+  >(null);
+  const [selectedProductModal, setSelectedProductModal] =
+    useState<Product | null>(null);
 
   const catalogSectionRef = useRef<HTMLDivElement | null>(null);
   const topCategoriesRef = useRef<HTMLDivElement | null>(null);
 
-  useLockBodyScroll(Boolean(selectedProductModal), () => setSelectedProductModal(null));
+  useLockBodyScroll(Boolean(selectedProductModal), () =>
+    setSelectedProductModal(null),
+  );
 
   const scrollToCatalog = () => {
     setTimeout(() => {
       catalogSectionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
+        behavior: "smooth",
+        block: "start",
       });
     }, 90);
   };
 
   const scrollToTopCategories = () => {
     topCategoriesRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
+      behavior: "smooth",
+      block: "start",
     });
   };
 
-  const handleSelectCategory = (cat: 'aove' | 'saborizados') => {
+  const handleSelectCategory = (cat: "aove" | "saborizados") => {
     setActiveCategory(cat);
     scrollToCatalog();
   };
 
-  const handleToggleButton = (e: React.MouseEvent, cat: 'aove' | 'saborizados') => {
+  const handleToggleButton = (
+    e: React.MouseEvent,
+    cat: "aove" | "saborizados",
+  ) => {
     e.stopPropagation();
     if (activeCategory === cat) {
       setActiveCategory(null);
@@ -198,14 +227,6 @@ export const ProductosPage: React.FC = () => {
 
           {/* Indicador guía para orientar al usuario */}
           <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF5EB] border border-[#3489C2]/30 text-xs text-[#1E201C] shadow-2xs self-start sm:self-auto">
-            <Sparkles className="w-3.5 h-3.5 text-[#3489C2] shrink-0" />
-            <span>
-              {activeCategory === null
-                ? 'Tocá una categoría abajo para ver sus variedades'
-                : activeCategory === 'aove'
-                ? 'Viendo: Línea Virgen Extra (4 variedades)'
-                : 'Viendo: Línea Saborizados (3 variedades)'}
-            </span>
             {activeCategory !== null && (
               <button
                 onClick={scrollToCatalog}
@@ -223,19 +244,19 @@ export const ProductosPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Cuadro 1: Aceite de Oliva virgen extra */}
           <div
-            onClick={() => handleSelectCategory('aove')}
+            onClick={() => handleSelectCategory("aove")}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                handleSelectCategory('aove');
+                handleSelectCategory("aove");
               }
             }}
             className={`group rounded-lg overflow-hidden border transition-all duration-300 bg-[#FAF5EB] cursor-pointer ${
-              activeCategory === 'aove'
-                ? 'border-[#3489C2] ring-2 ring-[#3489C2]/30 shadow-md'
-                : 'border-[#E8DEC8] hover:border-[#3489C2]/60 shadow-xs hover:shadow-md'
+              activeCategory === "aove"
+                ? "border-[#3489C2] ring-2 ring-[#3489C2]/30 shadow-md"
+                : "border-[#E8DEC8] hover:border-[#3489C2]/60 shadow-xs hover:shadow-md"
             }`}
           >
             <div className="relative aspect-16/10 overflow-hidden bg-[#FEF6E9]">
@@ -249,7 +270,7 @@ export const ProductosPage: React.FC = () => {
               <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur-xs text-white text-[11px] font-mono tracking-wider uppercase font-semibold">
                 4 Variedades
               </div>
-              {activeCategory === 'aove' && (
+              {activeCategory === "aove" && (
                 <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#3489C2] text-white text-[11px] font-mono tracking-wider uppercase font-semibold shadow-sm">
                   Seleccionado ✓
                 </div>
@@ -266,11 +287,13 @@ export const ProductosPage: React.FC = () => {
               </div>
 
               <button
-                onClick={(e) => handleToggleButton(e, 'aove')}
+                onClick={(e) => handleToggleButton(e, "aove")}
                 className="px-5 py-2.5 text-xs tracking-wider uppercase font-semibold rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 shadow-xs bg-[#3489C2] text-white hover:bg-[#2B73A4]"
               >
-                <span>{activeCategory === 'aove' ? 'Ocultar' : 'Ver productos'}</span>
-                {activeCategory === 'aove' ? (
+                <span>
+                  {activeCategory === "aove" ? "Ocultar" : "Ver productos"}
+                </span>
+                {activeCategory === "aove" ? (
                   <ChevronUp className="w-4 h-4" />
                 ) : (
                   <ChevronDown className="w-4 h-4 animate-bounce" />
@@ -281,19 +304,19 @@ export const ProductosPage: React.FC = () => {
 
           {/* Cuadro 2: Saborizados */}
           <div
-            onClick={() => handleSelectCategory('saborizados')}
+            onClick={() => handleSelectCategory("saborizados")}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                handleSelectCategory('saborizados');
+                handleSelectCategory("saborizados");
               }
             }}
             className={`group rounded-lg overflow-hidden border transition-all duration-300 bg-[#FAF5EB] cursor-pointer ${
-              activeCategory === 'saborizados'
-                ? 'border-[#3489C2] ring-2 ring-[#3489C2]/30 shadow-md'
-                : 'border-[#E8DEC8] hover:border-[#3489C2]/60 shadow-xs hover:shadow-md'
+              activeCategory === "saborizados"
+                ? "border-[#3489C2] ring-2 ring-[#3489C2]/30 shadow-md"
+                : "border-[#E8DEC8] hover:border-[#3489C2]/60 shadow-xs hover:shadow-md"
             }`}
           >
             <div className="relative aspect-16/10 overflow-hidden bg-[#FEF6E9]">
@@ -307,7 +330,7 @@ export const ProductosPage: React.FC = () => {
               <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur-xs text-white text-[11px] font-mono tracking-wider uppercase font-semibold">
                 3 Variedades
               </div>
-              {activeCategory === 'saborizados' && (
+              {activeCategory === "saborizados" && (
                 <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#3489C2] text-white text-[11px] font-mono tracking-wider uppercase font-semibold shadow-sm">
                   Seleccionado ✓
                 </div>
@@ -324,11 +347,15 @@ export const ProductosPage: React.FC = () => {
               </div>
 
               <button
-                onClick={(e) => handleToggleButton(e, 'saborizados')}
+                onClick={(e) => handleToggleButton(e, "saborizados")}
                 className="px-5 py-2.5 text-xs tracking-wider uppercase font-semibold rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 shadow-xs bg-[#3489C2] text-white hover:bg-[#2B73A4]"
               >
-                <span>{activeCategory === 'saborizados' ? 'Ocultar' : 'Ver productos'}</span>
-                {activeCategory === 'saborizados' ? (
+                <span>
+                  {activeCategory === "saborizados"
+                    ? "Ocultar"
+                    : "Ver productos"}
+                </span>
+                {activeCategory === "saborizados" ? (
                   <ChevronUp className="w-4 h-4" />
                 ) : (
                   <ChevronDown className="w-4 h-4 animate-bounce" />
@@ -348,21 +375,21 @@ export const ProductosPage: React.FC = () => {
                   Línea activa:
                 </span>
                 <button
-                  onClick={() => handleSelectCategory('aove')}
+                  onClick={() => handleSelectCategory("aove")}
                   className={`px-3.5 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                    activeCategory === 'aove'
-                      ? 'bg-[#3489C2] text-white shadow-xs'
-                      : 'bg-[#FAF5EB] text-[#1E201C] border border-[#E8DEC8] hover:border-[#3489C2]'
+                    activeCategory === "aove"
+                      ? "bg-[#3489C2] text-white shadow-xs"
+                      : "bg-[#FAF5EB] text-[#1E201C] border border-[#E8DEC8] hover:border-[#3489C2]"
                   }`}
                 >
                   Virgen Extra (4)
                 </button>
                 <button
-                  onClick={() => handleSelectCategory('saborizados')}
+                  onClick={() => handleSelectCategory("saborizados")}
                   className={`px-3.5 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                    activeCategory === 'saborizados'
-                      ? 'bg-[#3489C2] text-white shadow-xs'
-                      : 'bg-[#FAF5EB] text-[#1E201C] border border-[#E8DEC8] hover:border-[#3489C2]'
+                    activeCategory === "saborizados"
+                      ? "bg-[#3489C2] text-white shadow-xs"
+                      : "bg-[#FAF5EB] text-[#1E201C] border border-[#E8DEC8] hover:border-[#3489C2]"
                   }`}
                 >
                   Saborizados (3)
@@ -382,7 +409,7 @@ export const ProductosPage: React.FC = () => {
           {/* ============================================================== */}
           {/* DESPLEGABLE: ACEITE DE OLIVA VIRGEN EXTRA                     */}
           {/* ============================================================== */}
-          {activeCategory === 'aove' && (
+          {activeCategory === "aove" && (
             <section className="pt-2 pb-12 space-y-10 animate-fadeIn">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -433,7 +460,10 @@ export const ProductosPage: React.FC = () => {
 
                     <div className="pt-4 border-t border-[#E8DEC8] space-y-3">
                       <div className="text-xs text-[#6B685F]">
-                        <span className="font-semibold text-[#1E201C]">Presentación:</span> {prod.presentation}
+                        <span className="font-semibold text-[#1E201C]">
+                          Presentación:
+                        </span>{" "}
+                        {prod.presentation}
                       </div>
 
                       <div className="flex items-center gap-3 pt-1">
@@ -472,11 +502,12 @@ export const ProductosPage: React.FC = () => {
                     ¿Querés conocer nuestra línea de Aceites Saborizados?
                   </h4>
                   <p className="text-xs sm:text-sm text-[#6B685F] font-light mt-1">
-                    Descubrí nuestras variedades de Albahaca, Limón y Finas Hierbas elaboradas por molienda directa y maceración.
+                    Descubrí nuestras variedades de Albahaca, Limón y Finas
+                    Hierbas elaboradas por molienda directa y maceración.
                   </p>
                 </div>
                 <button
-                  onClick={() => handleSelectCategory('saborizados')}
+                  onClick={() => handleSelectCategory("saborizados")}
                   className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer shrink-0 shadow-xs"
                 >
                   <span>Ver Saborizados (3)</span>
@@ -489,7 +520,7 @@ export const ProductosPage: React.FC = () => {
           {/* ============================================================== */}
           {/* DESPLEGABLE: SABORIZADOS                                      */}
           {/* ============================================================== */}
-          {activeCategory === 'saborizados' && (
+          {activeCategory === "saborizados" && (
             <section className="pt-2 pb-12 space-y-10 animate-fadeIn">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -534,7 +565,10 @@ export const ProductosPage: React.FC = () => {
 
                     <div className="pt-4 border-t border-[#E8DEC8] space-y-3">
                       <div className="text-xs text-[#6B685F]">
-                        <span className="font-semibold text-[#1E201C]">Presentación:</span> {prod.presentation}
+                        <span className="font-semibold text-[#1E201C]">
+                          Presentación:
+                        </span>{" "}
+                        {prod.presentation}
                       </div>
 
                       <div className="flex items-center gap-3 pt-1">
@@ -572,11 +606,12 @@ export const ProductosPage: React.FC = () => {
                     ¿Querés explorar nuestros Aceites de Oliva Virgen Extra?
                   </h4>
                   <p className="text-xs sm:text-sm text-[#6B685F] font-light mt-1">
-                    Conocé nuestro Corte Único con sello IG Mendoza, varietales Arauco y Nevadillo, y Bag in Box 3 Litros.
+                    Conocé nuestro Corte Único con sello IG Mendoza, varietales
+                    Arauco y Nevadillo, y Bag in Box 3 Litros.
                   </p>
                 </div>
                 <button
-                  onClick={() => handleSelectCategory('aove')}
+                  onClick={() => handleSelectCategory("aove")}
                   className="inline-flex items-center gap-2 px-6 py-3 text-xs tracking-wider uppercase font-semibold text-white bg-[#3489C2] hover:bg-[#2B73A4] rounded-sm transition-colors cursor-pointer shrink-0 shadow-xs"
                 >
                   <span>Ver Virgen Extra (4)</span>
@@ -641,24 +676,37 @@ export const ProductosPage: React.FC = () => {
               <div className="space-y-3 text-sm text-[#3A3832]">
                 <div>
                   <span className="font-semibold text-[#1E201C]">Color: </span>
-                  <span className="font-light">{selectedProductModal.tastingNotes.color}</span>
+                  <span className="font-light">
+                    {selectedProductModal.tastingNotes.color}
+                  </span>
                 </div>
                 <div>
                   <span className="font-semibold text-[#1E201C]">Aroma: </span>
-                  <span className="font-light">{selectedProductModal.tastingNotes.aroma}</span>
+                  <span className="font-light">
+                    {selectedProductModal.tastingNotes.aroma}
+                  </span>
                 </div>
                 <div>
                   <span className="font-semibold text-[#1E201C]">Sabor: </span>
-                  <span className="font-light">{selectedProductModal.tastingNotes.sabor}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-[#1E201C]">Maridaje: </span>
-                  <span className="font-light">{selectedProductModal.tastingNotes.maridaje}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-[#1E201C]">Presentación: </span>
                   <span className="font-light">
-                    {selectedProductModal.modalPresentation ?? selectedProductModal.presentation}
+                    {selectedProductModal.tastingNotes.sabor}
+                  </span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#1E201C]">
+                    Maridaje:{" "}
+                  </span>
+                  <span className="font-light">
+                    {selectedProductModal.tastingNotes.maridaje}
+                  </span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#1E201C]">
+                    Presentación:{" "}
+                  </span>
+                  <span className="font-light">
+                    {selectedProductModal.modalPresentation ??
+                      selectedProductModal.presentation}
                   </span>
                 </div>
               </div>
