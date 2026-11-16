@@ -1,4 +1,4 @@
-import type { Plugin } from 'vite';
+import { loadEnv, type Plugin } from 'vite';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as nodemailer from 'nodemailer';
@@ -46,12 +46,13 @@ export function emailDevPlugin(): Plugin {
             const adminHtml = buildAdminNotificationEmail(data);
             const visitorHtml = buildVisitorConfirmationEmail(data);
 
-            // 3. Revisar variables de entorno SMTP
-            const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
-            const smtpPort = Number(process.env.SMTP_PORT) || 465;
-            const smtpUser = process.env.SMTP_USER || '';
-            const smtpPass = (process.env.SMTP_PASS || '').replace(/^["']|["']$/g, '').trim();
-            const notificationEmail = process.env.NOTIFICATION_EMAIL || 'aceitemolua@gmail.com';
+            // 3. Revisar variables de entorno SMTP (combina .env cargado por Vite + process.env)
+            const env = loadEnv(server.config.mode, process.cwd(), '');
+            const smtpHost = process.env.SMTP_HOST || env.SMTP_HOST || 'smtp.gmail.com';
+            const smtpPort = Number(process.env.SMTP_PORT || env.SMTP_PORT) || 465;
+            const smtpUser = (process.env.SMTP_USER || env.SMTP_USER || '').trim();
+            const smtpPass = (process.env.SMTP_PASS || env.SMTP_PASS || '').replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+            const notificationEmail = (process.env.NOTIFICATION_EMAIL || env.NOTIFICATION_EMAIL || 'aceitemolua@gmail.com').trim();
 
             const scratchDir = path.resolve(process.cwd(), 'scratch/emails');
             if (!fs.existsSync(scratchDir)) {
