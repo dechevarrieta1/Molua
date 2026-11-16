@@ -175,7 +175,7 @@ export const HomePage: React.FC = () => {
       {/* HERO BANNER: CARRUSEL PRINCIPAL DE LA FINCA                    */}
       {/* ============================================================== */}
       <section className="relative w-full overflow-hidden bg-[#2C2A26]">
-        <div className="relative w-full aspect-square sm:aspect-21/9 max-h-[520px]">
+        <div className="relative w-full aspect-[4/5] sm:aspect-[7/4] max-h-[710px]">
           {HERO_SLIDES.map((slide, idx) => (
             <div
               key={idx}
@@ -422,7 +422,7 @@ export const HomePage: React.FC = () => {
                 calidad.
               </p>
 
-              <p className="text-sm sm:text-base text-[#6B685F] font-light leading-relaxed">
+              <p className="text-base sm:text-lg text-[#4A4740] font-light leading-relaxed">
                 Nuestro blend insignia{" "}
                 <strong className="font-medium text-[#1E201C]">
                   Moluá Corte Único

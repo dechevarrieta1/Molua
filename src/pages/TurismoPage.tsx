@@ -31,7 +31,7 @@ export const TurismoPage: React.FC = () => {
         {/* GALERÍA DE FOTOS (Fotos 014, 015, 016, 017, 018, 019)         */}
         {/* ============================================================== */}
         <div className="max-w-5xl mx-auto space-y-4 w-full">
-          <div className="w-full mx-auto relative rounded-xl overflow-hidden border border-[#E8DEC8] bg-[#FAF5EB] aspect-4/3 sm:aspect-16/10 lg:aspect-[16/9.5] max-h-[620px] shadow-sm">
+          <div className="w-full mx-auto relative rounded-xl overflow-hidden border border-[#E8DEC8] bg-[#FAF5EB] aspect-square sm:aspect-[4/3] max-h-[780px] shadow-sm">
             <img
               src={TOURISM_GALLERY[activePhoto].image}
               alt={TOURISM_GALLERY[activePhoto].title}
