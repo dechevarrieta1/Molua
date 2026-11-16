@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Mail, MessageCircle, MapPin, Send, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { MOLUA_DATA } from '../data/moluaContent';
-import { sendContactInquiry } from '../services/contactService';
+import { sendContactInquiry, TURNSTILE_SITE_KEY } from '../services/contactService';
+import { TurnstileWidget } from './TurnstileWidget';
 
 export const Contacto: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -15,14 +16,24 @@ export const Contacto: React.FC = () => {
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
+  const [turnstileToken, setTurnstileToken] = useState<string>('');
+  const [turnstileResetKey, setTurnstileResetKey] = useState<number>(0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      const msg = 'Completá la verificación de seguridad antes de enviar.';
+      setErrorMessage(msg);
+      setStatus('error');
+      toast.error(msg);
+      return;
+    }
+
     setStatus('submitting');
     setErrorMessage('');
 
     try {
-      const result = await sendContactInquiry(formData);
+      const result = await sendContactInquiry({ ...formData, turnstileToken });
       setStatus('success');
       toast.success('¡Consulta enviada con éxito!', {
         description: result.message || 'Nos pondremos en contacto contigo a la brevedad.',
@@ -31,6 +42,8 @@ export const Contacto: React.FC = () => {
       const msg = err instanceof Error ? err.message : 'No se pudo despachar el correo electrónico.';
       setErrorMessage(msg);
       setStatus('error');
+      setTurnstileToken('');
+      setTurnstileResetKey((prev) => prev + 1);
       toast.error('Error al enviar el correo', {
         description: `${msg}. Podés continuar de inmediato por WhatsApp.`,
       });
@@ -153,6 +166,8 @@ export const Contacto: React.FC = () => {
                           subject: 'Visita y Degustación en Lunlunta',
                           message: '',
                         });
+                        setTurnstileToken('');
+                        setTurnstileResetKey((prev) => prev + 1);
                       }}
                       className="inline-flex items-center justify-center px-8 py-4 bg-white dark:bg-[#252A20] text-[#1C1E1A] dark:text-[#F8F7F3] border border-[#9B907B]/40 rounded-full text-sm font-mono tracking-wider uppercase hover:bg-gray-50 dark:hover:bg-[#252A20]/80 transition-colors font-semibold cursor-pointer"
                     >
@@ -265,6 +280,12 @@ export const Contacto: React.FC = () => {
                       </div>
                     </div>
                   )}
+
+                  <TurnstileWidget
+                    onTokenChange={setTurnstileToken}
+                    resetKey={turnstileResetKey}
+                    theme="auto"
+                  />
 
                   <button
                     type="submit"

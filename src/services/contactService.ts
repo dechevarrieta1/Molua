@@ -4,7 +4,10 @@ export interface ContactPayload {
   phone: string;
   subject: string;
   message: string;
+  turnstileToken?: string;
 }
+
+export const TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
 
 export interface ContactResponse {
   success: boolean;

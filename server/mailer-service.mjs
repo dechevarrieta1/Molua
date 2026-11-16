@@ -9,6 +9,7 @@ import http from 'http';
 import path from 'path';
 import nodemailer from 'nodemailer';
 import { buildAdminNotificationEmail, buildVisitorConfirmationEmail } from './email-templates.mjs';
+import { verifyTurnstileToken } from './turnstile.mjs';
 
 function loadDotEnv() {
   const envPath = path.resolve(process.cwd(), '.env');
@@ -48,6 +49,7 @@ const SMTP_PORT = Number(process.env.SMTP_PORT) || 465;
 const SMTP_USER = (process.env.SMTP_USER || '').trim();
 const SMTP_PASS = (process.env.SMTP_PASS || '').replace(/^["']|["']$/g, '').replace(/\s+/g, '');
 const NOTIFICATION_EMAIL = (process.env.NOTIFICATION_EMAIL || 'aceitemolua@gmail.com').trim();
+const TURNSTILE_SECRET_KEY = (process.env.TURNSTILE_SECRET_KEY || '').trim();
 const TRUST_PROXY = process.env.TRUST_PROXY !== 'false';
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -312,6 +314,16 @@ const server = http.createServer(async (req, res) => {
     const validation = validatePayload(rawBody);
     if (!validation.ok) {
       sendJson(res, 400, { success: false, error: validation.error });
+      return;
+    }
+
+    const turnstileCheck = await verifyTurnstileToken({
+      secretKey: TURNSTILE_SECRET_KEY,
+      token: rawBody?.turnstileToken,
+      remoteIp: clientIp,
+    });
+    if (!turnstileCheck.ok) {
+      sendJson(res, turnstileCheck.status, { success: false, error: turnstileCheck.error });
       return;
     }
 

@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as nodemailer from 'nodemailer';
 import { buildAdminNotificationEmail, buildVisitorConfirmationEmail, type InquiryEmailData } from '../services/emailTemplates.ts';
+import { verifyTurnstileToken } from '../../server/turnstile.mjs';
 
 /**
  * Plugin de Vite para manejar /api/send-email en entorno de desarrollo local
@@ -22,7 +23,7 @@ export function emailDevPlugin(): Plugin {
               chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
             }
             const bodyStr = Buffer.concat(chunks).toString('utf-8');
-            let data: InquiryEmailData;
+            let data: InquiryEmailData & { turnstileToken?: string };
 
             try {
               data = JSON.parse(bodyStr);
@@ -33,7 +34,7 @@ export function emailDevPlugin(): Plugin {
               return;
             }
 
-            const { name, email, subject, message } = data;
+            const { name, email, subject, message, turnstileToken } = data;
 
             if (!name || !email || !message) {
               res.statusCode = 400;
@@ -48,6 +49,18 @@ export function emailDevPlugin(): Plugin {
 
             // 3. Revisar variables de entorno SMTP (combina .env cargado por Vite + process.env)
             const env = loadEnv(server.config.mode, process.cwd(), '');
+            const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY || env.TURNSTILE_SECRET_KEY || '').trim();
+            const turnstileCheck = await verifyTurnstileToken({
+              secretKey: turnstileSecret,
+              token: turnstileToken,
+            });
+            if (!turnstileCheck.ok) {
+              res.statusCode = turnstileCheck.status;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ success: false, error: turnstileCheck.error }));
+              return;
+            }
+
             const smtpHost = process.env.SMTP_HOST || env.SMTP_HOST || 'smtp.gmail.com';
             const smtpPort = Number(process.env.SMTP_PORT || env.SMTP_PORT) || 465;
             const smtpUser = (process.env.SMTP_USER || env.SMTP_USER || '').trim();

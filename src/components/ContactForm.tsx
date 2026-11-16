@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, Loader2, AlertCircle, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import { sendContactInquiry } from '../services/contactService';
+import { sendContactInquiry, TURNSTILE_SITE_KEY } from '../services/contactService';
+import { TurnstileWidget } from './TurnstileWidget';
 
 interface ContactFormProps {
   defaultSubject?: string;
@@ -22,14 +23,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      const msg = 'Completá la verificación de seguridad antes de enviar.';
+      setErrorMessage(msg);
+      setStatus('error');
+      toast.error(msg);
+      return;
+    }
+
     setStatus('submitting');
     setErrorMessage('');
 
     try {
-      const res = await sendContactInquiry(formData);
+      const res = await sendContactInquiry({ ...formData, turnstileToken });
       setStatus('success');
       toast.success('¡Consulta enviada con éxito!', {
         description: res.message || 'Nos pondremos en contacto a la brevedad.',
@@ -38,6 +49,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       const msg = err instanceof Error ? err.message : 'No se pudo enviar el correo.';
       setErrorMessage(msg);
       setStatus('error');
+      setTurnstileToken('');
+      setTurnstileResetKey((prev) => prev + 1);
       toast.error('Error al enviar el correo', {
         description: `${msg}. Podés comunicarte directamente por WhatsApp.`,
       });
@@ -69,6 +82,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             onClick={() => {
               setStatus('idle');
               setFormData({ name: '', email: '', phone: '', subject: defaultSubject, message: '' });
+              setTurnstileToken('');
+              setTurnstileResetKey((prev) => prev + 1);
             }}
             className="text-xs uppercase tracking-wider font-semibold text-emerald-900 underline hover:text-emerald-700 cursor-pointer pt-2"
           >
@@ -168,6 +183,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
               </button>
             </div>
           )}
+
+          <TurnstileWidget
+            onTokenChange={setTurnstileToken}
+            resetKey={turnstileResetKey}
+            theme="light"
+          />
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
             <button
