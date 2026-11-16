@@ -17,7 +17,7 @@ export interface ProductItem {
   presentation: string;
   image: string;
   imageHD: string;
-  pdfDoc: string;
+  pdfDoc?: string;
   tastingNotes: TastingNotes;
   intensity: 'Media' | 'Intensa' | 'Suave';
 }
@@ -225,7 +225,6 @@ export const MOLUA_DATA = {
       presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
       image: '/images/products/Aceite a las finas hierbas.png',
       imageHD: '/images/products/Aceite a las finas hierbas.png',
-      pdfDoc: '/docs/ficha-tecnica-finas-hierbas.pdf',
       tastingNotes: {
         color: 'Amarillo dorado con sutiles tonalidades verdes.',
         aroma: 'Evoca inmediatamente hierbas secadas al sol: tomillo de monte, laurel, orégano y romero.',

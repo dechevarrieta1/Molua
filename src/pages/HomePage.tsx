@@ -396,10 +396,10 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Foto representativa en su encuadre natural sin zoom */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-md border border-[#E8DEC8] bg-[#FEF6E9] aspect-[2/3]">
+              <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-md border border-[#E8DEC8] bg-[#FEF6E9] aspect-[4/3]">
                 <img
                   src="/images/finca/aceite-oliva-virgen-extra-saborizados.webp"
-                  alt="Aceite de oliva virgen extra y saborizados Moluá en Lunlunta, Maipú"
+                  alt="Botella de aceite de oliva virgen extra Moluá Corte Único acompañada de pan casero y cuenco de degustación"
                   className="w-full h-full object-cover object-center"
                 />
               </div>

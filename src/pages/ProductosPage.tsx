@@ -5,15 +5,12 @@ import {
   FileText,
   Download,
   Check,
-  MapPin,
-  Mail,
-  Phone,
-  MessageCircle,
   X,
   ArrowRight,
   ArrowUp,
   Sparkles,
 } from 'lucide-react';
+import { FooterContactBlock } from '../components/Footer';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 interface TastingNotes {
@@ -30,6 +27,7 @@ interface Product {
   hasIGMendoza?: boolean;
   desc: string;
   presentation: string;
+  modalPresentation?: string;
   pdfUrl?: string;
   tastingNotes: TastingNotes;
 }
@@ -47,7 +45,7 @@ const AOVE_PRODUCTS: Product[] = [
       color: 'Amarillo dorado con reflejos verdes.',
       aroma: 'En nariz presenta un frutado medio con notas herbáceas. Su aroma recuerda al tomate maduro, lechuga y fruta exótica, con notas de cáscara de banana y manzana verde.',
       sabor: 'Equilibrado frutado, amargo y picante de intensidad media. Se caracteriza por sus notas de almendra verde y pimienta negra en el cierre.',
-      maridaje: 'Combina a la perfección con verduras asadas, pastas frescas, arroces, setas y carnes blancas o rojas.'
+      maridaje: 'Combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas.'
     }
   },
   {
@@ -62,7 +60,7 @@ const AOVE_PRODUCTS: Product[] = [
       color: 'Límpido e intenso dorado con tonalidad hacia los verdes.',
       aroma: 'Presenta mucha expresión aromática y mucha complejidad de atributos positivos. Característico aroma a alcachofa y planta de tomate. Presenta una sensación que recuerda a la hierba fresca recién cortada y a hoja de olivo fresca.',
       sabor: 'Frutado a aceituna intenso con notas herbáceas. Amargo y picante intenso. Muy complejo con notas verdes a pasto recién cortado, hoja de tomate y almendra fresca al final.',
-      maridaje: 'Carnes a la parrilla, carnes de caza, quesos maduros y curados, ensaladas amargas de carácter.'
+      maridaje: 'Especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.'
     }
   },
   {
@@ -75,9 +73,9 @@ const AOVE_PRODUCTS: Product[] = [
     pdfUrl: '/docs/ficha-tecnica-nevadillo.pdf',
     tastingNotes: {
       color: 'Límpido e intenso dorado con reflejos verdes.',
-      aroma: 'En nariz presenta un frutado medio, complejo y elegante, con aroma a hierbas recién cortadas y frutos secos.',
-      sabor: 'Caracterizado por las notas de almendra verde, alcaucil, hoja de tomate y notas frescas de manzana verde.',
-      maridaje: 'Ensaladas mixtas, pizzas al horno de barro, pastas secas, tostadas de masa madre y tabla de embutidos.'
+      aroma: 'En nariz tiene un frutado medio, complejo y elegante, con aroma a hierbas recién cortadas y frutos secos.',
+      sabor: 'En boca entra amplio y decidido, caracterizado por las notas de almendra verde, alcaucil, hojas de tomate y notas frescas de manzana verde.',
+      maridaje: 'Ideal para ensaladas, pizzas, pastas, y exquisito con pan tostado y embutidos.'
     }
   },
   {
@@ -86,13 +84,14 @@ const AOVE_PRODUCTS: Product[] = [
     image: '/images/products/Caja de aceite de oliva Moluá.png',
     hasIGMendoza: false,
     desc: 'Cada año realizamos un corte de nuestros aceites para obtener este aceite de oliva virgen extra de intensidad media. Debido a la cosecha de aceitunas en su punto óptimo de maduración, el envero, y sumado a su inmediata molienda obtenemos de frutado fresco y herbáceo, con notas de amargor y picante equilibrados. El envase bag in box proporciona una óptima conservación debido a la barrera anti oxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.',
-    presentation: 'Bag in box de 3 litros (caja de 4x3 litros)',
+    presentation: 'Bag in Box de 3 litros (caja de 4x3 litros)',
+    modalPresentation: 'Bag in Box de 3 litros (caja de 4x3 litros). Este envase proporciona una óptima conservación debido a la barrera antioxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.',
     pdfUrl: '/docs/ficha-tecnica-bag-in-box.pdf',
     tastingNotes: {
       color: 'Amarillo dorado con intensos reflejos verdes.',
       aroma: 'En nariz tiene un frutado medio complejo y elegante. Presenta una sensación que recuerda a la almendra fresca, cáscara de banana y hoja de tomate.',
       sabor: 'Frutado complejo con aromas a hierbas recién cortadas y frutos secos. Amargos y picantes decididos muy bien expresados y equilibrados.',
-      maridaje: 'Cocina diaria de excelencia, salteados de vegetales, pastas, ensaladas y frituras de alta gastronomía.'
+      maridaje: 'Ideal para ensaladas, verduras, pastas, arroces, pizzas. También para frituras.'
     }
   }
 ];
@@ -109,7 +108,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
       color: 'Amarillo dorado con reflejos verdes.',
       aroma: 'Combina aromáticamente el aroma de la albahaca fresca y el frutado de aceituna. Presenta una agradable y delicada persistencia.',
       sabor: 'Su sabor recuerda a la hoja de albahaca fresca, que junto con el amargor y picante medio del aceite recuerda a la salsa pesto.',
-      maridaje: 'Pastas al dente, burratas, caprese, sopas frías, arroces y bruschettas.'
+      maridaje: 'Aderezo para pastas, sopas, ensaladas, arroces y quesos.'
     }
   },
   {
@@ -123,7 +122,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
       color: 'Amarillo dorado con reflejos verdes.',
       aroma: 'Sensación olfativa que recuerda a la cáscara de limón y al frutado fresco y herbáceo de las aceitunas. Es muy aromático y aporta frescura.',
       sabor: 'Amargo y picante de intensidad media. En boca presenta sensación de frescor a frutado de aceituna con sabor que recuerda al aroma de cítricos frescos.',
-      maridaje: 'Ensaladas verdes, carpaccios, pescados a la plancha, pechugas de ave y recetas de pastelería.'
+      maridaje: 'Aderezo para ensaladas verdes, carnes de aves o pescados y repostería.'
     }
   },
   {
@@ -132,12 +131,11 @@ const SABORIZADOS_PRODUCTS: Product[] = [
     image: '/images/products/Aceite a las finas hierbas.png',
     desc: 'Obtenido por molienda de aceitunas y macerado con una selección de hierbas aromáticas (tomillo, laurel, orégano y romero), obteniéndose un aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.',
     presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
-    pdfUrl: '/docs/ficha-tecnica-finas-hierbas.pdf',
     tastingNotes: {
       color: 'Amarillo dorado con tonalidades verdes.',
       aroma: 'Sensación olfativa que recuerda a las hierbas frescas de tomillo, laurel, orégano y romero. Es muy aromático y fresco.',
       sabor: 'Amargo y picante de intensidad media. En boca presenta frutado de aceituna fresca combinado con la frescura de la selección de aromáticas que lo componen. Armónico y persistente.',
-      maridaje: 'Arroces de campo, guisados, pizzas a la leña, pescados al horno y carnes asadas.'
+      maridaje: 'Aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.'
     }
   }
 ];
@@ -592,48 +590,7 @@ export const ProductosPage: React.FC = () => {
         {/* ============================================================== */}
         {/* BLOQUE DE CONTACTO AL PIE                                      */}
         {/* ============================================================== */}
-        <div className="pt-8 border-t border-[#3489C2]/20 space-y-4">
-          <a
-            href="https://www.google.com/maps/place/Molu%C3%A1/@-33.0497306,-68.8139908,17z/data=!3m1!4b1!4m6!3m5!1s0x967e747f8b5995a3:0xc5a56ca1c08acb0b!8m2!3d-33.0497306!4d-68.8139908!16s%2Fg%2F11w7_f_wpx?entry=ttu"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-start gap-3 text-sm text-[#4A4740] hover:text-[#1E201C] transition-colors group"
-            title="Ver ubicación exacta en Google Maps"
-          >
-            <MapPin className="w-5 h-5 text-[#3489C2] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-            <span className="group-hover:underline decoration-[#3489C2]/40">
-              La Falda 188 (a 150m de Franklin Villanueva) - Lunlunta - Maipú - Mendoza - Argentina
-            </span>
-          </a>
-
-          <div className="flex flex-wrap items-center gap-6 text-sm text-[#4A4740] pt-2">
-            <a
-              href="mailto:aceitemolua@gmail.com"
-              className="inline-flex items-center gap-2 hover:text-[#1E201C] underline decoration-[#3489C2]/40"
-            >
-              <Mail className="w-4 h-4 text-[#3489C2]" />
-              <span>aceitemolua@gmail.com</span>
-            </a>
-
-            <a
-              href="tel:+5492616811168"
-              className="inline-flex items-center gap-2 hover:text-[#1E201C]"
-            >
-              <Phone className="w-4 h-4 text-[#3489C2]" />
-              <span>+54 (0261) 156811168</span>
-            </a>
-
-            <a
-              href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-emerald-800 hover:text-emerald-950 font-semibold"
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>+54 (0261) 156811168 (WhatsApp)</span>
-            </a>
-          </div>
-        </div>
+        <FooterContactBlock />
       </div>
 
       {/* ============================================================== */}
@@ -675,17 +632,13 @@ export const ProductosPage: React.FC = () => {
               </h3>
             </div>
 
-            {/* Especificaciones y Notas de Cata */}
+            {/* Notas de Cata */}
             <div className="space-y-4 pt-4 border-t border-[#E8DEC8]">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1E201C] font-mono">
-                ESPECIFICACIONES Y NOTAS DE CATA
+                NOTAS DE CATA
               </h4>
 
               <div className="space-y-3 text-sm text-[#3A3832]">
-                <div>
-                  <span className="font-semibold text-[#1E201C]">Presentación: </span>
-                  <span className="font-light">{selectedProductModal.presentation}</span>
-                </div>
                 <div>
                   <span className="font-semibold text-[#1E201C]">Color: </span>
                   <span className="font-light">{selectedProductModal.tastingNotes.color}</span>
@@ -701,6 +654,12 @@ export const ProductosPage: React.FC = () => {
                 <div>
                   <span className="font-semibold text-[#1E201C]">Maridaje: </span>
                   <span className="font-light">{selectedProductModal.tastingNotes.maridaje}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#1E201C]">Presentación: </span>
+                  <span className="font-light">
+                    {selectedProductModal.modalPresentation ?? selectedProductModal.presentation}
+                  </span>
                 </div>
               </div>
             </div>

@@ -115,16 +115,18 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
 
             {/* Actions: Download PDF & WhatsApp Inquiry */}
             <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-[#9B907B]/20 dark:border-[#9B907B]/30">
-              <a
-                href={product.pdfDoc}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#3489C2] hover:bg-[#2B73A4] text-white font-mono text-sm tracking-wider uppercase transition-colors font-semibold shadow-md"
-              >
-                <Download className="w-4 h-4" />
-                Descargar Ficha Técnica PDF
-              </a>
+              {product.pdfDoc && (
+                <a
+                  href={product.pdfDoc}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#3489C2] hover:bg-[#2B73A4] text-white font-mono text-sm tracking-wider uppercase transition-colors font-semibold shadow-md"
+                >
+                  <Download className="w-4 h-4" />
+                  Descargar Ficha Técnica PDF
+                </a>
+              )}
               <a
                 href={whatsappInquiry}
                 target="_blank"

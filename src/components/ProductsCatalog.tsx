@@ -239,16 +239,18 @@ export const ProductsCatalog: React.FC = () => {
                     </button>
 
                     <div className="flex gap-3">
-                      <a
-                        href={product.pdfDoc}
-                        download
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#EFECE6] dark:bg-[#252A20] text-[#1C1E1A] dark:text-[#F8F7F3] border border-[#9B907B]/30 dark:border-[#9B907B]/40 font-mono text-xs tracking-wider uppercase hover:bg-[#9B907B]/20 dark:hover:bg-[#9B907B]/30 transition-colors font-semibold"
-                      >
-                        <Download className="w-4 h-4 text-[#706E66] dark:text-[#A6A298]" />
-                        PDF Oficial
-                      </a>
+                      {product.pdfDoc && (
+                        <a
+                          href={product.pdfDoc}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#EFECE6] dark:bg-[#252A20] text-[#1C1E1A] dark:text-[#F8F7F3] border border-[#9B907B]/30 dark:border-[#9B907B]/40 font-mono text-xs tracking-wider uppercase hover:bg-[#9B907B]/20 dark:hover:bg-[#9B907B]/30 transition-colors font-semibold"
+                        >
+                          <Download className="w-4 h-4 text-[#706E66] dark:text-[#A6A298]" />
+                          PDF Oficial
+                        </a>
+                      )}
                       <a
                         href={`https://wa.me/5492616811168?text=Hola%20Oliv%C3%ADcola%20Molu%C3%A1%2C%20quisiera%20consultar%20por%20${encodeURIComponent(product.name)}`}
                         target="_blank"
