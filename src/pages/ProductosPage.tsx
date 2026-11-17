@@ -149,6 +149,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
     image: "/images/products/Aceite a las finas hierbas.png",
     desc: "Obtenido por molienda de aceitunas y macerado con una selección de hierbas aromáticas (tomillo, laurel, orégano y romero), obteniéndose un aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.",
     presentation: "Botella de vidrio 250 ml (caja 12 x 250ml)",
+    pdfUrl: "/docs/ficha-tecnica-finas-hierbas.pdf",
     tastingNotes: {
       color: "Amarillo dorado con tonalidades verdes.",
       aroma:
