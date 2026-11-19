@@ -266,9 +266,9 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Foto del proceso de extracción en almazara */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FEF6E9] aspect-[3/4] w-full max-w-sm sm:max-w-md">
+              <div className="rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FEF6E9] aspect-[4/5] w-full max-w-sm sm:max-w-md">
                 <img
-                  src="/images/finca/almazara-extraccion-en-frio.webp"
+                  src="/images/finca/innovacion-sustentabilidad.webp"
                   alt="Extracción de aceite de oliva mediante un proceso moderno y sustentable en Olivícola Moluá"
                   className="w-full h-full object-cover object-center"
                 />

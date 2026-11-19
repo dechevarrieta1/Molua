@@ -212,7 +212,7 @@ export const ProductosPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FEF6E9] text-[#1E201C] min-h-screen py-12 sm:py-20">
+    <div className="bg-[#FEF6E9] text-[#1E201C] py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Encabezado con estilo de referencia */}
         <div
@@ -227,16 +227,16 @@ export const ProductosPage: React.FC = () => {
           </div>
 
           {/* Indicador guía para orientar al usuario */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF5EB] border border-[#3489C2]/30 text-xs text-[#1E201C] shadow-2xs self-start sm:self-auto">
-            {activeCategory !== null && (
+          {activeCategory !== null && (
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF5EB] border border-[#3489C2]/30 text-xs text-[#1E201C] shadow-2xs self-start sm:self-auto">
               <button
                 onClick={scrollToCatalog}
-                className="ml-1 text-[#3489C2] font-semibold underline cursor-pointer hover:text-[#2B73A4]"
+                className="text-[#3489C2] font-semibold underline cursor-pointer hover:text-[#2B73A4]"
               >
                 Ir al listado ↓
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* ============================================================== */}
@@ -367,9 +367,9 @@ export const ProductosPage: React.FC = () => {
         </div>
 
         {/* Ancla de desplazamiento automático para que el usuario nunca se pierda */}
-        <div ref={catalogSectionRef} className="scroll-mt-24">
-          {/* Barra de navegación rápida entre categorías cuando hay una abierta */}
-          {activeCategory !== null && (
+        {activeCategory !== null && (
+          <div ref={catalogSectionRef} className="scroll-mt-24">
+            {/* Barra de navegación rápida entre categorías cuando hay una abierta */}
             <div className="sticky top-20 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-[#FEF6E9]/95 backdrop-blur-md border-y border-[#3489C2]/25 mb-8 flex flex-wrap items-center justify-between gap-3 shadow-xs">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#5F6450] hidden sm:inline mr-1">
@@ -396,7 +396,6 @@ export const ProductosPage: React.FC = () => {
                   Saborizados (3)
                 </button>
               </div>
-
               <button
                 onClick={scrollToTopCategories}
                 className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#3489C2] hover:text-[#1E201C] font-semibold cursor-pointer"
@@ -405,7 +404,6 @@ export const ProductosPage: React.FC = () => {
                 <span>Categorías</span>
               </button>
             </div>
-          )}
 
           {/* ============================================================== */}
           {/* DESPLEGABLE: ACEITE DE OLIVA VIRGEN EXTRA                     */}
@@ -621,7 +619,8 @@ export const ProductosPage: React.FC = () => {
               </div>
             </section>
           )}
-        </div>
+          </div>
+        )}
 
         {/* ============================================================== */}
         {/* BLOQUE DE CONTACTO AL PIE                                      */}
