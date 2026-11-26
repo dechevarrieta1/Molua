@@ -4,7 +4,6 @@ export const NosotrosPage: React.FC = () => {
   return (
     <div className="bg-[#FEF6E9] text-[#1E201C] min-h-[85vh] py-12 sm:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Encabezado: Nosotros */}
         <div className="border-b border-[#3489C2]/20 pb-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
@@ -14,9 +13,7 @@ export const NosotrosPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Bloque principal con texto y una sola foto */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Textos exactos de Nosotros */}
           <div className="lg:col-span-6 space-y-4 text-sm sm:text-base text-[#3A3832] font-light leading-relaxed">
             <p className="text-justify font-normal text-[#1E201C]">
               Somos una empresa familiar ubicada en suelo mendocino, dedicada a la extracción de aceite de oliva virgen extra desde el año 2009.
@@ -34,7 +31,6 @@ export const NosotrosPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Fotografía de la familia Moluá en almazara */}
           <div className="lg:col-span-6 flex justify-center">
             <div className="w-full max-w-xl rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FAF5EB]">
               <img
@@ -46,7 +42,6 @@ export const NosotrosPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Bloque de contacto al pie */}
         <FooterContactBlock />
       </div>
     </div>

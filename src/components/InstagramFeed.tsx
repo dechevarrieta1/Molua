@@ -27,7 +27,6 @@ export const InstagramFeed: React.FC = () => {
           </a>
         </div>
 
-        {/* 4 Photos Instagram Grid (Generous Height) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {MOLUA_DATA.instagramFeed.map((item) => (
             <a

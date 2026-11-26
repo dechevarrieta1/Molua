@@ -5,10 +5,6 @@ import * as nodemailer from 'nodemailer';
 import { buildAdminNotificationEmail, buildVisitorConfirmationEmail, type InquiryEmailData } from '../services/emailTemplates.ts';
 import { verifyTurnstileToken } from '../../server/turnstile.mjs';
 
-/**
- * Plugin de Vite para manejar /api/send-email en entorno de desarrollo local
- * con Nodemailer y SMTP de Gmail, idéntico a la implementación de Travellion.
- */
 export function emailDevPlugin(): Plugin {
   return {
     name: 'molua-email-dev-plugin',
@@ -17,7 +13,6 @@ export function emailDevPlugin(): Plugin {
         const url = req.url?.split('?')[0];
         if (req.method === 'POST' && (url === '/api/send-email' || url === '/api/send-email.php')) {
           try {
-            // 1. Leer buffer del cuerpo de la petición
             const chunks: Buffer[] = [];
             for await (const chunk of req) {
               chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
@@ -43,11 +38,9 @@ export function emailDevPlugin(): Plugin {
               return;
             }
 
-            // 2. Generar plantillas HTML premium
             const adminHtml = buildAdminNotificationEmail(data);
             const visitorHtml = buildVisitorConfirmationEmail(data);
 
-            // 3. Revisar variables de entorno SMTP (combina .env cargado por Vite + process.env)
             const env = loadEnv(server.config.mode, process.cwd(), '');
             const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY || env.TURNSTILE_SECRET_KEY || '').trim();
             const turnstileCheck = await verifyTurnstileToken({
@@ -55,9 +48,14 @@ export function emailDevPlugin(): Plugin {
               token: turnstileToken,
             });
             if (!turnstileCheck.ok) {
-              res.statusCode = turnstileCheck.status;
+              res.statusCode = 'status' in turnstileCheck ? turnstileCheck.status : 400;
               res.setHeader('Content-Type', 'application/json');
-              res.end(JSON.stringify({ success: false, error: turnstileCheck.error }));
+              res.end(
+                JSON.stringify({
+                  success: false,
+                  error: 'error' in turnstileCheck ? turnstileCheck.error : 'Verificación de seguridad fallida.',
+                })
+              );
               return;
             }
 
@@ -67,18 +65,16 @@ export function emailDevPlugin(): Plugin {
             const smtpPass = (process.env.SMTP_PASS || env.SMTP_PASS || '').replace(/^["']|["']$/g, '').replace(/\s+/g, '');
             const notificationEmail = (process.env.NOTIFICATION_EMAIL || env.NOTIFICATION_EMAIL || 'aceitemolua@gmail.com').trim();
 
-            const scratchDir = path.resolve(process.cwd(), 'scratch/emails');
-            if (!fs.existsSync(scratchDir)) {
-              fs.mkdirSync(scratchDir, { recursive: true });
+            const previewDir = path.resolve(process.cwd(), '.vite/emails');
+            if (!fs.existsSync(previewDir)) {
+              fs.mkdirSync(previewDir, { recursive: true });
             }
 
-            // Guardar copia local de auditoría
             const timestamp = Date.now();
-            fs.writeFileSync(path.join(scratchDir, `inquiry-${timestamp}-admin.html`), adminHtml, 'utf-8');
-            fs.writeFileSync(path.join(scratchDir, `inquiry-${timestamp}-visitor.html`), visitorHtml, 'utf-8');
+            fs.writeFileSync(path.join(previewDir, `inquiry-${timestamp}-admin.html`), adminHtml, 'utf-8');
+            fs.writeFileSync(path.join(previewDir, `inquiry-${timestamp}-visitor.html`), visitorHtml, 'utf-8');
 
             if (smtpHost && smtpUser && smtpPass) {
-              console.log(`[EmailService] Despachando correo vía SMTP ${smtpHost}:${smtpPort} (Usuario: ${smtpUser})`);
               const transporter = nodemailer.createTransport({
                 host: smtpHost,
                 port: smtpPort,
@@ -89,7 +85,6 @@ export function emailDevPlugin(): Plugin {
                 },
               });
 
-              // A. Correo para el administrador
               await transporter.sendMail({
                 from: `"Olivícola Moluá Web" <${smtpUser}>`,
                 to: notificationEmail,
@@ -98,7 +93,6 @@ export function emailDevPlugin(): Plugin {
                 html: adminHtml,
               });
 
-              // B. Correo de confirmación para el visitante
               await transporter.sendMail({
                 from: `"Olivícola Moluá" <${smtpUser}>`,
                 to: email,
@@ -106,8 +100,6 @@ export function emailDevPlugin(): Plugin {
                 subject: `Hemos recibido tu consulta • Olivícola Moluá Lunlunta`,
                 html: visitorHtml,
               });
-
-              console.log(`[EmailService] Correos despachados con éxito a ${notificationEmail} y ${email}`);
 
               res.statusCode = 200;
               res.setHeader('Content-Type', 'application/json');
@@ -117,16 +109,12 @@ export function emailDevPlugin(): Plugin {
               }));
               return;
             } else {
-              console.log(
-                `[EmailService Dev] Sin credenciales SMTP en .env. Consulta guardada en scratch/emails/inquiry-${timestamp}-admin.html`
-              );
-
               res.statusCode = 200;
               res.setHeader('Content-Type', 'application/json');
               res.end(JSON.stringify({
                 success: true,
                 simulated: true,
-                message: 'Consulta registrada correctamente. (Modo desarrollo: Previsualización guardada en scratch/emails).',
+                message: 'Consulta registrada correctamente. (Modo desarrollo: previsualización guardada en .vite/emails).',
               }));
               return;
             }

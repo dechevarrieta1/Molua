@@ -1,27 +1,24 @@
 <?php
-// Protección contra acceso directo
 defined('MOLUA_MAILER_INIT') or die('Acceso denegado.');
 
-// Configuración de Servidor de Correo SMTP de Google / Gmail para Olivícola Moluá
-// Para activar en producción Plesk: renombrar este archivo a config.php y colocar las credenciales.
-
 return [
-    // Servidor SMTP de Gmail (gratuito)
-    'smtp_host' => 'smtp.gmail.com',
-    'smtp_port' => 465, // 465 para SSL (recomendado) o 587 para TLS
+    // 'smtp' (conexión SMTP directa) o 'mail' (función mail() del hosting)
+    'transport' => 'smtp',
+
+    'smtp_host' => 'smtp.example.com',
+    'smtp_port' => 465,
     'smtp_secure' => 'ssl', // 'ssl' o 'tls'
+    'smtp_user' => 'correo@example.com',
+    'smtp_pass' => '',
 
-    // Tu cuenta de correo de Gmail o Google Workspace
-    'smtp_user' => 'aceitemolua@gmail.com',
+    'notification_email' => 'correo@example.com',
+    'from_name' => 'Olivícola Moluá - Finca Lunlunta',
 
-    // Contraseña de Aplicación de 16 caracteres de Google (App Password)
-    // Se obtiene en: https://myaccount.google.com/apppasswords
-    // (Requiere tener activada la verificación en 2 pasos)
-    'smtp_pass' => 'xxxx xxxx xxxx xxxx',
+    'turnstile_secret_key' => '',
+    'allowed_origins' => [
+        'https://example.com',
+    ],
 
-    // Correo institucional que recibe las consultas de la web
-    'notification_email' => 'aceitemolua@gmail.com',
-    
-    // Nombre del remitente
-    'from_name' => 'Olivícola Moluá - Finca Lunlunta'
+    'rate_limit_max' => 5,
+    'rate_limit_window_seconds' => 900,
 ];

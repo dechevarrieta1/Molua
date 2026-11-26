@@ -21,7 +21,6 @@ export const TerroirMap: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          {/* Interactive Map Frame */}
           <div className="lg:col-span-8 rounded-3xl overflow-hidden border border-[#9B907B]/30 dark:border-[#9B907B]/40 shadow-md min-h-[440px] sm:min-h-[520px] relative">
             <iframe
               title="Ubicación Olivícola Moluá en Lunlunta"
@@ -34,7 +33,6 @@ export const TerroirMap: React.FC = () => {
               referrerPolicy="strict-origin-when-cross-origin"
               className="w-full h-full filter saturate-[0.85] contrast-[1.05] dark:opacity-90 transition-opacity"
             />
-            {/* Overlay badge on map */}
             <a
               href={googleMapsUrl}
               target="_blank"
@@ -52,7 +50,6 @@ export const TerroirMap: React.FC = () => {
             </a>
           </div>
 
-          {/* Location Info & How to get there */}
           <div className="lg:col-span-4 flex flex-col justify-between p-8 sm:p-10 rounded-3xl bg-[#F8F7F3] dark:bg-[#1C2018] border border-[#9B907B]/25 dark:border-[#9B907B]/35 shadow-sm">
             <div>
               <span className="text-xs sm:text-sm font-mono tracking-widest text-[#9B907B] dark:text-[#C5A059] uppercase block mb-3 font-semibold">

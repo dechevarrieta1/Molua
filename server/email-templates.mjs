@@ -1,8 +1,3 @@
-/**
- * Plantillas HTML compartidas para los correos de consulta de Olivícola Moluá.
- * Módulo ESM puro compatible directamente con Node.js y Vite/TypeScript.
- */
-
 function escapeHtml(str) {
   if (!str) return '';
   return String(str)
@@ -13,9 +8,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-/**
- * Genera la plantilla HTML premium para el correo que recibe la administración de Moluá.
- */
 export function buildAdminNotificationEmail(data) {
   const safePhoneRaw = data.phone || '';
   const cleanPhone = safePhoneRaw.replace(/[^0-9]/g, '');
@@ -33,7 +25,6 @@ export function buildAdminNotificationEmail(data) {
 <body style="margin:0; padding:24px; font-family:'Helvetica Neue', Arial, sans-serif; background-color:#F5F3EF; color:#1C1E1A; line-height:1.6;">
   <div style="max-width:640px; margin:0 auto; background-color:#FFFFFF; border-radius:20px; border:1px solid #D8D2C6; overflow:hidden; box-shadow:0 8px 30px rgba(20,23,18,0.06);">
     
-    <!-- Encabezado de Terruño Moluá -->
     <div style="background-color:#141712; padding:36px 36px 30px; text-align:left; border-bottom:3px solid #C5A059;">
       <div style="display:inline-block; padding:4px 12px; border-radius:999px; background-color:rgba(197,160,89,0.18); border:1px solid rgba(197,160,89,0.4); color:#C5A059; font-size:11px; font-family:monospace; font-weight:bold; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px;">
         SELLO IG MENDOZA • FINCA LUNLUNTA
@@ -46,10 +37,8 @@ export function buildAdminNotificationEmail(data) {
       </p>
     </div>
 
-    <!-- Contenido Principal -->
     <div style="padding:32px 36px;">
       
-      <!-- Ficha de Datos del Visitante -->
       <h2 style="font-size:14px; font-family:monospace; font-weight:bold; text-transform:uppercase; letter-spacing:1.5px; color:#9B907B; margin:0 0 16px; border-bottom:1px solid #EFECE6; padding-bottom:8px;">
         [ DATOS DEL CONTACTO ]
       </h2>
@@ -81,7 +70,6 @@ export function buildAdminNotificationEmail(data) {
         </tr>
       </table>
 
-      <!-- Mensaje o Consulta -->
       <h2 style="font-size:14px; font-family:monospace; font-weight:bold; text-transform:uppercase; letter-spacing:1.5px; color:#9B907B; margin:0 0 12px; border-bottom:1px solid #EFECE6; padding-bottom:8px;">
         [ MENSAJE DEL VISITANTE ]
       </h2>
@@ -92,7 +80,6 @@ export function buildAdminNotificationEmail(data) {
         </p>
       </div>
 
-      <!-- Botones de Acción Rápida -->
       <div style="text-align:center; padding:10px 0 16px;">
         <a href="${waLink}" target="_blank" style="display:inline-block; margin:6px 8px; padding:13px 26px; background-color:#059669; color:#FFFFFF; text-decoration:none; border-radius:999px; font-size:13px; font-family:monospace; font-weight:bold; text-transform:uppercase; letter-spacing:1px; box-shadow:0 4px 12px rgba(5,150,105,0.25);">
           💬 Responder por WhatsApp
@@ -104,7 +91,6 @@ export function buildAdminNotificationEmail(data) {
 
     </div>
 
-    <!-- Pie de Correo -->
     <div style="background-color:#EFECE6; padding:22px 36px; text-align:center; font-size:12px; font-family:monospace; color:#706E66; border-top:1px solid #D8D2C6;">
       <p style="margin:0 0 4px; font-weight:bold; color:#1C1E1A;">
         OLIVÍCOLA MOLUÁ • LUNLUNTA, MAIPÚ, MENDOZA
@@ -119,9 +105,6 @@ export function buildAdminNotificationEmail(data) {
 </html>`;
 }
 
-/**
- * Genera la plantilla HTML de bienvenida y confirmación que se envía al visitante.
- */
 export function buildVisitorConfirmationEmail(data) {
   return `<!DOCTYPE html>
 <html lang="es">
@@ -133,7 +116,6 @@ export function buildVisitorConfirmationEmail(data) {
 <body style="margin:0; padding:24px; font-family:'Helvetica Neue', Arial, sans-serif; background-color:#F5F3EF; color:#1C1E1A; line-height:1.6;">
   <div style="max-width:640px; margin:0 auto; background-color:#FFFFFF; border-radius:20px; border:1px solid #D8D2C6; overflow:hidden; box-shadow:0 8px 30px rgba(20,23,18,0.06);">
     
-    <!-- Encabezado Editorial -->
     <div style="background-color:#141712; padding:36px 36px 30px; text-align:center; border-bottom:3px solid #C5A059;">
       <div style="color:#C5A059; font-size:12px; font-family:monospace; font-weight:bold; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px;">
         OLIVÍCOLA MOLUÁ • LUNLUNTA, MENDOZA
@@ -146,7 +128,6 @@ export function buildVisitorConfirmationEmail(data) {
       </p>
     </div>
 
-    <!-- Contenido -->
     <div style="padding:32px 36px;">
       <p style="font-size:16px; color:#1C1E1A; margin-top:0;">
         Hola <strong>${escapeHtml(data.name)}</strong>,
@@ -156,7 +137,6 @@ export function buildVisitorConfirmationEmail(data) {
         Recibimos con mucho agrado tu consulta sobre <strong>«${escapeHtml(data.subject)}»</strong>. Nuestro equipo de finca (Vanina y Pablo) revisará tu mensaje y se pondrá en contacto contigo a la brevedad posible.
       </p>
 
-      <!-- Resumen del mensaje -->
       <div style="background-color:#F8F7F3; border-left:4px solid #C5A059; padding:18px 22px; border-radius:10px; margin:24px 0;">
         <span style="display:block; font-family:monospace; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#9B907B; margin-bottom:6px; font-weight:bold;">
           COPIA DE TU CONSULTA ENVIADA:
@@ -166,7 +146,6 @@ export function buildVisitorConfirmationEmail(data) {
         </p>
       </div>
 
-      <!-- Información sobre Finca y Degustaciones -->
       <div style="background-color:#EFECE6; padding:20px 24px; border-radius:12px; margin-bottom:28px;">
         <h3 style="margin:0 0 8px; font-size:15px; font-family:Georgia, serif; color:#1C1E1A;">
           🌿 Finca & Almazara en Lunlunta
@@ -179,7 +158,6 @@ export function buildVisitorConfirmationEmail(data) {
         </p>
       </div>
 
-      <!-- CTA WhatsApp -->
       <div style="text-align:center; padding:8px 0 16px;">
         <p style="margin:0 0 12px; font-size:13px; color:#706E66;">
           ¿Necesitás coordinar una visita hoy o una respuesta urgente?
@@ -191,7 +169,6 @@ export function buildVisitorConfirmationEmail(data) {
 
     </div>
 
-    <!-- Pie -->
     <div style="background-color:#EFECE6; padding:22px 36px; text-align:center; font-size:12px; font-family:monospace; color:#706E66; border-top:1px solid #D8D2C6;">
       <p style="margin:0 0 4px; font-weight:bold; color:#1C1E1A;">
         OLIVÍCOLA MOLUÁ • DESDE 2009

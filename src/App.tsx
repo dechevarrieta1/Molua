@@ -23,7 +23,6 @@ const AppContent: React.FC = () => {
         {currentRoute === 'turismo' && <TurismoPage />}
         {currentRoute === 'contacto' && <ContactoPage />}
       </main>
-      {/* El footer solo se muestra en la página Home */}
       {currentRoute === 'home' && <Footer />}
     </div>
   );

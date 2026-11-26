@@ -7,7 +7,6 @@ export const FloatingWhatsApp: React.FC = () => {
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-      {/* Interactive Tooltip Callout */}
       {showTooltip && (
         <div className="hidden sm:flex items-center gap-2.5 py-2.5 px-4 rounded-full bg-[#141712] text-[#F8F7F3] border border-[#9B907B]/40 shadow-2xl text-xs sm:text-sm font-mono animate-in fade-in slide-in-from-right duration-300">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -22,7 +21,6 @@ export const FloatingWhatsApp: React.FC = () => {
         </div>
       )}
 
-      {/* Floating Action Button */}
       <a
         href={MOLUA_DATA.brand.whatsappLink}
         target="_blank"

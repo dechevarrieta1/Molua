@@ -149,7 +149,6 @@ export const HomePage: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showAllReviews, setShowAllReviews] = useState(false);
 
-  // Auto-avance suave del carrusel cada 6 segundos
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -171,9 +170,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-[#FEF6E9] text-[#1E201C]">
-      {/* ============================================================== */}
-      {/* HERO BANNER: CARRUSEL PRINCIPAL DE LA FINCA                    */}
-      {/* ============================================================== */}
       <section className="relative w-full overflow-hidden bg-[#2C2A26]">
         <div className="relative w-full aspect-[4/5] sm:aspect-[7/4] max-h-[710px]">
           {HERO_SLIDES.map((slide, idx) => (
@@ -202,7 +198,6 @@ export const HomePage: React.FC = () => {
             </div>
           ))}
 
-          {/* Controles de navegación del carrusel */}
           <button
             onClick={prevSlide}
             className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-white/85 hover:bg-[#3489C2] text-[#1E201C] hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
@@ -218,7 +213,6 @@ export const HomePage: React.FC = () => {
             <ChevronRight className="w-5 sm:w-6 h-5 sm:h-6" />
           </button>
 
-          {/* Indicadores de diapositiva */}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
             {HERO_SLIDES.map((_, idx) => (
               <button
@@ -235,13 +229,9 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Franja divisoria azul institucional de la referencia */}
         <div className="w-full h-3 sm:h-4 bg-[#3489C2]" />
       </section>
 
-      {/* ============================================================== */}
-      {/* SECCIÓN 1: BIENVENIDOS A OLIVÍCOLA MOLUÁ                       */}
-      {/* ============================================================== */}
       <section className="py-12 sm:py-16 border-b border-[#3489C2]/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -258,13 +248,9 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ============================================================== */}
-      {/* SECCIÓN 2: INNOVACIÓN Y SUSTENTABILIDAD                        */}
-      {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#3489C2]/20 bg-[#FAF5EB]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Foto del proceso de extracción en almazara */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FEF6E9] aspect-[4/5] w-full max-w-sm sm:max-w-md">
                 <img
@@ -275,7 +261,6 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Contenido exacto del cliente */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
                 <span className="w-1.5 h-8 bg-[#3489C2] block" />
@@ -303,9 +288,6 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ============================================================== */}
-      {/* SECCIÓN 4: RESEÑAS REALES DE GOOGLE MAPS + CAMINOS Y SABORES   */}
-      {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#3489C2]/20 bg-[#FEF6E9]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#3489C2]/20 pb-5">
@@ -319,7 +301,6 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Reseñas 100% reales de visitantes de Google Maps */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {displayedReviews.map((rev, idx) => (
               <div
@@ -357,7 +338,6 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          {/* Controles para ver más reseñas y enlace a Google Maps */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button
               onClick={() => setShowAllReviews(!showAllReviews)}
@@ -388,13 +368,9 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ============================================================== */}
-      {/* SECCIÓN 5: ACEITE DE OLIVA VIRGEN EXTRA Y SABORIZADOS          */}
-      {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#3489C2]/20 bg-[#FAF5EB]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Foto representativa en su encuadre natural sin zoom */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-md border border-[#E8DEC8] bg-[#FEF6E9] aspect-[4/3]">
                 <img
@@ -405,7 +381,6 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Textos y contenido */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
                 <span className="w-1.5 h-7 bg-[#3489C2] block" />
@@ -460,13 +435,9 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ============================================================== */}
-      {/* SECCIÓN 6: TURISMO                                            */}
-      {/* ============================================================== */}
       <section className="py-16 sm:py-24 border-b border-[#3489C2]/20 bg-[#FEF6E9]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Contenido de Turismo */}
             <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
               <div className="flex items-center gap-3">
                 <span className="w-1.5 h-7 bg-[#3489C2] block" />
@@ -501,7 +472,6 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Mural de azulejos de la cosecha */}
             <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center">
               <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-md border border-[#E8DEC8] bg-[#FAF5EB] p-2">
                 <img
@@ -515,9 +485,6 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ============================================================== */}
-      {/* SECCIÓN 7: ENCUÉNTRANOS EN (Mapa + Instagram + Datos)          */}
-      {/* ============================================================== */}
       <section className="pt-16 sm:pt-24 pb-10 bg-[#FAF5EB]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div>
@@ -528,7 +495,6 @@ export const HomePage: React.FC = () => {
               </h3>
             </div>
 
-            {/* Mapa interactivo */}
             <div className="rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md min-h-[440px] sm:min-h-[500px] relative bg-white">
               <iframe
                 title="Ubicación Olivícola Moluá en Lunlunta"
@@ -544,7 +510,6 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Tira de fotos de Instagram */}
           <div>
             <div className="flex items-center justify-between mb-4">
               <h4 className="text-xs uppercase tracking-wider font-semibold text-[#1E201C] font-mono">

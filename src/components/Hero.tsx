@@ -8,7 +8,6 @@ export const Hero: React.FC = () => {
 
   return (
     <section id="inicio" className="relative pt-36 sm:pt-48 pb-28 md:pb-40 overflow-hidden paper-grain">
-      {/* Background Subtle Watermark */}
       <div className="absolute right-0 top-1/3 -translate-y-1/2 w-[500px] h-[500px] md:w-[700px] md:h-[700px] pointer-events-none opacity-[0.035] dark:opacity-[0.05] select-none transition-opacity duration-500">
         <img
           src={theme === 'dark' ? '/brand/molua-logo-white.png' : '/brand/molua-logo-color.png'}
@@ -18,7 +17,6 @@ export const Hero: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-        {/* Top Tag & Pretitle */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -34,7 +32,6 @@ export const Hero: React.FC = () => {
           </span>
         </motion.div>
 
-        {/* Monumental Headline */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -86,14 +83,12 @@ export const Hero: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Minimalist Editorial Photography Spread (001, 002, 003) */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 mb-20"
         >
-          {/* Main Panorama: Photo 001 */}
           <div className="md:col-span-7 group relative overflow-hidden rounded-2xl border border-[#9B907B]/25 dark:border-[#9B907B]/35 min-h-[420px] md:min-h-[540px] shadow-sm">
             <img
               src="/images/finca/finca-patio-olivo.webp"
@@ -111,7 +106,6 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Centenary Olive Tree: Photo 002 & Fruit: Photo 003 */}
           <div className="md:col-span-5 flex flex-col gap-6">
             <div className="group relative overflow-hidden rounded-2xl border border-[#9B907B]/25 dark:border-[#9B907B]/35 min-h-[250px] shadow-sm flex-1">
               <img
@@ -149,7 +143,6 @@ export const Hero: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Monumental Technical Strip */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

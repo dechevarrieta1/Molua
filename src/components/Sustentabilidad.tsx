@@ -6,7 +6,6 @@ export const Sustentabilidad: React.FC = () => {
   return (
     <section id="sustentabilidad" className="py-24 md:py-36 bg-[#EFECE6]/40 dark:bg-[#141712]/50 border-y border-[#9B907B]/20 dark:border-[#9B907B]/30 relative transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,9 +26,7 @@ export const Sustentabilidad: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Process Showcase: Photo 004 & Large Editorial Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-28">
-          {/* Centrifugal Plant Photo 004 */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -53,7 +50,6 @@ export const Sustentabilidad: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Pillars List (Generous, readable, uncrowded) */}
           <div className="lg:col-span-5 flex flex-col gap-8">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -111,7 +107,6 @@ export const Sustentabilidad: React.FC = () => {
           </div>
         </div>
 
-        {/* Google Reviews Block (Grand Scale, High Legibility) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

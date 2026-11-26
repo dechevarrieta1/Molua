@@ -8,7 +8,6 @@ import {
   X,
   ArrowRight,
   ArrowUp,
-  Sparkles,
 } from "lucide-react";
 import { FooterContactBlock } from "../components/Footer";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
@@ -163,7 +162,6 @@ const SABORIZADOS_PRODUCTS: Product[] = [
 ];
 
 export const ProductosPage: React.FC = () => {
-  // Estado para la categoría abierta: 'aove' | 'saborizados' | null
   const [activeCategory, setActiveCategory] = useState<
     "aove" | "saborizados" | null
   >(null);
@@ -214,7 +212,6 @@ export const ProductosPage: React.FC = () => {
   return (
     <div className="bg-[#FEF6E9] text-[#1E201C] py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Encabezado con estilo de referencia */}
         <div
           ref={topCategoriesRef}
           className="scroll-mt-24 border-b border-[#3489C2]/20 pb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
@@ -226,7 +223,6 @@ export const ProductosPage: React.FC = () => {
             </h1>
           </div>
 
-          {/* Indicador guía para orientar al usuario */}
           {activeCategory !== null && (
             <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF5EB] border border-[#3489C2]/30 text-xs text-[#1E201C] shadow-2xs self-start sm:self-auto">
               <button
@@ -239,11 +235,7 @@ export const ProductosPage: React.FC = () => {
           )}
         </div>
 
-        {/* ============================================================== */}
-        {/* LOS DOS BOTONES / CUADROS PRINCIPALES                         */}
-        {/* ============================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Cuadro 1: Aceite de Oliva virgen extra */}
           <div
             onClick={() => handleSelectCategory("aove")}
             role="button"
@@ -303,7 +295,6 @@ export const ProductosPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Cuadro 2: Saborizados */}
           <div
             onClick={() => handleSelectCategory("saborizados")}
             role="button"
@@ -366,10 +357,8 @@ export const ProductosPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Ancla de desplazamiento automático para que el usuario nunca se pierda */}
         {activeCategory !== null && (
           <div ref={catalogSectionRef} className="scroll-mt-24">
-            {/* Barra de navegación rápida entre categorías cuando hay una abierta */}
             <div className="sticky top-20 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-[#FEF6E9]/95 backdrop-blur-md border-y border-[#3489C2]/25 mb-8 flex flex-wrap items-center justify-between gap-3 shadow-xs">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#5F6450] hidden sm:inline mr-1">
@@ -405,9 +394,6 @@ export const ProductosPage: React.FC = () => {
               </button>
             </div>
 
-          {/* ============================================================== */}
-          {/* DESPLEGABLE: ACEITE DE OLIVA VIRGEN EXTRA                     */}
-          {/* ============================================================== */}
           {activeCategory === "aove" && (
             <section className="pt-2 pb-12 space-y-10 animate-fadeIn">
               <div className="flex items-center justify-between">
@@ -491,7 +477,6 @@ export const ProductosPage: React.FC = () => {
                 ))}
               </div>
 
-              {/* Tarjeta guía al final de Virgen Extra para pasar directo a Saborizados */}
               <div className="mt-10 p-6 sm:p-8 rounded-lg bg-[#FAF5EB] border border-[#3489C2]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
                 <div>
                   <span className="text-xs font-mono uppercase tracking-widest text-[#3489C2] font-semibold block mb-1">
@@ -516,9 +501,6 @@ export const ProductosPage: React.FC = () => {
             </section>
           )}
 
-          {/* ============================================================== */}
-          {/* DESPLEGABLE: SABORIZADOS                                      */}
-          {/* ============================================================== */}
           {activeCategory === "saborizados" && (
             <section className="pt-2 pb-12 space-y-10 animate-fadeIn">
               <div className="flex items-center justify-between">
@@ -595,7 +577,6 @@ export const ProductosPage: React.FC = () => {
                 ))}
               </div>
 
-              {/* Tarjeta guía al final de Saborizados para pasar directo a Virgen Extra */}
               <div className="mt-10 p-6 sm:p-8 rounded-lg bg-[#FAF5EB] border border-[#3489C2]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
                 <div>
                   <span className="text-xs font-mono uppercase tracking-widest text-[#3489C2] font-semibold block mb-1">
@@ -622,15 +603,9 @@ export const ProductosPage: React.FC = () => {
           </div>
         )}
 
-        {/* ============================================================== */}
-        {/* BLOQUE DE CONTACTO AL PIE                                      */}
-        {/* ============================================================== */}
         <FooterContactBlock />
       </div>
 
-      {/* ============================================================== */}
-      {/* MODAL DE NOTAS DE CATA / FICHA TÉCNICA                        */}
-      {/* ============================================================== */}
       {selectedProductModal && (
         <div
           onClick={() => setSelectedProductModal(null)}
@@ -667,7 +642,6 @@ export const ProductosPage: React.FC = () => {
               </h3>
             </div>
 
-            {/* Notas de Cata */}
             <div className="space-y-4 pt-4 border-t border-[#E8DEC8]">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1E201C] font-mono">
                 NOTAS DE CATA

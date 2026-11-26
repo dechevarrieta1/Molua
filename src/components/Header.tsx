@@ -23,7 +23,6 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-50 bg-[#3489C2] border-b border-[#2B73A4] shadow-sm transition-all">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          {/* Logo a la izquierda en blanco fiel al diseño de referencia */}
           <button
             onClick={() => handleNavClick('home')}
             className="flex items-center focus:outline-none cursor-pointer group"
@@ -36,7 +35,6 @@ export const Header: React.FC = () => {
             />
           </button>
 
-          {/* Menú de navegación desktop con separadores de barra vertical | exactos */}
           <nav className="hidden md:flex items-center">
             {navItems.map((item, index) => {
               const isActive = currentRoute === item.route;
@@ -65,7 +63,6 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          {/* Botón WhatsApp a la derecha */}
           <div className="hidden sm:flex items-center">
             <a
               href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
@@ -78,7 +75,6 @@ export const Header: React.FC = () => {
             </a>
           </div>
 
-          {/* Botón menú mobile */}
           <div className="flex md:hidden items-center gap-2">
             <a
               href="https://wa.me/5492616811168?text=Hola%20Molu%C3%A1.%20Me%20gustar%C3%ADa%20comunicarme%20con%20ustedes."
@@ -100,7 +96,6 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Menú desplegable Mobile */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#276F9F] border-b border-[#1E5C85] px-4 pt-3 pb-6 space-y-1 animate-fadeIn text-white">
           {navItems.map((item) => {

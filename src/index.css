@@ -83,7 +83,6 @@
   }
 }
 
-/* Analog paper texture overlay for light & dark */
 .paper-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
 }
@@ -92,7 +91,6 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02' fill='%23ffffff'/%3E%3C/svg%3E");
 }
 
-/* Subtle Golden Sheen on Hover / Active */
 .gold-sheen {
   position: relative;
   overflow: hidden;
@@ -118,7 +116,6 @@
   transform: rotate(30deg) translateY(100%);
 }
 
-/* Clean hairlines and minimal borders */
 .hairline-b {
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -131,7 +128,6 @@
   border: 1px solid var(--border-subtle);
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }

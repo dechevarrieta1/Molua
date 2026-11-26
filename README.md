@@ -1,34 +1,47 @@
-# React + TypeScript + Vite
+# Olivícola Moluá — Sitio Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web institucional desarrollada con React, TypeScript, Vite y Tailwind CSS, acompañada por un endpoint PHP sin dependencias para el envío de consultas desde un hosting tradicional.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20+ y `pnpm`
+- Hosting web con Apache (`mod_rewrite`) y PHP 8+ para producción
 
-## React Compiler
+## Desarrollo local
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install
+cp .env.example .env
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-# Molua
-# Molua
+## Compilación y despliegue en hosting
+
+1. Si se utiliza Cloudflare Turnstile, definir `VITE_TURNSTILE_SITE_KEY` en `.env` antes de compilar.
+2. Generar el build de producción:
+
+```bash
+pnpm run build
+```
+
+3. Subir el contenido completo de la carpeta `dist/` a la raíz pública del hosting (`public_html/` o `httpdocs/`), verificando que también se suba el archivo oculto `.htaccess`.
+4. En el servidor, dentro de `api/`, copiar `config.example.php` a `config.php` y completar los datos SMTP:
+
+```php
+'smtp_host' => 'smtp.example.com',
+'smtp_port' => 465,
+'smtp_secure' => 'ssl',
+'smtp_user' => 'correo@example.com',
+'smtp_pass' => '',
+'notification_email' => 'correo@example.com',
+```
+
+Si el proveedor de hosting bloquea conexiones SMTP salientes (puertos `465`/`587`), cambiar `'transport' => 'mail'` en `api/config.php` para despachar mediante `mail()` nativo de PHP o usar el servidor SMTP local del hosting.
+
+## Verificación
+
+```bash
+pnpm run typecheck
+pnpm run lint
+pnpm run build
+```

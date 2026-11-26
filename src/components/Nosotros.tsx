@@ -7,7 +7,6 @@ export const Nosotros: React.FC = () => {
     <section id="nosotros" className="py-24 md:py-36 relative paper-grain transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-          {/* Photo 006 & Visual Composition */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -32,7 +31,6 @@ export const Nosotros: React.FC = () => {
               </div>
             </div>
 
-            {/* Overlapping Badge: Since 2009 */}
             <div className="absolute -bottom-8 -right-4 sm:-bottom-10 sm:right-8 z-20 bg-[#141712] dark:bg-[#1C2018] text-[#F8F7F3] p-7 sm:p-8 rounded-2xl border border-[#9B907B]/40 dark:border-[#9B907B]/50 shadow-2xl max-w-[280px]">
               <span className="text-4xl sm:text-5xl font-serif font-bold text-[#C5A059] block">
                 {MOLUA_DATA.brand.since}
@@ -43,7 +41,6 @@ export const Nosotros: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Editorial Content */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -77,7 +74,6 @@ export const Nosotros: React.FC = () => {
               {MOLUA_DATA.nosotros.bodyP2}
             </p>
 
-            {/* Founders Personal Welcome Quote */}
             <div className="p-8 rounded-2xl bg-[#EFECE6]/90 dark:bg-[#1C2018]/90 border-l-4 border-[#9B907B] dark:border-[#C5A059] border-y border-r border-[#9B907B]/20 dark:border-[#9B907B]/30 mb-10 shadow-sm">
               <p className="text-xl sm:text-2xl font-serif italic text-[#1C1E1A] dark:text-[#F8F7F3] mb-4 leading-snug">
                 {MOLUA_DATA.nosotros.quote}
@@ -97,7 +93,6 @@ export const Nosotros: React.FC = () => {
               </div>
             </div>
 
-            {/* Values Grid */}
             <div className="grid grid-cols-2 gap-6">
               <div className="flex items-start gap-4">
                 <ShieldCheck className="w-6 h-6 text-[#9B907B] dark:text-[#C5A059] shrink-0 mt-1" />

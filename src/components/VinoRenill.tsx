@@ -6,12 +6,10 @@ export const VinoRenill: React.FC = () => {
 
   return (
     <section id="renill" className="py-24 md:py-40 bg-[#121410] text-[#F8F7F3] relative overflow-hidden">
-      {/* Ambient background glow */}
       <div className="absolute left-1/4 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#9B907B]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-          {/* Left Column: Wine Bottle Presentation (Monumental Centerpiece) */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative group max-w-md w-full rounded-3xl overflow-hidden border border-[#9B907B]/30 shadow-2xl bg-gradient-to-b from-white/5 to-white/0 p-6 sm:p-8 flex items-center justify-center min-h-[480px]">
               <img
@@ -26,7 +24,6 @@ export const VinoRenill: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Editorial Storytelling & Manifesto */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-xs sm:text-sm font-mono tracking-widest text-[#C5A059] uppercase font-bold">
@@ -46,7 +43,6 @@ export const VinoRenill: React.FC = () => {
               <span className="text-[#C5A059]">{renill.specs}</span>
             </div>
 
-            {/* Manifesto Quote */}
             <div className="p-8 sm:p-10 rounded-2xl bg-white/5 border-l-4 border-[#C5A059] border-y border-r border-white/10 mb-10">
               <h3 className="text-2xl sm:text-3xl font-serif italic text-white mb-5 leading-snug">
                 «{renill.manifestoTitle}»
@@ -56,7 +52,6 @@ export const VinoRenill: React.FC = () => {
               </p>
             </div>
 
-            {/* Legal INV and Inquiry */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-white/10">
               <div className="flex items-center gap-3 text-xs sm:text-sm font-mono text-[#9B907B] max-w-sm">
                 <Info className="w-5 h-5 shrink-0 text-[#C5A059]" />

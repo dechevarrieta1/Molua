@@ -1,12 +1,5 @@
-/**
- * Verificación server-side de tokens de Cloudflare Turnstile.
- */
-
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
-/**
- * Valida un token de Turnstile contra la API siteverify de Cloudflare.
- */
 export async function verifyTurnstileToken({ secretKey, token, remoteIp }) {
   const cleanSecret = typeof secretKey === 'string' ? secretKey.trim() : '';
   if (!cleanSecret) {

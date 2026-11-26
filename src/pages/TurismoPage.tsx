@@ -17,7 +17,6 @@ export const TurismoPage: React.FC = () => {
   return (
     <div className="bg-[#FEF6E9] text-[#1E201C] min-h-screen py-12 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Encabezado con estilo de referencia */}
         <div className="border-b border-[#3489C2]/20 pb-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
@@ -27,9 +26,6 @@ export const TurismoPage: React.FC = () => {
           </div>
         </div>
 
-        {/* ============================================================== */}
-        {/* GALERÍA DE FOTOS (Fotos 014, 015, 016, 017, 018, 019)         */}
-        {/* ============================================================== */}
         <div className="max-w-5xl mx-auto space-y-4 w-full">
           <div className="w-full mx-auto relative rounded-xl overflow-hidden border border-[#E8DEC8] bg-[#FAF5EB] aspect-square sm:aspect-[4/3] max-h-[780px] shadow-sm">
             <img
@@ -57,7 +53,6 @@ export const TurismoPage: React.FC = () => {
             [ {activePhoto + 1} / {TOURISM_GALLERY.length} ] {TOURISM_GALLERY[activePhoto].title}
           </div>
 
-          {/* Miniaturas de la galería */}
           <div className="grid grid-cols-6 gap-2 sm:gap-3 w-full mx-auto">
             {TOURISM_GALLERY.map((item, idx) => (
               <button
@@ -73,20 +68,13 @@ export const TurismoPage: React.FC = () => {
           </div>
         </div>
 
-        {/* ============================================================== */}
-        {/* TEXTO DESCRIPTIVO EXACTO                                      */}
-        {/* ============================================================== */}
         <div className="max-w-4xl space-y-6 text-base sm:text-lg text-[#3A3832] font-light leading-relaxed">
           <p>
             En Moluá podrán introducirse en el mundo del cultivo del olivo, conocer el proceso de extracción hasta el embotellado y finalmente mediante una cata dirigida conocer las cualidades del aceite de oliva, sus variedades, sus usos, sus maridajes y reconocimiento del buen aceite.
           </p>
         </div>
 
-        {/* ============================================================== */}
-        {/* LAS 2 MODALIDADES DE VISITA EXACTAS                          */}
-        {/* ============================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-          {/* Modalidad 1 */}
           <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <div className="w-10 h-10 rounded-full bg-[#3489C2]/15 text-[#3489C2] flex items-center justify-center">
@@ -108,7 +96,6 @@ export const TurismoPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Modalidad 2 */}
           <div className="bg-[#FAF5EB] p-6 sm:p-8 rounded-lg border border-[#E8DEC8] shadow-sm flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <div className="w-10 h-10 rounded-full bg-[#3489C2]/15 text-[#3489C2] flex items-center justify-center">
@@ -131,9 +118,6 @@ export const TurismoPage: React.FC = () => {
           </div>
         </div>
 
-        {/* ============================================================== */}
-        {/* LOS ESPERAMOS EN (Mapa + Reseñas + Formulario)                */}
-        {/* ============================================================== */}
         <div className="pt-12 border-t border-[#3489C2]/20 space-y-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
@@ -147,7 +131,6 @@ export const TurismoPage: React.FC = () => {
             </h3>
           </div>
 
-          {/* Mapa con reseñas */}
           <div className="rounded-lg overflow-hidden border border-[#E8E4DC] shadow-xs bg-white">
           <iframe
               title="Ubicación Olivícola Moluá en Lunlunta"
@@ -162,7 +145,6 @@ export const TurismoPage: React.FC = () => {
             />
           </div>
 
-          {/* Bloque de contacto al pie (Igual que en Nosotros) */}
           <FooterContactBlock />
         </div>
       </div>

@@ -72,3 +72,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+
+# Local scratch and generated indexes
+scratch/
+graphify-out/

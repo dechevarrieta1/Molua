@@ -23,7 +23,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
         className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#181C15] rounded-3xl border border-[#9B907B]/40 dark:border-[#9B907B]/50 shadow-2xl transition-colors duration-300"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute top-6 right-6 z-20 p-3 rounded-full bg-[#EFECE6] dark:bg-[#252A20] text-[#1C1E1A] dark:text-[#F8F7F3] hover:bg-[#9B907B] dark:hover:bg-[#C5A059] hover:text-white dark:hover:text-[#121410] transition-colors cursor-pointer shadow-md"
@@ -33,7 +32,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 p-8 sm:p-14">
-          {/* Left Column: Product Bottle Image */}
           <div className="md:col-span-5 flex flex-col items-center justify-center p-8 rounded-2xl bg-white border border-[#9B907B]/25 dark:border-[#9B907B]/35 relative">
             {product.hasIGMendoza && (
               <div className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141712] dark:bg-[#252A20] text-[#C5A059] text-xs font-mono tracking-wider font-semibold border dark:border-[#9B907B]/30">
@@ -53,10 +51,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
             </div>
           </div>
 
-          {/* Right Column: Tasting Notes & Technical Specifications */}
           <div className="md:col-span-7 flex flex-col justify-between">
             <div>
-              {/* Category & Badge */}
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-xs sm:text-sm font-mono tracking-widest text-[#9B907B] dark:text-[#C5A059] uppercase font-bold">
                   {product.categoryLabel}
@@ -67,17 +63,14 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
                 </span>
               </div>
 
-              {/* Title */}
               <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#1C1E1A] dark:text-[#F8F7F3] mb-4">
                 {product.name}
               </h3>
 
-              {/* Full Description */}
               <p className="text-base sm:text-lg text-[#595751] dark:text-[#CBC7BE] leading-relaxed mb-8 font-light">
                 {product.fullDesc}
               </p>
 
-              {/* Sensory Tasting Notes Cards */}
               <div className="space-y-4 mb-8">
                 <div className="p-4 rounded-xl bg-[#EFECE6]/80 dark:bg-[#252A20]/80 border border-[#9B907B]/20 dark:border-[#9B907B]/30">
                   <div className="flex items-center gap-2 text-xs sm:text-sm font-mono font-bold text-[#1C1E1A] dark:text-[#F8F7F3] uppercase mb-1.5">
@@ -113,7 +106,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
               </div>
             </div>
 
-            {/* Actions: Download PDF & WhatsApp Inquiry */}
             <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-[#9B907B]/20 dark:border-[#9B907B]/30">
               {product.pdfDoc && (
                 <a

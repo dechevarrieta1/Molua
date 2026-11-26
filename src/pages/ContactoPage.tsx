@@ -7,7 +7,6 @@ export const ContactoPage: React.FC = () => {
   return (
     <div className="bg-[#FEF6E9] text-[#1E201C] min-h-screen py-12 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Encabezado con estilo de referencia */}
         <div className="border-b border-[#3489C2]/20 pb-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-10 sm:h-12 bg-[#3489C2] block" />
@@ -20,7 +19,6 @@ export const ContactoPage: React.FC = () => {
           </span>
         </div>
 
-        {/* Mapa con reseñas */}
         <div className="rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-white">
           <iframe
               title="Ubicación Olivícola Moluá en Lunlunta"
@@ -35,7 +33,6 @@ export const ContactoPage: React.FC = () => {
             />
         </div>
 
-        {/* Datos de contacto y Formulario */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
           <div className="lg:col-span-5 space-y-6">
             <div>
@@ -97,7 +94,6 @@ export const ContactoPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Bloque de contacto al pie unificado */}
         <FooterContactBlock />
       </div>
     </div>

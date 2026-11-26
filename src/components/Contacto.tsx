@@ -59,7 +59,6 @@ export const Contacto: React.FC = () => {
     <section id="contacto" className="py-24 md:py-36 relative bg-[#F8F7F3] dark:bg-[#121410] paper-grain transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-          {/* Left Column: Direct Contact Information */}
           <div className="lg:col-span-5">
             <span className="text-xs sm:text-sm font-mono tracking-widest text-[#9B907B] dark:text-[#C5A059] uppercase block mb-3 font-semibold">
               [ CONTACTO & RESERVAS ]
@@ -133,7 +132,6 @@ export const Contacto: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Interactive Form */}
           <div className="lg:col-span-7">
             <div className="p-10 sm:p-14 rounded-3xl bg-[#EFECE6] dark:bg-[#1C2018] border border-[#9B907B]/30 dark:border-[#9B907B]/40 shadow-lg">
               {status === 'success' ? (

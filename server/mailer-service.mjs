@@ -1,9 +1,3 @@
-/**
- * Microservicio Seguro de Envío de Correos - Olivícola Moluá
- * Usa Nodemailer con SMTP de Gmail (Google), diseñado para correr detrás de Nginx con PM2.
- * Ejecutar con: node server/mailer-service.mjs (o pm2 start ecosystem.config.cjs --env production)
- */
-
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
@@ -356,7 +350,6 @@ const server = http.createServer(async (req, res) => {
         socketTimeout: 15000,
       });
 
-      // 1. Notificación a administración
       await transporter.sendMail({
         from: `"Olivícola Moluá Web" <${SMTP_USER}>`,
         to: NOTIFICATION_EMAIL,
@@ -365,7 +358,6 @@ const server = http.createServer(async (req, res) => {
         html: adminHtml,
       });
 
-      // 2. Confirmación al visitante
       await transporter.sendMail({
         from: `"Olivícola Moluá" <${SMTP_USER}>`,
         to: data.email,

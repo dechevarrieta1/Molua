@@ -16,10 +16,6 @@ export interface ContactResponse {
   simulated?: boolean;
 }
 
-/**
- * Envía la consulta del formulario a través de la API de correo.
- * Soporta endpoints limpios (/api/send-email) y directos (/api/send-email.php) para máxima compatibilidad en Plesk.
- */
 export async function sendContactInquiry(payload: ContactPayload): Promise<ContactResponse> {
   const endpoints = ['/api/send-email', '/api/send-email.php'];
 
@@ -47,7 +43,6 @@ export async function sendContactInquiry(payload: ContactPayload): Promise<Conta
         }
       }
 
-      // Si el servidor devolvió 404 (ej. en desarrollo o ruta no encontrada), probar el siguiente endpoint
       if (response.status === 404) {
         continue;
       }

@@ -18,7 +18,6 @@ export const ProductsCatalog: React.FC = () => {
   return (
     <section id="productos" className="py-24 md:py-36 bg-[#EFECE6]/30 dark:bg-[#141712]/50 relative paper-grain transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -37,9 +36,7 @@ export const ProductsCatalog: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Category Header Banners (Photos 007 & 008 as specified in doc) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {/* Box 1: Aceite de Oliva Virgen Extra (Foto 007) */}
           <div
             onClick={() => setFilter('aove')}
             className={`group relative overflow-hidden rounded-3xl border cursor-pointer transition-all duration-300 min-h-[260px] flex items-end p-8 ${
@@ -70,7 +67,6 @@ export const ProductsCatalog: React.FC = () => {
             </div>
           </div>
 
-          {/* Box 2: Saborizados (Foto 008) */}
           <div
             onClick={() => setFilter('saborizado')}
             className={`group relative overflow-hidden rounded-3xl border cursor-pointer transition-all duration-300 min-h-[260px] flex items-end p-8 ${
@@ -102,9 +98,7 @@ export const ProductsCatalog: React.FC = () => {
           </div>
         </div>
 
-        {/* View Mode & Filter Controls (High-contrast, Minimalist) */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-14 pb-6 border-b border-[#9B907B]/20 dark:border-[#9B907B]/30">
-          {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => setFilter('all')}
@@ -138,7 +132,6 @@ export const ProductsCatalog: React.FC = () => {
             </button>
           </div>
 
-          {/* Dual-Mode View Switcher */}
           <div className="flex items-center gap-2 p-1.5 rounded-full bg-[#EFECE6] dark:bg-[#1C2018] border border-[#9B907B]/30 dark:border-[#9B907B]/40">
             <button
               onClick={() => setViewMode('grid')}
@@ -165,7 +158,6 @@ export const ProductsCatalog: React.FC = () => {
           </div>
         </div>
 
-        {/* View Mode 1: Grilla Monumental */}
         <AnimatePresence mode="wait">
           {viewMode === 'grid' ? (
             <motion.div
@@ -182,7 +174,6 @@ export const ProductsCatalog: React.FC = () => {
                   className="group flex flex-col justify-between rounded-3xl bg-[#F8F7F3] dark:bg-[#1C2018] border border-[#9B907B]/20 dark:border-[#9B907B]/35 p-8 shadow-sm hover:shadow-2xl transition-all duration-500 hover:border-[#9B907B]/60 dark:hover:border-[#C5A059]/60"
                 >
                   <div>
-                    {/* Top Badges */}
                     <div className="flex items-center justify-between mb-6">
                       <span className="text-xs font-mono tracking-wider px-3.5 py-1.5 rounded-full bg-[#9B907B]/15 dark:bg-[#9B907B]/25 text-[#9B907B] dark:text-[#C5A059] uppercase font-bold">
                         {product.badge}
@@ -195,7 +186,6 @@ export const ProductsCatalog: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Product Bottle Visual (Big, High-Res, Monumental) */}
                     <div
                       onClick={() => setSelectedProduct(product)}
                       className="cursor-pointer relative h-[380px] sm:h-[440px] w-full flex items-center justify-center py-6 bg-white rounded-2xl mb-8 overflow-hidden"
@@ -213,7 +203,6 @@ export const ProductsCatalog: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Content (Legible, Large, Beautiful) */}
                     <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1C1E1A] dark:text-[#F8F7F3] mb-3 group-hover:text-[#9B907B] dark:group-hover:text-[#C5A059] transition-colors leading-tight">
                       {product.name}
                     </h3>
@@ -221,14 +210,12 @@ export const ProductsCatalog: React.FC = () => {
                       {product.shortDesc}
                     </p>
 
-                    {/* Presentation metadata */}
                     <div className="py-3 px-4 rounded-xl bg-[#EFECE6]/70 dark:bg-[#252A20]/70 border border-[#9B907B]/20 dark:border-[#9B907B]/30 mb-8 text-xs sm:text-sm font-mono text-[#1C1E1A] dark:text-[#F8F7F3]">
                       <span className="text-[#706E66] dark:text-[#A6A298] block mb-0.5 uppercase tracking-wider font-semibold">Formato:</span>
                       <span className="font-bold">{product.presentation}</span>
                     </div>
                   </div>
 
-                  {/* Bottom Actions */}
                   <div className="space-y-3 border-t border-[#9B907B]/20 dark:border-[#9B907B]/30 pt-6">
                     <button
                       onClick={() => setSelectedProduct(product)}
@@ -266,7 +253,6 @@ export const ProductsCatalog: React.FC = () => {
               ))}
             </motion.div>
           ) : (
-            /* View Mode 2: Modo Índice Editorial Suizo (Inspired by Porto Rocha & Blond) */
             <motion.div
               key="index"
               initial={{ opacity: 0, y: 15 }}
@@ -335,7 +321,6 @@ export const ProductsCatalog: React.FC = () => {
         </AnimatePresence>
       </div>
 
-      {/* Tasting Modal Drawer */}
       <ProductModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}

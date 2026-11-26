@@ -1,14 +1,9 @@
 import { useEffect } from 'react';
 
-/**
- * Custom hook to lock body scroll when a modal, lightbox or drawer is active.
- * Prevents background scroll while avoiding horizontal layout shifts by compensating for scrollbar width.
- */
 export const useLockBodyScroll = (isLocked: boolean, onEscape?: () => void) => {
   useEffect(() => {
     if (!isLocked) return;
 
-    // Calculate scrollbar width to prevent layout shift
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     const originalOverflow = document.body.style.overflow;
     const originalPaddingRight = document.body.style.paddingRight;

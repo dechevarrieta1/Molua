@@ -132,7 +132,6 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
         try {
           window.turnstile.remove(widgetIdRef.current);
         } catch {
-          // Ignorar errores al desmontar si el DOM ya fue removido
         }
         widgetIdRef.current = null;
       }
@@ -144,7 +143,6 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
       try {
         window.turnstile.reset(widgetIdRef.current);
       } catch {
-        // Ignorar si el widget aún no está montado
       }
     }
   }, [resetKey]);

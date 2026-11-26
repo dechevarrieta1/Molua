@@ -18,7 +18,6 @@ function getRouteFromPath(pathname: string): Route {
   if (clean.includes('turismo') || clean.includes('visitas')) return 'turismo';
   if (clean.includes('contacto')) return 'contacto';
   
-  // Also check hash fallback (#/nosotros or #nosotros)
   const hash = window.location.hash.toLowerCase().replace(/^#\/?/, '');
   if (hash === 'nosotros') return 'nosotros';
   if (hash === 'productos') return 'productos';

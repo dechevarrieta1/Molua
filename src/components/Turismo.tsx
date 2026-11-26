@@ -12,7 +12,6 @@ export const Turismo: React.FC = () => {
   return (
     <section id="turismo" className="py-24 md:py-36 relative paper-grain transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +30,6 @@ export const Turismo: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Tourism Experience Cards (Individuales y Familiares) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-24">
           {MOLUA_DATA.turismo.experiences.map((exp, idx) => (
             <motion.div
@@ -85,7 +83,6 @@ export const Turismo: React.FC = () => {
           ))}
         </div>
 
-        {/* Photographic Gallery: Photos 014 to 019 */}
         <div>
           <div className="flex items-center justify-between mb-10">
             <div>
@@ -125,7 +122,6 @@ export const Turismo: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
       {activePhoto && (
         <div
           className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
