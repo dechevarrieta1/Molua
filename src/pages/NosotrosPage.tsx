@@ -32,10 +32,10 @@ export const NosotrosPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-xl rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FAF5EB]">
+            <div className="w-full max-w-md rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FAF5EB]">
               <img
                 src="/images/finca/nosotros-familia-molua.webp"
-                alt="Vanina, Pablo y familia en la almazara de Olivícola Moluá en Lunlunta, Maipú"
+                alt="Vanina, Pablo y familia bajo el olivo en Olivícola Moluá en Lunlunta, Maipú"
                 className="w-full h-auto object-contain block"
               />
             </div>

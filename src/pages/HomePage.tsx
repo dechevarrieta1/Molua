@@ -12,6 +12,11 @@ import { useNavigation } from "../context/NavigationContext";
 
 const HERO_SLIDES = [
   {
+    imageDesktop: "/images/finca/carousel/fachada-molua-desktop.webp",
+    imageMobile: "/images/finca/carousel/fachada-molua-mobile.webp",
+    alt: "Fachada de Olivícola Moluá en Lunlunta, Maipú",
+  },
+  {
     imageDesktop: "/images/finca/carousel/cartel-molua-almazara-desktop.webp",
     imageMobile: "/images/finca/carousel/cartel-molua-almazara-mobile.webp",
     alt: "Almazara Moluá en Lunlunta, Maipú",
@@ -255,7 +260,7 @@ export const HomePage: React.FC = () => {
               <div className="rounded-2xl overflow-hidden border border-[#E8DEC8] shadow-md bg-[#FEF6E9] aspect-[4/5] w-full max-w-sm sm:max-w-md">
                 <img
                   src="/images/finca/innovacion-sustentabilidad.webp"
-                  alt="Extracción de aceite de oliva mediante un proceso moderno y sustentable en Olivícola Moluá"
+                  alt="Tanques de acero inoxidable y línea moderna de extracción y envasado en Olivícola Moluá"
                   className="w-full h-full object-cover object-center"
                 />
               </div>

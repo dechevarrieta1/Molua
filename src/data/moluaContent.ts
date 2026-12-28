@@ -97,8 +97,8 @@ export const MOLUA_DATA = {
       shortDesc: 'Blend armonioso de Nevadillo, Frantoio y Arauco. Distinguido con el prestigioso sello de Indicación Geográfica Mendoza.',
       fullDesc: 'Cada año realizamos un corte especial de nuestros aceites varietales Nevadillo, Frantoio y Arauco logrando un blend que combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas. Este blend posee el sello distintivo de calidad de la Indicación Geográfica Mendoza.',
       presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o 12 x 500ml)',
-      image: '/images/products/Aceite corte unico.png',
-      imageHD: '/images/products/Aceite corte unico.png',
+      image: '/images/products/aceite-corte-unico.webp',
+      imageHD: '/images/products/aceite-corte-unico.webp',
       pdfDoc: '/docs/ficha-tecnica-corte-unico.pdf',
       tastingNotes: {
         color: 'Amarillo dorado con reflejos verdes.',
@@ -118,8 +118,8 @@ export const MOLUA_DATA = {
       shortDesc: 'La variedad emblemática de Argentina. Intenso, rico en polifenoles y con carácter marcado de pasto recién cortado y alcachofa.',
       fullDesc: 'Obtenido por molienda directa de aceitunas variedad Arauco en su óptimo estado de madurez. Rico en polifenoles. Su frutado a aceituna intenso con notas herbáceas, amargo y picante lo hace especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.',
       presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o 12 x 500ml)',
-      image: '/images/products/Aceite Arauco.png',
-      imageHD: '/images/products/Aceite Arauco.png',
+      image: '/images/products/aceite-arauco.webp',
+      imageHD: '/images/products/aceite-arauco.webp',
       pdfDoc: '/docs/ficha-tecnica-arauco.pdf',
       tastingNotes: {
         color: 'Límpido e intenso dorado con tonalidad hacia los verdes.',
@@ -139,8 +139,8 @@ export const MOLUA_DATA = {
       shortDesc: 'Frutado elegante con aromas a hierbas recién cortadas y frutos secos. Perfil delicado y versátil.',
       fullDesc: 'Obtenido por molienda directa de aceitunas variedad Nevadillo en su óptimo estado de madurez. Su frutado complejo con aromas a hierbas recién cortadas y frutos secos, con picante medio lo convierte ideal para ensaladas, pizzas y pastas, exquisito con pan tostado y embutidos.',
       presentation: 'Botella de vidrio 500 ml (caja 6 x 500ml o 12 x 500ml)',
-      image: '/images/products/Aceite Nevadillo.png',
-      imageHD: '/images/products/Aceite Nevadillo.png',
+      image: '/images/products/aceite-nevadillo.webp',
+      imageHD: '/images/products/aceite-nevadillo.webp',
       pdfDoc: '/docs/ficha-tecnica-nevadillo.pdf',
       tastingNotes: {
         color: 'Límpido e intenso dorado con reflejos verdes.',
@@ -160,8 +160,8 @@ export const MOLUA_DATA = {
       shortDesc: 'Aceite virgen extra de envero protegido al vacío con barrera anti-oxígeno y anti-luz hasta la última gota.',
       fullDesc: 'Cada año realizamos un corte de nuestros aceites para obtener este virgen extra de intensidad media. Debido a la cosecha en su punto óptimo de maduración (el envero) y a su inmediata molienda obtenemos un frutado fresco y herbáceo, con amargor y picante equilibrados. El envase Bag in Box conserva todas sus propiedades intactas gracias a su bolsa hermética que colapsa sin ingreso de aire.',
       presentation: 'Bag in box de 3 litros (caja de 4x3 litros)',
-      image: '/images/products/Caja de aceite de oliva Moluá.png',
-      imageHD: '/images/products/Caja de aceite de oliva Moluá.png',
+      image: '/images/products/caja-bag-in-box.webp',
+      imageHD: '/images/products/caja-bag-in-box.webp',
       pdfDoc: '/docs/ficha-tecnica-bag-in-box.pdf',
       tastingNotes: {
         color: 'Amarillo dorado con intensos reflejos verdes.',
@@ -181,8 +181,8 @@ export const MOLUA_DATA = {
       shortDesc: 'Aceitunas y albahaca fresca molidas juntas en el almazara. Aromático, herbáceo y evocador al pesto tradicional.',
       fullDesc: 'Obtenido por molienda directa de aceitunas y albahaca fresca seleccionada, logrando un aderezo natural donde el aceite absorbe los aceites esenciales puros de la planta sin aditivos ni esencias artificiales.',
       presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
-      image: '/images/products/Aceite a la Albahaca.png',
-      imageHD: '/images/products/Aceite a la Albahaca.png',
+      image: '/images/products/aceite-albahaca.webp',
+      imageHD: '/images/products/aceite-albahaca.webp',
       pdfDoc: '/docs/ficha-tecnica-albahaca.pdf',
       tastingNotes: {
         color: 'Amarillo dorado con reflejos verdes vivos.',
@@ -202,8 +202,8 @@ export const MOLUA_DATA = {
       shortDesc: 'Molienda conjunta de aceitunas y limones enteros. Exquisito contraste cítrico para pescados y platos frescos.',
       fullDesc: 'Obtenido por molienda directa de aceitunas y limones frescos, obteniéndose un aderezo vibrante con la acidez aromática de los aceites de la cáscara de limón y la untuosidad del virgen extra.',
       presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
-      image: '/images/products/Aceite al limon.png',
-      imageHD: '/images/products/Aceite al limon.png',
+      image: '/images/products/aceite-limon.webp',
+      imageHD: '/images/products/aceite-limon.webp',
       pdfDoc: '/docs/ficha-tecnica-limon.pdf',
       tastingNotes: {
         color: 'Amarillo dorado con reflejos verdes brillantes.',
@@ -223,8 +223,8 @@ export const MOLUA_DATA = {
       shortDesc: 'Macerado artesanal con tomillo, laurel, orégano y romero. Perfil mediterráneo profundo y persistente.',
       fullDesc: 'Obtenido por molienda de aceitunas y macerado pausado con una selección de hierbas aromáticas secas y frescas (tomillo, laurel, orégano y romero), enriqueciendo la mesa con notas campestres.',
       presentation: 'Botella de vidrio 250 ml (caja 12 x 250ml)',
-      image: '/images/products/Aceite a las finas hierbas.png',
-      imageHD: '/images/products/Aceite a las finas hierbas.png',
+      image: '/images/products/aceite-finas-hierbas.webp',
+      imageHD: '/images/products/aceite-finas-hierbas.webp',
       pdfDoc: '/docs/ficha-tecnica-finas-hierbas.pdf',
       tastingNotes: {
         color: 'Amarillo dorado con sutiles tonalidades verdes.',
@@ -313,7 +313,7 @@ export const MOLUA_DATA = {
 
   instagramFeed: [
     { id: 'ig-1', image: '/images/finca/cata-cucharas-degustacion.webp', tag: '@aceitemolua', title: 'Cata técnica oficial' },
-    { id: 'ig-2', image: '/images/finca/olivos-frutos-cosecha.webp', tag: '@aceitemolua', title: 'Frutos en envero: el punto exacto' },
+    { id: 'ig-2', image: '/images/finca/carousel/olivos-frutos-cosecha-desktop.webp', tag: '@aceitemolua', title: 'Frutos en envero: el punto exacto' },
     { id: 'ig-3', image: '/images/finca/finca-patio-olivo.webp', tag: '@aceitemolua', title: 'La fuerza de nuestros olivos' },
     { id: 'ig-4', image: '/images/finca/maridaje-arauco-quesos.webp', tag: '@aceitemolua', title: 'Maridaje y notas de cata' },
   ]

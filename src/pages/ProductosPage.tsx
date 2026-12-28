@@ -35,7 +35,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: "corte-unico",
     name: "Moluá Corte Único",
-    image: "/images/products/Aceite corte unico.png",
+    image: "/images/products/aceite-corte-unico.webp",
     hasIGMendoza: true,
     desc: "Cada año realizamos un corte especial de nuestros aceites varietales Nevadillo, Frantoio y Arauco logrando un blend que combina a la perfección con verduras, pastas, arroces, setas, carnes blancas o rojas. Este blend posee el sello distintivo de calidad de la Indicación geográfica Mendoza.",
     presentation: "Botella de vidrio 500 ml (caja 6 x 500ml o caja 12 x 500ml)",
@@ -53,7 +53,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: "arauco",
     name: "Moluá varietal Arauco",
-    image: "/images/products/Aceite Arauco.png",
+    image: "/images/products/aceite-arauco.webp",
     hasIGMendoza: false,
     desc: "Obtenido por molienda directa de aceitunas variedad Arauco en su óptimo estado de madurez. Rico en polifenoles. Su frutado a aceituna intenso con notas herbáceas, amargo y picante lo hace especial para marinar carnes asadas y carnes de caza, para quesos fuertes y ensaladas de carácter.",
     presentation: "Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)",
@@ -71,7 +71,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: "nevadillo",
     name: "Moluá varietal Nevadillo",
-    image: "/images/products/Aceite Nevadillo.png",
+    image: "/images/products/aceite-nevadillo.webp",
     hasIGMendoza: false,
     desc: "Obtenido por molienda directa de aceitunas variedad Nevadillo en su óptimo estado de madurez. Su frutado complejo con aromas a hierbas recién cortadas y frutos secos, con picante medio lo convierte ideal para ensaladas, pizzas y pastas, exquisito con pan tostado y embutidos.",
     presentation: "Botella de vidrio 500 ml (caja 6 x 500ml o caja 12x500ml)",
@@ -89,7 +89,7 @@ const AOVE_PRODUCTS: Product[] = [
   {
     id: "bag-in-box",
     name: "Moluá Bag in Box – Frutado medio",
-    image: "/images/products/Caja de aceite de oliva Moluá.png",
+    image: "/images/products/caja-bag-in-box.webp",
     hasIGMendoza: false,
     desc: "Cada año realizamos un corte de nuestros aceites para obtener este aceite de oliva virgen extra de intensidad media. Debido a la cosecha de aceitunas en su punto óptimo de maduración, el envero, y sumado a su inmediata molienda obtenemos de frutado fresco y herbáceo, con notas de amargor y picante equilibrados. El envase bag in box proporciona una óptima conservación debido a la barrera anti oxígeno de la bolsa contenedora y de la ausencia de luz debido a la caja. Además el aceite de oliva permanece al vacío durante todo su consumo.",
     presentation: "Bag in Box de 3 litros (caja de 4x3 litros)",
@@ -112,7 +112,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
   {
     id: "albahaca",
     name: "Moluá a la Albahaca",
-    image: "/images/products/Aceite a la Albahaca.png",
+    image: "/images/products/aceite-albahaca.webp",
     desc: "Obtenido por molienda directa de aceitunas y albahaca fresca, obteniéndose un aderezo para pastas, sopas, ensaladas, arroces y quesos.",
     presentation: "Botella de vidrio 250 ml (caja 12 x 250ml)",
     pdfUrl: "/docs/ficha-tecnica-albahaca.pdf",
@@ -128,7 +128,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
   {
     id: "limon",
     name: "Moluá al Limón",
-    image: "/images/products/Aceite al limon.png",
+    image: "/images/products/aceite-limon.webp",
     desc: "Obtenido por molienda directa de aceitunas y limón, obteniéndose un aderezo para ensaladas verdes, carnes de aves o pescados y repostería.",
     presentation: "Botella de vidrio 250 ml (caja 12 x 250ml)",
     pdfUrl: "/docs/ficha-tecnica-limon.pdf",
@@ -145,7 +145,7 @@ const SABORIZADOS_PRODUCTS: Product[] = [
   {
     id: "finas-hierbas",
     name: "Moluá a las Finas hierbas",
-    image: "/images/products/Aceite a las finas hierbas.png",
+    image: "/images/products/aceite-finas-hierbas.webp",
     desc: "Obtenido por molienda de aceitunas y macerado con una selección de hierbas aromáticas (tomillo, laurel, orégano y romero), obteniéndose un aderezo ideal para enriquecer arroces, salsas, pizzas y todo tipo de carnes, especialmente pescados.",
     presentation: "Botella de vidrio 250 ml (caja 12 x 250ml)",
     pdfUrl: "/docs/ficha-tecnica-finas-hierbas.pdf",
