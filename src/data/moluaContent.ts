@@ -313,7 +313,7 @@ export const MOLUA_DATA = {
 
   instagramFeed: [
     { id: 'ig-1', image: '/images/finca/cata-cucharas-degustacion.webp', tag: '@aceitemolua', title: 'Cata técnica oficial' },
-    { id: 'ig-2', image: '/images/finca/carousel/olivos-frutos-cosecha-desktop.webp', tag: '@aceitemolua', title: 'Frutos en envero: el punto exacto' },
+    { id: 'ig-2', image: '/images/finca/aceitunas-envero-cosecha.webp', tag: '@aceitemolua', title: 'Frutos en envero: el punto exacto' },
     { id: 'ig-3', image: '/images/finca/finca-patio-olivo.webp', tag: '@aceitemolua', title: 'La fuerza de nuestros olivos' },
     { id: 'ig-4', image: '/images/finca/maridaje-arauco-quesos.webp', tag: '@aceitemolua', title: 'Maridaje y notas de cata' },
   ]

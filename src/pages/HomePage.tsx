@@ -22,11 +22,6 @@ const HERO_SLIDES = [
     alt: "Aceite de Oliva Virgen Extra Moluá en Lunlunta, Maipú",
   },
   {
-    imageDesktop: "/images/finca/carousel/olivos-frutos-cosecha-desktop.webp",
-    imageMobile: "/images/finca/carousel/olivos-frutos-cosecha-mobile.webp",
-    alt: "Olivares de Moluá con frutos en óptimo punto de madurez",
-  },
-  {
     imageDesktop:
       "/images/finca/carousel/trio-botellas-varietales-desktop.webp",
     imageMobile: "/images/finca/carousel/trio-botellas-varietales-mobile.webp",

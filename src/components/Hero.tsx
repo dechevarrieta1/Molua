@@ -109,8 +109,8 @@ export const Hero: React.FC = () => {
           <div className="md:col-span-5 flex flex-col gap-6">
             <div className="group relative overflow-hidden rounded-2xl border border-[#9B907B]/25 dark:border-[#9B907B]/35 min-h-[250px] shadow-sm flex-1">
               <img
-                src="/images/finca/carousel/olivos-frutos-cosecha-desktop.webp"
-                alt="Olivo centenario en Lunlunta"
+                src="/images/finca/aceitunas-envero-cosecha.webp"
+                alt="Aceitunas en envero en Lunlunta"
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#141712]/75 via-transparent to-transparent" />
