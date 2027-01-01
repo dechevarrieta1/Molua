@@ -25,12 +25,14 @@ pnpm run build
 ```
 
 3. Subir el contenido completo de la carpeta `dist/` a la raíz pública del hosting (`public_html/` o `httpdocs/`), verificando que también se suba el archivo oculto `.htaccess`.
-   También podés desplegar directo por FTPS/FTP o `rsync` configurando las variables `DEPLOY_*` en `.env` (ver `.env.example`):
+   Si el hosting usa la extensión **Git** de Plesk (sin compilación en el servidor), conectá Plesk a la rama `deploy` y ejecutá:
 
 ```bash
-pnpm run deploy:dry  # Previsualiza qué archivos se subirían
-pnpm run deploy      # Compila dist/ y sube cambios incrementales protegiendo api/config.php
+pnpm run deploy      # Compila dist/ y lo publica en la rama origin/deploy (sin api/config.php)
+pnpm run deploy:dry  # Previsualiza el commit de despliegue sin hacer push
 ```
+
+   Para despliegue directo por FTPS/FTP o `rsync` configurando las variables `DEPLOY_*` en `.env` (ver `.env.example`), está disponible `pnpm run deploy:ftp`.
 4. En el servidor, dentro de `api/`, copiar `config.example.php` a `config.php` y completar los datos SMTP:
 
 ```php
