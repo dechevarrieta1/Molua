@@ -12,21 +12,6 @@ import { useNavigation } from "../context/NavigationContext";
 
 const HERO_SLIDES = [
   {
-    imageDesktop: "/images/finca/carousel/fachada-molua-desktop.webp",
-    imageMobile: "/images/finca/carousel/fachada-molua-mobile.webp",
-    alt: "Fachada de Olivícola Moluá en Lunlunta, Maipú",
-  },
-  {
-    imageDesktop: "/images/finca/carousel/cartel-molua-almazara-desktop.webp",
-    imageMobile: "/images/finca/carousel/cartel-molua-almazara-mobile.webp",
-    alt: "Almazara Moluá en Lunlunta, Maipú",
-  },
-  {
-    imageDesktop: "/images/finca/carousel/finca-patio-olivo-desktop.webp",
-    imageMobile: "/images/finca/carousel/finca-patio-olivo-mobile.webp",
-    alt: "Galería y olivo centenario en finca Lunlunta",
-  },
-  {
     imageDesktop: "/images/finca/carousel/hero-botellas-clean-desktop.webp",
     imageMobile: "/images/finca/carousel/hero-botellas-clean-mobile.webp",
     alt: "Aceite de Oliva Virgen Extra Moluá en Lunlunta, Maipú",

@@ -25,6 +25,12 @@ pnpm run build
 ```
 
 3. Subir el contenido completo de la carpeta `dist/` a la raíz pública del hosting (`public_html/` o `httpdocs/`), verificando que también se suba el archivo oculto `.htaccess`.
+   También podés desplegar directo por FTPS/FTP o `rsync` configurando las variables `DEPLOY_*` en `.env` (ver `.env.example`):
+
+```bash
+pnpm run deploy:dry  # Previsualiza qué archivos se subirían
+pnpm run deploy      # Compila dist/ y sube cambios incrementales protegiendo api/config.php
+```
 4. En el servidor, dentro de `api/`, copiar `config.example.php` a `config.php` y completar los datos SMTP:
 
 ```php

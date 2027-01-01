@@ -8,6 +8,8 @@
     "build": "vite build",
     "typecheck": "tsc -b",
     "package": "pnpm run build && cd dist && zip -FSr ../molua-production-ready.zip .",
+    "deploy": "pnpm run build && python3 scripts/deploy-plesk.py",
+    "deploy:dry": "pnpm run build && python3 scripts/deploy-plesk.py --dry-run",
     "lint": "oxlint",
     "preview": "vite preview"
   },
