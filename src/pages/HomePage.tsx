@@ -12,6 +12,11 @@ import { useNavigation } from "../context/NavigationContext";
 
 const HERO_SLIDES = [
   {
+    imageDesktop: "/images/finca/carousel/cartel-molua-almazara-desktop.webp",
+    imageMobile: "/images/finca/carousel/cartel-molua-almazara-mobile.webp",
+    alt: "Almazara Moluá en Lunlunta, Maipú",
+  },
+  {
     imageDesktop: "/images/finca/carousel/hero-botellas-clean-desktop.webp",
     imageMobile: "/images/finca/carousel/hero-botellas-clean-mobile.webp",
     alt: "Aceite de Oliva Virgen Extra Moluá en Lunlunta, Maipú",
